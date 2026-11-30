@@ -155,6 +155,24 @@ export function KeHero() {
       });
     });
 
+    // Hand-off into the county maps: the last panel steps back (scales down, rounds, dims) as it lets go,
+    // so the county section comes up over a receding card rather than a hard edge.
+    mm.add(MQ.full, () => {
+      const wrap = el.querySelector<HTMLElement>("[data-ke-panels]");
+      const figs = wrap?.querySelectorAll<HTMLElement>(":scope > figure");
+      const last = figs?.[figs.length - 1];
+      if (!wrap || !last) return;
+      const wrapEnd = () => wrap.getBoundingClientRect().bottom + window.scrollY;
+      const earlier = Array.from(figs!).slice(0, -1);
+      const tl = gsap.timeline({
+        defaults: { ease: "power1.in" },
+        scrollTrigger: { start: () => wrapEnd() - window.innerHeight * 1.14, end: () => wrapEnd() - window.innerHeight * 0.3, scrub: 0.4, invalidateOnRefresh: true },
+      });
+      // The panels under the last one are fully covered by now; hide them so nothing shows round the shrinking card.
+      tl.set(earlier, { autoAlpha: 0 }, 0.001)
+        .fromTo(last, { scale: 1, borderRadius: 0, filter: "brightness(1)" }, { scale: 0.9, borderRadius: 28, filter: "brightness(0.45)", transformOrigin: "50% 35%", duration: 1 }, 0);
+    });
+
     mm.add(MQ.reduced, () => {
       el.querySelectorAll("video").forEach((v) => v.pause());
     });
@@ -203,7 +221,7 @@ export function KeHero() {
       </div>
 
       {/* City panels: each sticks at 20svh and slides over the one before it. Each is 12px shorter than the rest of the screen, with a 12px margin after it, so its bottom edge, label and credit stay in view with a little gap below. */}
-      <div data-ke-panels className="relative pt-[20svh] after:block after:h-[25vh] after:content-[''] motion-reduce:pt-0 motion-reduce:after:hidden">
+      <div data-ke-panels className="relative pt-[20svh] after:block after:h-[16vh] after:content-[''] motion-reduce:pt-0 motion-reduce:after:hidden">
         {heroPanels.map((p, i) => (
           <figure key={p.code} className="sticky top-[20svh] mb-3 h-[calc(80svh-12px)] overflow-hidden bg-night motion-reduce:static motion-reduce:mb-0 motion-reduce:h-[60vh]">
             <Image src={p.src} alt={p.alt} fill sizes="100vw" priority={i === 0} className="object-cover" />

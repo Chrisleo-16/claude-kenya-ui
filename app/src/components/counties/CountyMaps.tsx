@@ -203,7 +203,7 @@ export function CountyMaps({ facts }: { facts: string[] }) {
           </div>
           <div className="max-w-md">
             <p className="text-lg leading-relaxed text-ink-soft">
-              Claude Community Kenya meets in Kisumu, Nairobi and Mombasa. Follow the route from the lake to the coast, and see what Clawd gets up to in each county.
+              Claude Community Kenya meets in Kisumu, Nairobi and Mombasa. Follow the route from the lake to the coast, and see what Claude gets up to in each county.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href={site.links.whatsapp} external size="lg" arrow>Join on WhatsApp</ButtonLink>
