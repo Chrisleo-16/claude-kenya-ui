@@ -23,6 +23,18 @@ import { motion, MQ } from "@/lib/motion";
 import { heroPanels, heroVideo } from "@/data/media";
 import { CLAWD_BODY } from "@/components/ui/Clawd";
 import { KE_MARK, type KeMarkLayout } from "./keMarkGeometry";
+import { ClawdEngineer, ClawdFishing, ClawdSkiing } from "@/components/clawd/poses";
+
+/**
+ * One Clawd per city panel, standing in the photo away from the label and from faces, with a soft
+ * contact shadow and a light tone match (the Kisumu photo is black and white).
+ */
+const PANEL_CLAWD: Record<string, { Pose: typeof ClawdEngineer; place: string; tone: string; shadow: string }> = {
+  NBO: { Pose: ClawdEngineer, place: "right-[7%] w-[clamp(124px,15vw,250px)]", tone: "saturate-[.88] brightness-[1.03]", shadow: "bg-black/35" },
+  MBA: { Pose: ClawdSkiing, place: "right-[6%] w-[clamp(150px,18vw,290px)]", tone: "saturate-[.92]", shadow: "bg-black/15" },
+  KSM: { Pose: ClawdFishing, place: "left-[36%] w-[clamp(136px,16vw,270px)]", tone: "grayscale-[.55] contrast-[1.05] brightness-[.95]", shadow: "bg-black/40" },
+};
+
 
 /** Wide layout from 640px up; phones get the stacked mark, as on the reference. */
 const LAYOUTS: { id: KeMarkLayout; mq: string; cls: string; width: string }[] = [
@@ -116,6 +128,33 @@ export function KeHero() {
       });
     });
 
+    // Each panel's Clawd rises and fades in as its panel arrives; scrubbed, so it reverses on the way up.
+    mm.add(MQ.full, () => {
+      const wrap = el.querySelector<HTMLElement>("[data-ke-panels]");
+      if (!wrap) return;
+      el.querySelectorAll<HTMLElement>("[data-panel-clawd]").forEach((fig, i) => {
+        const panel = fig.closest("figure");
+        if (!panel) return;
+        // Where this panel pins: its place in the stack (sticky offsets ignored).
+        const pinAt = () => {
+          let top = 0;
+          for (let e: HTMLElement | null = wrap; e; e = e.offsetParent as HTMLElement | null) top += e.offsetTop;
+          const gap = parseFloat(getComputedStyle(panel).marginBottom) || 0;
+          return top + parseFloat(getComputedStyle(wrap).paddingTop) + i * (panel.offsetHeight + gap) - parseFloat(getComputedStyle(panel).top);
+        };
+        gsap.fromTo(
+          fig,
+          { y: 28, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            ease: "power2.out",
+            scrollTrigger: { start: () => pinAt() - window.innerHeight * 0.4, end: () => pinAt() - window.innerHeight * 0.05, scrub: true, invalidateOnRefresh: true },
+          },
+        );
+      });
+    });
+
     mm.add(MQ.reduced, () => {
       el.querySelectorAll("video").forEach((v) => v.pause());
     });
@@ -164,10 +203,19 @@ export function KeHero() {
       </div>
 
       {/* City panels: each sticks at 20svh and slides over the one before it. Each is 12px shorter than the rest of the screen, with a 12px margin after it, so its bottom edge, label and credit stay in view with a little gap below. */}
-      <div className="relative pt-[20svh] after:block after:h-[25vh] after:content-[''] motion-reduce:pt-0 motion-reduce:after:hidden">
+      <div data-ke-panels className="relative pt-[20svh] after:block after:h-[25vh] after:content-[''] motion-reduce:pt-0 motion-reduce:after:hidden">
         {heroPanels.map((p, i) => (
           <figure key={p.code} className="sticky top-[20svh] mb-3 h-[calc(80svh-12px)] overflow-hidden bg-night motion-reduce:static motion-reduce:mb-0 motion-reduce:h-[60vh]">
             <Image src={p.src} alt={p.alt} fill sizes="100vw" priority={i === 0} className="object-cover" />
+            {PANEL_CLAWD[p.code] && (() => {
+              const c = PANEL_CLAWD[p.code];
+              return (
+                <div data-panel-clawd className={`pointer-events-none absolute bottom-[max(15%,104px)] ${c.place}`}>
+                  <div aria-hidden="true" className={`absolute -bottom-[6%] left-[4%] right-[10%] h-[16%] rounded-[50%] blur-[5px] ${c.shadow}`} />
+                  <c.Pose className={`relative block h-auto w-full drop-shadow-[0_2px_3px_rgba(0,0,0,.25)] ${c.tone}`} />
+                </div>
+              );
+            })()}
             <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 bg-gradient-to-t from-claude-black/70 via-claude-black/25 to-transparent px-5 pb-6 pt-20 text-on-dark sm:px-10 sm:pb-8">
               <span className="flex items-baseline gap-3">
                 <span className="cck-poster text-[clamp(40px,6vw,88px)] leading-none">{p.code}</span>

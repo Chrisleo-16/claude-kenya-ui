@@ -3,7 +3,7 @@ Usage: panel-gap-shoot.py BASE before|after"""
 import os, sys
 from playwright.sync_api import sync_playwright
 BASE, TAG = sys.argv[1], sys.argv[2]
-OUT = "/workspace/claude-kenya-ui/redesign-screenshots/summit-season/round4/panel-gap"
+OUT = os.environ.get("OUT", "/workspace/claude-kenya-ui/redesign-screenshots/summit-season/round4/panel-gap")
 os.makedirs(OUT, exist_ok=True)
 SIZES = [(1024, 683), (1280, 800), (1440, 900), (390, 844)]
 with sync_playwright() as p:
