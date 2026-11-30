@@ -1,12 +1,12 @@
 /**
  * Home, Summit Season direction (see world-class-references.md). Section order:
- * KE hero (mark flies into the navbar, then Nairobi, Mombasa and Kisumu panels) → welcome → fixtures → manifesto → stats → people (organisers) →
+ * KE hero (mark flies into the navbar, then Nairobi, Mombasa and Kisumu panels) → county maps (Kisumu, Nairobi, Mombasa on 3D planes; the skiing Clawd sinks into the fixtures) → fixtures → manifesto → stats → people (organisers) →
  * podium →
  * pick your role → talks and learning → partners → footer (layout).
  * The Clawd splash runs from the root layout, unchanged.
  * Every figure here is verified against the live site; placeholders are labelled on the page.
  */
-import { SummitHero } from "@/components/summit/SummitHero";
+import { CountyMaps } from "@/components/counties/CountyMaps";
 import { NextTicket } from "@/components/summit/NextTicket";
 import { KeHero } from "@/components/summit/KeHero";
 import { Fixtures } from "@/components/summit/Fixtures";
@@ -58,7 +58,7 @@ export default async function Home() {
     <>
       <SummitMotion />
       <KeHero />
-      <SummitHero facts={facts} />
+      <CountyMaps facts={facts} />
       <Fixtures events={events} next={next} seasonLabel="2026" />
       <Manifesto />
       <StatsStrip stats={stats} />
