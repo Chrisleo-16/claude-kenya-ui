@@ -22,3 +22,10 @@ export const media = {
 export const peterPortrait: Photo = { id: "peter", src: "/images/peter-kibet.webp", alt: "Portrait of Peter Kibet, founder and lead organiser of Claude Community Kenya", width: 800, height: 800 };
 
 export const realPhotos: Photo[] = Object.values(media);
+
+/**
+ * Billy Mwangi's public portrait, from his Fluent profile (https://www.fluent.ke/img/people/billy.jpg,
+ * page https://www.fluent.ke/billy, fetched 30 November 2026). That page lists him as a Claude Community
+ * Ambassador with Claude Community Kenya and links claudekenya.org. Converted to grayscale, 800 x 800.
+ */
+export const billyPortrait: Photo = { id: "billy", src: "/images/billy-mwangi.webp", alt: "Portrait of Billy Mwangi, Claude Community Ambassador with Claude Community Kenya", width: 800, height: 800 };

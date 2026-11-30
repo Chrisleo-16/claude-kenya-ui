@@ -3,7 +3,7 @@ loading screen, and a short recording of the loader. Usage: python3 scripts/load
 import sys, os, glob, shutil, subprocess
 from playwright.sync_api import sync_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3107"
-OUT = "/workspace/claude-kenya-ui/redesign-screenshots/summit-season/loader"
+OUT = os.environ.get("CCK_LOADER_OUT", "/workspace/claude-kenya-ui/redesign-screenshots/summit-season/loader")
 os.makedirs(OUT, exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", args=["--no-sandbox"])

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CtaBand, PageHero } from "@/components/sections/Shared";
-import { TeamGrid } from "@/components/sections/TeamGrid";
+import { People } from "@/components/sections/People";
 import { BeadRing } from "@/components/patterns/Patterns";
 import { Photo } from "@/components/ui/Photo";
 import { Container, Eyebrow, SectionHeader } from "@/components/ui/Primitives";
@@ -69,12 +69,9 @@ export default async function AboutPage() {
         </Container>
       </section>
 
-      <section id="team" className="scroll-mt-24 py-24">
-        <Container>
-          <SectionHeader eyebrow="The people" title={<>Who you will <em className="font-display text-clay">meet</em></>} lead="The founder, the city hosts and the regular volunteers. Open roles are marked, so you can see where you could help." />
-          <div className="mt-12"><TeamGrid team={team} /></div>
-        </Container>
-      </section>
+      <div id="team" className="scroll-mt-24">
+        <People team={team} id="about-people-title" />
+      </div>
 
       <section className="bg-paper-alt py-24">
         <Container size="lg">

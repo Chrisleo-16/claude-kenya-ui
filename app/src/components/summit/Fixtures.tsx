@@ -7,6 +7,7 @@
  */
 import Link from "next/link";
 import Image from "next/image";
+import { EventPoster } from "@/components/ui/EventPoster";
 import type { Event } from "@/data/types";
 import { formatDate } from "@/lib/format";
 import { site } from "@/data/site";
@@ -14,7 +15,6 @@ import { Container } from "@/components/ui/Primitives";
 import { ContourField } from "./ContourField";
 import { RailButtons } from "./RailButtons";
 
-const CODE: Record<string, string> = { Nairobi: "NBO", Mombasa: "MBA", Kisumu: "KSM" };
 
 function Pill({ href, children, external, tone = "light" }: { href: string; children: React.ReactNode; external?: boolean; tone?: "light" | "dark" | "orange" }) {
   const cls = {
@@ -39,9 +39,7 @@ function Stub({ e }: { e: Event }) {
           {cover ? (
             <Image src={cover} alt={e.cover.alt} fill sizes="300px" className={`object-cover transition-[filter,transform] duration-500 group-hover:scale-[1.04] ${past ? "grayscale group-hover:grayscale-0" : ""}`} />
           ) : (
-            <div className="cck-weave absolute inset-0 transition-transform duration-500 group-hover:scale-[1.04]">
-              <span className="cck-poster absolute bottom-3 left-4 text-[86px] text-ink/85">{CODE[e.city] ?? e.city.slice(0, 3)}</span>
-            </div>
+            <EventPoster event={e} size="md" showDate={false} className="absolute inset-0 pt-12 transition-transform duration-500 group-hover:scale-[1.04]" />
           )}
           <span className="absolute left-3 top-3 rounded-full bg-claude-black/80 px-2.5 py-1 text-[11px] font-medium uppercase text-on-dark backdrop-blur-sm">{past ? "Recap" : "Upcoming"}</span>
         </div>

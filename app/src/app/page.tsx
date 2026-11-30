@@ -1,6 +1,7 @@
 /**
  * Home, Summit Season direction (see world-class-references.md). Section order:
- * hero → +254 reveal → fixtures → manifesto → stats → season moments → players →
+ * hero → +254 reveal → fixtures → manifesto → stats → season moments → people (organisers) →
+ * podium →
  * pick your role → talks and learning → partners → footer (layout).
  * The Clawd splash runs from the root layout, unchanged.
  * Every figure here is verified against the live site; placeholders are labelled on the page.
@@ -13,14 +14,14 @@ import { Manifesto } from "@/components/summit/Manifesto";
 import { StatsStrip, type StatItem } from "@/components/summit/StatsStrip";
 import { SeasonPoster } from "@/components/summit/SeasonPoster";
 import { Players } from "@/components/summit/Players";
+import { People } from "@/components/sections/People";
 import { RoleDeck } from "@/components/summit/RoleDeck";
 import { TalksLearning } from "@/components/summit/TalksLearning";
 import { PartnersBand } from "@/components/summit/PartnersBand";
 import { SummitMotion } from "@/components/summit/SummitMotion";
-import { getEvents, getGuides } from "@/lib/repository";
+import { getEvents, getGuides, getTeam } from "@/lib/repository";
+import { partners } from "@/data/partners";
 
-// Names listed under "Supported by" on www.claudekenya.org (captured 30 November 2026).
-const partners = ["Anthropic", "Hackhouse Africa", "Blockchain Centre", "Zone01 Kisumu", "Technical University of Mombasa"];
 
 const talkBlurbs: Record<string, { blurb: string; href?: string }> = {
   "nairobi-claude-in-production-workshop-mt2jpoq7": { blurb: "50 builders built an MCP server against a live API, then learned from what broke.", href: "/blog/what-a-live-api-taught-50-builders-about-production-security-mt2m4jfh" },
@@ -30,7 +31,7 @@ const talkBlurbs: Record<string, { blurb: string; href?: string }> = {
 };
 
 export default async function Home() {
-  const [events, guides] = await Promise.all([getEvents(), getGuides()]);
+  const [events, guides, team] = await Promise.all([getEvents(), getGuides(), getTeam()]);
   const next = events.find((e) => e.status === "upcoming") ?? null;
   const biggest = Math.max(...events.map((e) => e.attendees ?? 0));
   const cities = new Set(events.map((e) => e.city)).size;
@@ -63,6 +64,7 @@ export default async function Home() {
       <Manifesto />
       <StatsStrip stats={stats} />
       <SeasonPoster />
+      <People team={team} id="players-title" />
       <Players />
       <RoleDeck />
       <TalksLearning talks={talks} guides={guides.map((g) => ({ slug: g.slug, number: g.number, title: g.title, minutes: g.minutes }))} />

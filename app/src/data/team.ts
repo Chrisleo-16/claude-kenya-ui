@@ -1,36 +1,34 @@
 import type { TeamMember } from "./types";
-import { photo } from "./photos";
+import { billyPortrait, peterPortrait } from "./media";
 
 /**
- * People shown on /team and /about#team.
- * Only Peter Kibet is a confirmed public profile on the live site. Every other card is a
- * clearly marked placeholder slot for city hosts and regular volunteers.
+ * The people shown on the home page, /team and /about#team. Only the two organisers we can verify
+ * publicly. Sources (checked 30 November 2026):
+ * - Peter Kibet: role and LinkedIn from the live site, https://www.claudekenya.org/about
+ *   ("Founder & Lead Organizer", https://linkedin.com/in/peter-kibet).
+ * - Billy Mwangi: role from his LinkedIn headline ("Claude Community Ambassador, Nairobi") and the
+ *   Mombasa event page, https://www.claudekenya.org/events/claude-for-everyone-mombasa-mvgeiejs
+ *   ("Hosted by Peter Kibet and Billy Mwangi, Claude Community Ambassadors for Kenya").
+ *   LinkedIn: https://www.linkedin.com/in/billy-mwangi-5b6b5926a. Photo source: see billyPortrait.
  * TODO(prisma): `prisma.teamMember.findMany({ where: { visible: true }, orderBy: { order: "asc" } })`.
  */
-const slot = (id: string, role: string, city: TeamMember["city"], bio: string): TeamMember => ({
-  id, name: "Volunteer name", role, city, bio, placeholder: true,
-  photo: photo(`team-${id}`, `Portrait of the ${role.toLowerCase()} for ${city}`, undefined, 800, 800),
-  links: [],
-});
-
 export const team: TeamMember[] = [
   {
     id: "peter-kibet",
     name: "Peter Kibet",
-    role: "Founder and Lead Organiser",
+    role: "Founder and lead organiser",
     city: "Nairobi",
-    bio: "Kenya's Claude Community Ambassador. Started CCK with a handful of people swapping notes in Nairobi and still runs the rooms.",
-    photo: photo("team-peter", "Peter Kibet, founder and lead organiser of Claude Community Kenya", undefined, 800, 800),
-    links: [
-      { label: "LinkedIn", href: "https://linkedin.com/company/claude-community-kenya" },
-      { label: "X", href: "https://twitter.com/ClaudeCommunityKE" },
-    ],
+    bio: "Claude Community Ambassador for Kenya. Started CCK in January 2026 and still runs the rooms.",
+    photo: peterPortrait,
+    links: [{ label: "LinkedIn", href: "https://linkedin.com/in/peter-kibet" }],
   },
-  slot("nairobi-host", "City Host", "Nairobi", "Runs the Nairobi meetups and keeps the WhatsApp room friendly."),
-  slot("mombasa-host", "City Host", "Mombasa", "Leads the coast chapter and the university career talks."),
-  slot("kisumu-host", "City Host", "Kisumu", "Grows the Kisumu chapter with Zone01 Kisumu."),
-  slot("workshops-lead", "Workshops Lead", "Nairobi", "Designs the hands-on sessions and the Learn guides."),
-  slot("impact-lab-lead", "Impact Lab Lead", "Nairobi", "Plans the overnight builds, tracks and judging."),
-  slot("community-volunteer", "Volunteer", "Mombasa", "Sets up chairs, answers questions, and keeps the rooms warm."),
-  slot("design-volunteer", "Design Volunteer", "Nairobi", "Makes the posters, photos and recaps look good."),
+  {
+    id: "billy-mwangi",
+    name: "Billy Mwangi",
+    role: "Claude Community Ambassador",
+    city: "Nairobi",
+    bio: "Co-hosts the meetups and workshops and looks after event logistics for the community.",
+    photo: billyPortrait,
+    links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/billy-mwangi-5b6b5926a" }],
+  },
 ];
