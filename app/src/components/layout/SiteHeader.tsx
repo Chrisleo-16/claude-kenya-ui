@@ -86,36 +86,36 @@ export function SiteHeader() {
             ),
             wrapper: "max-w-7xl px-5 sm:px-8",
             item: "data-[active=true]:font-medium",
-            toggle: "grid size-11 place-items-center rounded-full border border-sand-2 bg-paper-card text-ink lg:hidden [&>span]:w-5 [&>span]:h-5",
+            toggle: "grid size-11 place-items-center rounded-full border border-sand-2 bg-paper-card text-ink xl:hidden [&>span]:w-5 [&>span]:h-5",
             menu: "top-[calc(var(--navbar-height)+var(--cck-nav-top,0px))] bg-paper/98 px-5 pb-8 pt-4 backdrop-blur-md sm:px-8",
           }}
         >
-          <NavbarBrand className="grow-0 basis-auto">
+          <NavbarBrand className="shrink-0 grow-0 basis-auto">
             <Link href="/" data-site-logo className="rounded-lg" aria-label="Claude Community Kenya, home">
               <Wordmark />
             </Link>
           </NavbarBrand>
 
-          <NavbarContent justify="center" className="hidden gap-1 lg:flex" as="ul">
+          <NavbarContent justify="center" className="hidden gap-0.5 xl:flex 2xl:gap-1" as="ul">
             {site.nav.map((n) => (
               <NavbarItem key={n.href} isActive={isActive(n.href)}>
                 <Link
                   href={n.href}
                   aria-current={isActive(n.href) ? "page" : undefined}
-                  className={cn("relative rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors", isActive(n.href) ? "text-ink" : "text-ink-soft hover:text-ink")}
+                  className={cn("relative rounded-full px-3 py-2 text-[14.5px] 2xl:px-3.5 font-medium transition-colors", isActive(n.href) ? "text-ink" : "text-ink-soft hover:text-ink")}
                 >
                   {n.label}
-                  {isActive(n.href) && <span aria-hidden="true" className="absolute inset-x-3.5 -bottom-0.5 h-[3px] rounded-full kikoi" />}
+                  {isActive(n.href) && <span aria-hidden="true" className="absolute inset-x-3 -bottom-0.5 2xl:inset-x-3.5 h-[3px] rounded-full kikoi" />}
                 </Link>
               </NavbarItem>
             ))}
           </NavbarContent>
 
-          <NavbarContent justify="end" className="gap-2">
+          <NavbarContent justify="end" className="shrink-0 gap-2">
             <NavbarItem className="hidden md:flex">
               <button type="button" onClick={openSearch} aria-label="Search the site" className="inline-flex h-10 items-center gap-2 rounded-full border border-sand-2 bg-paper-card pl-3.5 pr-2 text-sm text-ink-muted hover:border-ink-faint">
                 <SearchIcon className="size-4" />
-                <span className="hidden xl:inline">Search</span>
+                <span className={signedIn ? "hidden 2xl:inline" : "hidden xl:inline"}>Search</span>
                 <kbd className="rounded-md border border-sand-2 bg-paper px-1.5 py-0.5 font-mono text-[11px]">⌘K</kbd>
               </button>
             </NavbarItem>
@@ -137,7 +137,7 @@ export function SiteHeader() {
                 <Link href="/login" className="rounded-full px-3.5 py-2 text-[14.5px] font-medium text-ink-soft hover:text-ink">Sign in</Link>
               )}
             </NavbarItem>
-            <NavbarItem className="hidden sm:flex">
+            <NavbarItem className="hidden lg:flex">
               <a href={site.links.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-full bg-clay px-5 text-sm font-semibold text-paper-card shadow-[0_10px_24px_-14px_rgba(168,78,45,0.9)] hover:bg-clay-dark">
                 Join on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
               </a>

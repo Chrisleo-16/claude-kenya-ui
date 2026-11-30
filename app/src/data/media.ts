@@ -40,6 +40,10 @@ export interface LicensedMedia {
   credit: string;
   source: string;
   licence: string;
+  /** Where the credit link points, shown on the image. Defaults to Pexels. */
+  host?: string;
+  /** Short licence shown on the image when the licence asks for it (for example CC BY-SA 4.0). */
+  licenceShort?: string;
   width: number;
   height: number;
 }
@@ -47,7 +51,7 @@ export interface LicensedMedia {
 const PEXELS = "Pexels License (free to use, no attribution required; https://www.pexels.com/license/)";
 
 /**
- * KE hero media (round 4). Downloaded 30 November 2026 from Pexels, compressed on the box.
+ * KE hero media (round 4). Downloaded 30 November 2026 from Pexels (the Mombasa photo from Wikimedia Commons), compressed on the box.
  * The video is a muted 1080p loop (H.264 MP4 and VP9 WebM, 30 fps, about 8.9 s) with a poster frame.
  */
 export const heroVideo = {
@@ -74,13 +78,15 @@ export const heroPanels: LicensedMedia[] = [
     height: 1333,
   },
   {
-    src: "/media/hero/mombasa-coast.webp",
-    alt: "Palm trees above a white sand beach on the Mombasa coast",
+    src: "/media/hero/mombasa-sea.webp",
+    alt: "Small boats moored on the turquoise Indian Ocean off Mombasa, seen from the Old Town",
     place: "Mombasa",
     code: "MBA",
-    credit: "Royal Wave ENT",
-    source: "https://www.pexels.com/photo/seaside-resort-among-palm-trees-20693411/",
-    licence: PEXELS,
+    credit: "Martin Chomba",
+    source: "https://commons.wikimedia.org/wiki/File:View_of_the_Indian_Ocean_from_Old_Mombasa_Town.jpg",
+    licence: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Cropped to 3:2 and resized to 2000 x 1333 WebP; that adapted file is shared under CC BY-SA 4.0 too.",
+    host: "Wikimedia Commons",
+    licenceShort: "CC BY-SA 4.0",
     width: 2000,
     height: 1333,
   },

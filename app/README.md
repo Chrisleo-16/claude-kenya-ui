@@ -143,7 +143,7 @@ Search the code for `TODO(` to see every integration point. The main ones:
 
 ## Credits and licences
 - KE hero mark fonts: Unbounded Black ("KE") and Anton ("NBO KSM MBA"), both SIL Open Font License 1.1 from Google Fonts (github.com/google/fonts). The glyphs are converted to SVG paths by `scripts/ke-mark-geometry.py`, so no font file ships. Licences: `public/licenses/unbounded-OFL.txt`, `public/licenses/anton-OFL.txt`.
-- KE hero media: Nairobi sunset video by Ken Mwaura; photos by Ken Mwaura (Nairobi), Royal Wave ENT (Mombasa) and Ric Andy (Kisumu); all Pexels License. Sources in `src/data/media.ts`.
+- KE hero media: Nairobi sunset video by Ken Mwaura and photos by Ken Mwaura (Nairobi) and Ric Andy (Kisumu), all Pexels License; Mombasa photo "View of the Indian Ocean from Old Mombasa Town" by Martin Chomba, Wikimedia Commons, CC BY-SA 4.0 (our cropped WebP is shared under the same licence). Sources in `src/data/media.ts`.
 - Clawd from clawdicons (MIT), see `public/licenses/clawdicons-LICENSE.txt`. Rights to Clawd and the Claude marks sit with Anthropic; confirm permission before launch.
 - Toast, checkbox and cookie ideas adapted from Uiverse (MIT), recoloured.
 - cmdk (MIT), Radix UI (MIT), react-day-picker (MIT), GSAP (free licence).

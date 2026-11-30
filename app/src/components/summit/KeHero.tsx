@@ -222,7 +222,8 @@ export function KeHero() {
                 <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-on-dark-soft">{p.place}</span>
               </span>
               <span className="text-[11px] text-on-dark-soft">
-                Photo: {p.credit}, <a href={p.source} className="pointer-events-auto underline underline-offset-2" target="_blank" rel="noreferrer">Pexels</a>
+                Photo: {p.credit}, <a href={p.source} className="pointer-events-auto underline underline-offset-2" target="_blank" rel="noreferrer">{p.host ?? "Pexels"}</a>
+                {p.licenceShort && <>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="pointer-events-auto underline underline-offset-2" target="_blank" rel="noreferrer">{p.licenceShort}</a></>}
               </span>
             </figcaption>
           </figure>

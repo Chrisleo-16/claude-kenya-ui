@@ -33,7 +33,7 @@ export function StatesDemo() {
         </div>
       </Block>
 
-      <Block title="ClaudeThinking" lead="The one loader used everywhere: route loading screens, form submits, submission panels and HeroUI buttons. Clawd skates left and right on a small board. Reduced motion keeps him still on the board while the label pulses.">
+      <Block title="ClaudeThinking" lead="The one loader used everywhere: route loading screens, form submits, submission panels and HeroUI buttons. Claude skates left and right on a small board. Reduced motion keeps him still on the board while the label pulses.">
         <div data-loader-demo className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <div className="grid min-h-36 place-items-center rounded-[1.25rem] border border-sand-2 bg-paper-card p-6"><ClaudeThinking /></div>
           <div className="grid min-h-36 place-items-center rounded-[1.25rem] border border-sand-2 bg-paper-card p-6"><ClaudeThinking label="Loading the season..." /></div>
