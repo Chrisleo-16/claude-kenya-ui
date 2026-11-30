@@ -72,7 +72,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
                 <dl className="divide-y divide-sand-2/70 px-6">
                   <div className="flex gap-4 py-5">
                     <div className="w-14 shrink-0 overflow-hidden rounded-xl border border-sand-2 text-center">
-                      <p className="bg-clay py-0.5 text-[10px] font-bold uppercase text-paper-card">{formatDate(event.startsAt, { month: "short" })}</p>
+                      <p className="bg-clay py-0.5 text-[10px] font-semibold text-paper-card">{formatDate(event.startsAt, { month: "short" })}</p>
                       <p className="py-1 font-serif text-2xl text-ink">{formatDate(event.startsAt, { day: "numeric" })}</p>
                     </div>
                     <div><dt className="sr-only">Date</dt><dd className="font-semibold text-ink">{formatDate(event.startsAt, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</dd><dd className="text-sm text-ink-muted">{time} EAT</dd></div>
@@ -92,7 +92,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
                 </div>
               </div>
               <div className="mt-6 rounded-[1.75rem] bg-paper-alt p-6">
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-clay">{event.city} on the map</p>
+                <p className="font-sans font-semibold text-[13px] text-clay">{event.city} on the map</p>
                 <KenyaMap className="mx-auto mt-2 w-full max-w-[240px]" fill="var(--paper-card)" />
               </div>
             </aside>

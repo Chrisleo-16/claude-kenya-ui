@@ -24,12 +24,12 @@ export default async function EventsPage() {
         <Container>
           <div className="relative isolate overflow-hidden rounded-[2rem] bg-ink px-7 py-10 text-on-dark sm:px-12">
             <BeadRing size={420} className="pointer-events-none absolute -right-24 -top-24 -z-10 opacity-20" />
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-clay-light">Upcoming</p>
+            <p className="font-sans font-semibold text-[13px] text-clay-light">Upcoming</p>
             {upcoming.length ? (
               <h2 id="upcoming" className="mt-3 text-4xl text-on-dark">{upcoming.length} coming up</h2>
             ) : (
               <>
-                <h2 id="upcoming" className="mt-3 font-display text-5xl italic text-on-dark">Tutaonana hivi karibuni.</h2>
+                <h2 id="upcoming" className="mt-3 font-display text-5xl text-on-dark">Tutaonana hivi karibuni.</h2>
                 <p className="mt-3 max-w-xl text-on-dark-soft">The next events are being planned. Join the WhatsApp group and you will hear first, or follow the Luma calendar to get the invite.</p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <ButtonLink href={site.links.whatsapp} external variant="light">Get a heads-up</ButtonLink>

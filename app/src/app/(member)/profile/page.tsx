@@ -25,14 +25,14 @@ export default async function ProfilePage() {
             </div>
             <ButtonLink href="/profile/edit" size="sm">Edit profile</ButtonLink>
           </div>
-          <p className="mt-6 font-display text-2xl italic text-ink">{m.headline}</p>
+          <p className="mt-6 font-display text-2xl text-ink">{m.headline}</p>
           <p className="mt-3 max-w-2xl text-ink-soft">{m.bio}</p>
           <ul className="mt-6 flex flex-wrap gap-2">{m.skills.map((s) => <li key={s} className="rounded-full bg-paper-alt px-3 py-1.5 text-sm text-ink-soft">{s}</li>)}</ul>
         </div>
       </section>
       <aside className="space-y-6">
         <div className="rounded-[1.75rem] bg-ink p-7 text-on-dark">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-clay-light">Activity</p>
+          <p className="font-sans font-semibold text-[13px] text-clay-light">Activity</p>
           <dl className="mt-5 grid grid-cols-2 gap-5">
             {[["3", "Events"], ["1", "Impact Lab"], ["1", "Showcase post"], [m.experience, "Level"]].map(([v, l]) => <div key={l}><dd className={`font-serif ${v.length > 4 ? "text-xl" : "text-3xl"}`}>{v}</dd><dt className="text-sm text-on-dark-muted">{l}</dt></div>)}
           </dl>

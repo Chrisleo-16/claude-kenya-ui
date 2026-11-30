@@ -57,15 +57,15 @@ export function SearchPalette({ items }: { items: SearchItem[] }) {
           placeholder="Search events in Nairobi, Claude Code guides, blog posts…"
           className="h-14 w-full bg-transparent text-[16px] text-ink placeholder:text-ink-faint focus:outline-none"
         />
-        <kbd className="hidden rounded-md border border-sand-2 bg-paper px-1.5 py-0.5 font-mono text-[11px] text-ink-muted sm:block">Esc</kbd>
+        <kbd className="hidden rounded-md border border-sand-2 bg-paper px-1.5 py-0.5 font-[ui-sans-serif,system-ui,sans-serif] text-[13px] text-ink-muted sm:block">Esc</kbd>
       </div>
       <Command.List className="max-h-[56vh] overflow-y-auto p-2">
         <Command.Empty className="px-4 py-10 text-center text-ink-soft">
-          <span className="block font-display text-2xl italic text-ink">Pole sana.</span>
+          <span className="block font-display text-2xl text-ink">Pole sana.</span>
           Nothing matches that yet. Try a city, a guide, or an event name.
         </Command.Empty>
         {GROUPS.map((g) => (
-          <Command.Group key={g} heading={g} className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10.5px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.2em] [&_[cmdk-group-heading]]:text-clay">
+          <Command.Group key={g} heading={g} className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:font-sans [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-[13px] [&_[cmdk-group-heading]]:text-clay">
             {items.filter((i) => i.group === g).map((i) => (
               <Command.Item
                 key={i.href}
@@ -83,7 +83,7 @@ export function SearchPalette({ items }: { items: SearchItem[] }) {
           </Command.Group>
         ))}
       </Command.List>
-      <div className="flex items-center justify-between border-t border-sand-2 bg-paper px-5 py-2.5 font-mono text-[11px] text-ink-muted">
+      <div className="flex items-center justify-between border-t border-sand-2 bg-paper px-5 py-2.5 font-sans font-semibold text-[13px] text-ink-muted">
         <span>↑ ↓ to move · ↵ to open</span>
         <span>Tafuta · Search</span>
       </div>

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { site } from "@/data/site";
-import { BeadBand, BeadRing, KenyaMap } from "@/components/patterns/Patterns";
+import { BeadBand, KenyaMap } from "@/components/patterns/Patterns";
+import { ContourField } from "@/components/summit/ContourField";
+import { ClawdFigure } from "@/components/summit/ClawdFigure";
 import { Wordmark } from "./Logo";
 import { Newsletter } from "./Newsletter";
 
@@ -14,11 +16,14 @@ export function SiteFooter() {
   return (
     <footer className="relative isolate overflow-hidden bg-ink text-on-dark-soft">
       <BeadBand tone="dark" />
-      <BeadRing size={620} className="pointer-events-none absolute -bottom-64 -right-48 -z-10 opacity-[0.07]" />
+      <ContourField className="absolute inset-0 -z-10 h-full w-full" stroke="var(--clay-light)" strokeOpacity={0.12} rings={22} />
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-20 sm:px-8">
         <div className="grid gap-12 border-b border-dark-border pb-16 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <p className="font-display text-6xl italic leading-none text-on-dark sm:text-8xl">Karibu tena.</p>
+            <div className="flex items-end gap-4">
+              <p className="font-display text-6xl leading-none text-on-dark sm:text-8xl">Karibu tena.</p>
+              <ClawdFigure kind="flag" onDark className="mb-1 w-20 shrink-0 sm:w-28" />
+            </div>
             <p className="mt-5 max-w-md text-lg text-on-dark-muted">Come back soon. The room is always open, and the next meetup is never far away.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={site.links.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full bg-clay-light px-6 font-semibold text-ink hover:bg-paper-card">Join on WhatsApp<span className="sr-only"> (opens in a new tab)</span></a>
@@ -37,7 +42,7 @@ export function SiteFooter() {
           </div>
           {cols.map((c) => (
             <nav key={c.title} aria-label={c.title}>
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.22em] text-clay-light">{c.title}</h2>
+              <h2 className="font-sans font-semibold text-[13px] text-clay-light">{c.title}</h2>
               <ul className="mt-4 space-y-2.5 text-[15px]">
                 {c.links.map((l) => (
                   <li key={l.href}><Link href={l.href} className="text-on-dark-soft hover:text-on-dark hover:underline hover:underline-offset-4">{l.label}</Link></li>

@@ -54,7 +54,7 @@ export function EventsExplorer({ events }: { events: Event[] }) {
 
         {groups.length === 0 ? (
           <div className="mt-6 rounded-[1.5rem] border border-dashed border-sand-2 p-10 text-center">
-            <p className="font-display text-3xl italic text-ink">Pole, nothing here yet.</p>
+            <p className="font-display text-3xl text-ink">Pole, nothing here yet.</p>
             <p className="mt-2 text-ink-soft">No events match those filters. Try another city or format.</p>
             <button type="button" onClick={() => { setCity("All"); setKind("All"); setDay(null); }} className="mt-5 font-semibold text-clay underline underline-offset-4">Reset filters</button>
           </div>
@@ -62,7 +62,7 @@ export function EventsExplorer({ events }: { events: Event[] }) {
           <div className="mt-4 space-y-12">
             {groups.map(([label, items]) => (
               <section key={label} aria-labelledby={`m-${label}`}>
-                <h3 id={`m-${label}`} className="sticky top-20 z-10 -mx-1 bg-paper/90 px-1 py-2 font-mono text-xs uppercase tracking-[0.22em] text-clay backdrop-blur">{label}</h3>
+                <h3 id={`m-${label}`} className="sticky top-20 z-10 -mx-1 bg-paper/90 px-1 py-2 font-sans font-semibold text-[13px] text-clay backdrop-blur">{label}</h3>
                 <ol className="mt-3 space-y-4">
                   {items.map((e) => <EventRow key={e.id} event={e} />)}
                 </ol>
@@ -74,7 +74,7 @@ export function EventsExplorer({ events }: { events: Event[] }) {
 
       <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start" aria-label="Calendar and map">
         <div className="rounded-[1.5rem] border border-sand-2/80 bg-paper-card p-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-clay">Calendar</p>
+          <p className="font-sans font-semibold text-[13px] text-clay">Calendar</p>
           {/* react-day-picker, recoloured with brand tokens. Event days carry a clay bead. */}
           <DayPicker
             mode="single"
@@ -93,7 +93,7 @@ export function EventsExplorer({ events }: { events: Event[] }) {
               button_next: "grid size-8 place-items-center rounded-full border border-sand-2 text-ink hover:border-clay hover:text-clay",
               chevron: "size-3.5 fill-current",
               weekdays: "text-ink-muted",
-              weekday: "pb-2 pt-3 text-[11px] font-semibold uppercase",
+              weekday: "pb-2 pt-3 text-[11px] font-semibold",
               day: "p-0.5 text-center",
               day_button: "relative grid size-9 place-items-center rounded-full text-ink-soft hover:bg-paper-alt",
               today: "font-bold text-clay",
@@ -103,7 +103,7 @@ export function EventsExplorer({ events }: { events: Event[] }) {
           <p className="mt-2 flex items-center gap-2 text-xs text-ink-muted"><span className="size-2 rounded-full bg-clay" /> Days with an event. Select one to filter.</p>
         </div>
         <div className="relative overflow-hidden rounded-[1.5rem] bg-paper-alt p-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-clay">Where we meet</p>
+          <p className="font-sans font-semibold text-[13px] text-clay">Where we meet</p>
           <KenyaMap className="mx-auto mt-2 w-full max-w-[260px]" fill="var(--paper-card)" />
           <ul className="mt-2 grid grid-cols-3 gap-2 text-center text-xs">
             {(["Nairobi", "Mombasa", "Kisumu"] as City[]).map((c) => (
@@ -119,7 +119,7 @@ export function EventsExplorer({ events }: { events: Event[] }) {
 function ChipRow<T extends string>({ label, options, value, onChange, counts }: { label: string; options: T[]; value: T; onChange: (v: T) => void; counts?: Record<string, number> }) {
   return (
     <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 w-16 text-xs font-semibold uppercase tracking-wide text-ink-muted">{label}</span>
+      <span className="mr-1 w-16 text-xs font-semibold tracking-wide text-ink-muted">{label}</span>
       {options.map((o) => (
         <button
           key={o}
@@ -146,9 +146,9 @@ function EventRow({ event }: { event: Event }) {
     <li>
       <Link href={`/events/${event.slug}`} className="group grid grid-cols-[64px_1fr] gap-4 rounded-[1.5rem] border border-transparent p-3 transition-colors hover:border-sand-2 hover:bg-paper-card sm:grid-cols-[84px_1fr_180px] sm:gap-6">
         <div className="text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-clay">{formatDate(event.startsAt, { weekday: "short" })}</p>
+          <p className="font-sans font-semibold text-[13px] text-clay">{formatDate(event.startsAt, { weekday: "short" })}</p>
           <p className="font-serif text-5xl leading-none text-ink sm:text-6xl">{formatDate(event.startsAt, { day: "numeric" })}</p>
-          <p className="mt-1 text-xs font-semibold uppercase text-ink-muted">{formatDate(event.startsAt, { month: "short" })}</p>
+          <p className="mt-1 text-xs font-semibold text-ink-muted">{formatDate(event.startsAt, { month: "short" })}</p>
         </div>
         <div className="min-w-0 self-center">
           <div className="flex flex-wrap items-center gap-2 text-xs">

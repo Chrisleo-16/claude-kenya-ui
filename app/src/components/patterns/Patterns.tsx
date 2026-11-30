@@ -120,7 +120,7 @@ export function KenyaMap({
         <path d="M-22 10 -6 -10 0 -18 6 -10 22 10Z" fill="var(--ink)" />
         <path d="M-6 -10 0 -18 6 -10 3 -8 0 -11 -3 -8Z" fill="var(--paper-card)" />
         {label && (
-          <text x="28" y="4" fontSize="15" fill="var(--ink-soft)" fontFamily="var(--font-fraunces)" fontStyle="italic">
+          <text x="28" y="4" fontSize="15" fill="var(--ink-soft)" fontFamily="var(--font-serif)" fontWeight="300">
             Kirinyaga
           </text>
         )}
@@ -131,7 +131,7 @@ export function KenyaMap({
             <circle r="16" fill="var(--clay)" opacity="0.18" />
             <circle r="7" fill="var(--clay)" stroke="var(--paper-card)" strokeWidth="3" />
             {label && (
-              <text x={c.name === "Mombasa" ? -16 : 16} y={c.name === "Mombasa" ? -18 : 5} textAnchor={c.name === "Mombasa" ? "end" : "start"} fontSize="18" fontWeight="600" fill="var(--ink)" fontFamily="var(--font-inter)">
+              <text x={c.name === "Mombasa" ? -16 : 16} y={c.name === "Mombasa" ? -18 : 5} textAnchor={c.name === "Mombasa" ? "end" : "start"} fontSize="18" fontWeight="600" fill="var(--ink)" fontFamily="var(--font-sans)">
                 {c.name}
               </text>
             )}
@@ -145,8 +145,8 @@ export function KangaPlate({ proverb, translation, className }: { proverb: strin
   return (
     <figure className={cn("kanga-frame rounded-sm bg-paper-card shadow-[var(--shadow-lift)]", className)}>
       <div className="px-8 py-10 text-center sm:px-14 sm:py-14">
-        <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-clay">Methali · Swahili proverb</p>
-        <blockquote className="mt-5 font-display text-3xl italic leading-tight text-ink sm:text-[2.6rem]">{proverb}</blockquote>
+        <p className="font-sans font-semibold text-[13px] text-clay">Methali · Swahili proverb</p>
+        <blockquote className="mt-5 font-display text-3xl leading-tight text-ink sm:text-[2.6rem]">{proverb}</blockquote>
         <figcaption className="mt-4 text-base text-ink-soft">{translation}</figcaption>
       </div>
     </figure>

@@ -18,21 +18,21 @@ export function TicketCard({ next, last, serial }: { next: Event | null; last: E
       {/* Clawd sits behind the card, so the card edge hides his legs: he peeks over the top. */}
       <Clawd className="absolute right-10 top-0 z-0 w-[78px] drop-shadow-[0_6px_0_rgba(35,32,27,0.12)] transition-transform duration-500 hover:-translate-y-1 sm:right-12 sm:w-[86px]" />
       <article aria-labelledby="ticket-title" className="relative z-10 rounded-[1.25rem] bg-paper-card shadow-[0_30px_60px_-30px_rgba(35,32,27,0.45),0_0_0_1px_rgba(35,32,27,0.06)]">
-        <header className="flex items-center justify-between rounded-t-[1.25rem] bg-ink px-5 py-3 font-mono text-[11px] uppercase tracking-[0.22em] text-on-dark">
+        <header className="flex items-center justify-between rounded-t-[1.25rem] bg-ink px-5 py-3 font-sans font-semibold text-[13px] text-on-dark">
           <span className="flex items-center gap-2"><span aria-hidden="true" className="ping relative size-2 rounded-full bg-claude-orange" />Next event</span>
           <span className="text-on-dark-muted">Admit one</span>
         </header>
         <div className="px-5 pb-5 pt-5 sm:px-6">
           {next ? (
             <>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-clay">{formatDate(next.startsAt, { weekday: "short", day: "numeric", month: "short" })} · {time}</p>
+              <p className="font-sans font-semibold text-[13px] text-clay">{formatDate(next.startsAt, { weekday: "short", day: "numeric", month: "short" })} · {time}</p>
               <h2 id="ticket-title" className="mt-2 text-[1.8rem] leading-[1.05] text-ink">{next.title}</h2>
               <p className="mt-1.5 text-[15px] text-ink-soft">{next.venue}, {next.city}</p>
             </>
           ) : (
             <>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-clay">Date coming soon</p>
-              <h2 id="ticket-title" className="mt-2 font-display text-[1.9rem] italic leading-[1.02] text-ink">Tutaonana hivi karibuni.</h2>
+              <p className="font-sans font-semibold text-[13px] text-clay">Date coming soon</p>
+              <h2 id="ticket-title" className="mt-2 font-display text-[1.9rem] leading-[1.02] text-ink">Tutaonana hivi karibuni.</h2>
               <p className="mt-1.5 text-[15px] text-ink-soft">The next meetup is being planned. Get the invite first.</p>
             </>
           )}
@@ -48,7 +48,7 @@ export function TicketCard({ next, last, serial }: { next: Event | null; last: E
             <p className="text-sm font-semibold text-ink">Free entry<span className="hidden font-normal text-ink-muted sm:inline"> · beginners welcome</span></p>
             <div aria-hidden="true" className="mt-2 flex h-4 items-end gap-[3px]">
               {beads.map((b, i) => <span key={i} className={`${b} ${i > 11 ? "hidden sm:block" : "block"} w-[5px] rounded-full`} style={{ height: `${55 + ((i * 37) % 45)}%` }} />)}
-              <span className="ml-2 whitespace-nowrap font-mono text-[10px] tracking-[0.2em] text-ink-muted">CCK-{String(serial).padStart(3, "0")}</span>
+              <span className="ml-2 whitespace-nowrap font-sans font-semibold text-[12.5px] text-ink-muted">CCK-{String(serial).padStart(3, "0")}</span>
             </div>
           </div>
           <a

@@ -42,7 +42,7 @@ export function CtaBand({ title = "Come build with us.", lead = "No fees, no app
       <BeadRing size={300} className="pointer-events-none absolute -left-24 -top-24 -z-10 opacity-15 [&_circle]:fill-ink" />
       <Container className="flex flex-col items-start gap-8 py-20 sm:py-24 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.26em] text-on-band-soft">Karibu</p>
+          <p className="font-sans font-semibold text-[13px] text-on-band-soft">Karibu</p>
           <h2 className="mt-4 text-5xl leading-[1] text-paper-card sm:text-7xl">{title}</h2>
           <p className="mt-5 text-lg leading-relaxed text-paper-card">{lead}</p>
         </div>
@@ -62,7 +62,7 @@ export function EventCard({ event, priority }: { event: Event; priority?: boolea
       <div className="relative">
         {event.cover.src ? <Photo photo={event.cover} className="aspect-[4/3]" priority={priority} /> : <EventPoster event={event} className="aspect-[4/3]" showDate={false} />}
         <div className="absolute right-4 top-4 flex flex-col items-center rounded-2xl bg-paper-card px-3 py-2 text-center shadow-[var(--shadow-card)]">
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-clay">{formatDate(event.startsAt, { month: "short" })}</span>
+          <span className="font-sans font-semibold text-[12.5px] text-clay">{formatDate(event.startsAt, { month: "short" })}</span>
           <span className="font-serif text-3xl leading-none text-ink">{formatDate(event.startsAt, { day: "numeric" })}</span>
         </div>
       </div>
@@ -78,7 +78,7 @@ export function EventCard({ event, priority }: { event: Event; priority?: boolea
           </Link>
         </h3>
         <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-ink-soft">{event.summary}</p>
-        <p className="mt-auto pt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">{monthYear(event.startsAt)} · {event.status === "past" ? "Recap" : "Register"} →</p>
+        <p className="mt-auto pt-5 font-sans font-semibold text-[13px] text-ink-muted">{monthYear(event.startsAt)} · {event.status === "past" ? "Recap" : "Register"} →</p>
       </div>
     </article>
   );
@@ -87,7 +87,7 @@ export function EventCard({ event, priority }: { event: Event; priority?: boolea
 export function PostCard({ post, large }: { post: Post; large?: boolean }) {
   return (
     <article className={cn("group relative flex h-full flex-col rounded-[var(--radius-card)] border border-sand-2/70 bg-paper-card p-6 shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] sm:p-7", large && "sm:p-10")}>
-      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">{formatDate(post.publishedAt)} · {post.readingMinutes} min read</p>
+      <p className="font-sans font-semibold text-[13px] text-ink-muted">{formatDate(post.publishedAt)} · {post.readingMinutes} min read</p>
       <h3 className={cn("mt-4 leading-[1.1] text-ink", large ? "text-4xl sm:text-5xl" : "text-[1.6rem]")}>
         <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-hover:text-clay-dark">{post.title}</Link>
       </h3>
@@ -117,7 +117,7 @@ export function FaqList({ items, className }: { items: FaqItem[]; className?: st
 
 export function Breadcrumb({ items }: { items: { href?: string; label: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
+    <nav aria-label="Breadcrumb" className="font-sans font-semibold text-[13px] text-ink-muted">
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((it, i) => (
           <li key={it.label} className="flex items-center gap-2">

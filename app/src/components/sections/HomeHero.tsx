@@ -25,7 +25,7 @@ export function HomeHero({ next, last, serial }: { next: Event | null; last: Eve
             <div data-hero style={{ ["--i" as string]: 0 }}><Eyebrow>Karibu · Claude Community Kenya</Eyebrow></div>
             <h1 className="mt-4 text-[2.65rem] leading-[0.95] tracking-[-0.03em] text-ink sm:mt-6 sm:text-[5rem] lg:text-[6.4rem]">
               <HeroWords text="Where Kenya builds" />{" "}
-              <span className="font-display italic text-clay"><HeroWords text="with Claude." start={3} /></span>
+              <span className="font-display text-clay"><HeroWords text="with Claude." start={3} /></span>
             </h1>
             <p data-hero style={{ ["--i" as string]: 2 }} className="mt-4 max-w-xl text-[17px] leading-relaxed text-ink-soft sm:mt-7 sm:text-xl">
               Free meetups, workshops and build days in Nairobi, Mombasa and Kisumu, for anyone learning and building with Claude.
@@ -48,7 +48,7 @@ export function HomeHero({ next, last, serial }: { next: Event | null; last: Eve
           </div>
           <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-ink-muted">
             <span className="flex items-center gap-2"><span aria-hidden="true" className="size-1.5 rounded-full bg-clay" />{hero.alt}.</span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em]">Mombasa · 2026</span>
+            <span className="font-sans font-semibold text-[13px]">Mombasa · 2026</span>
           </figcaption>
         </figure>
       </div>
@@ -65,7 +65,7 @@ export function HeroStats({ stats }: { stats: { value: string; label: string }[]
           {stats.map((s, i) => (
             <div key={s.label} className={`px-1 py-6 sm:px-6 ${i % 2 ? "border-l border-sand-2 pl-5" : ""} ${i === 2 ? "border-t border-sand-2 lg:border-l lg:border-t-0 lg:pl-6" : ""} ${i === 3 ? "border-t border-sand-2 lg:border-t-0" : ""}`}>
               <dd className="font-serif text-[2.6rem] leading-none text-ink sm:text-6xl">{s.value}</dd>
-              <dt className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">{s.label}</dt>
+              <dt className="mt-2 font-sans font-semibold text-[13px] text-ink-muted">{s.label}</dt>
             </div>
           ))}
         </dl>
@@ -79,7 +79,7 @@ export function PartnerTicker({ partners }: { partners: string[] }) {
   const row = [...partners, ...partners];
   return (
     <section aria-label="Hosts and partners" className="relative overflow-hidden bg-paper py-8">
-      <p className="mx-auto max-w-7xl px-5 font-mono text-[11px] uppercase tracking-[0.22em] text-clay sm:px-8">Hosted with</p>
+      <p className="mx-auto max-w-7xl px-5 font-sans font-semibold text-[13px] text-clay sm:px-8">Hosted with</p>
       <div className="relative mt-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
         <ul className="marquee-track flex w-max items-center gap-12 whitespace-nowrap" aria-hidden="false">
           {row.map((p, i) => (

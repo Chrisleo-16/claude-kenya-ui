@@ -54,7 +54,7 @@ export function ShowcaseFeed() {
       <div className="mt-8" aria-live="polite" aria-busy={posts === null && !failed}>
         {failed ? (
           <div className="rounded-[1.5rem] border border-dashed border-sand-2 bg-paper-card p-10 text-center">
-            <p className="font-display text-3xl italic text-ink">Pole sana, the feed did not load.</p>
+            <p className="font-display text-3xl text-ink">Pole sana, the feed did not load.</p>
             <p className="mt-2 text-ink-soft">Nothing is wrong with your device. Try again in a moment.</p>
             <button type="button" onClick={retry} className="mt-6 inline-flex h-12 items-center rounded-full bg-clay px-6 font-semibold text-paper-card hover:bg-clay-dark">Try again</button>
           </div>
@@ -71,7 +71,7 @@ export function ShowcaseFeed() {
               <li key={p.id} className="group flex flex-col rounded-[1.5rem] border border-sand-2/80 bg-paper-card p-6 shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
                 <div className="flex items-center justify-between">
                   <span className="rounded-full bg-clay/10 px-3 py-1 text-xs font-semibold text-clay-dark">{p.category}</span>
-                  <span className="font-mono text-[11px] text-ink-muted">{formatDate(p.createdAt, { day: "numeric", month: "short" })}</span>
+                  <span className="font-sans font-semibold text-[13px] text-ink-muted">{formatDate(p.createdAt, { day: "numeric", month: "short" })}</span>
                 </div>
                 <h3 className="mt-5 text-2xl leading-snug text-ink">{p.title}</h3>
                 <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-soft">{p.summary}</p>

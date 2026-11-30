@@ -21,8 +21,8 @@ export default async function ResourcesPage() {
             {guides.map((g, i) => (
               <li key={g.slug}>
                 <Link href={`/resources/${g.slug}`} className={cn("group relative flex h-full min-h-72 flex-col overflow-hidden rounded-[1.75rem] p-7 shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]", tones[i], tones[i].includes("paper-card") && "border border-sand-2/80")}>
-                  <span aria-hidden="true" className="absolute -right-3 -top-8 font-display text-[9rem] italic leading-none opacity-15">{g.number}</span>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] opacity-80">Guide {g.number} · {g.minutes} min</p>
+                  <span aria-hidden="true" className="absolute -right-3 -top-8 font-display text-[9rem] leading-none opacity-15">{g.number}</span>
+                  <p className="font-sans font-semibold text-[13px] opacity-80">Guide {g.number} · {g.minutes} min</p>
                   <h2 className="mt-auto pt-16 text-4xl">{g.title}</h2>
                   <p className="mt-3 opacity-90">{g.summary}</p>
                   <span className="mt-6 text-sm font-semibold">Start the guide →</span>

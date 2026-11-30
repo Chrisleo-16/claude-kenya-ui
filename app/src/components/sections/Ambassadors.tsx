@@ -19,13 +19,13 @@ export function Ambassadors({ team }: { team: TeamMember[] }) {
           <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem]">
             {m.placeholder ? <PortraitPlaceholder city={m.city} /> : <Photo photo={peterPortrait} className="absolute inset-0" sizes="(min-width: 1024px) 25vw, 50vw" />}
           </div>
-          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-clay">{m.city}</p>
+          <p className="mt-4 font-sans font-semibold text-[13px] text-clay">{m.city}</p>
           <h3 className="mt-1 text-2xl text-ink">{m.placeholder ? `${m.city} host` : m.name}</h3>
           <p className="text-sm text-ink-muted">{m.placeholder ? "Portrait coming soon" : m.role}</p>
         </li>
       ))}
       <li className="relative flex flex-col overflow-hidden rounded-[1.5rem] border-2 border-dashed border-clay/50 bg-paper-card p-6">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-clay">Open role</p>
+        <p className="font-sans font-semibold text-[13px] text-clay">Open role</p>
         <h3 className="mt-2 text-2xl leading-tight text-ink">Bring CCK to your town</h3>
         <p className="mt-2 text-sm text-ink-soft">Eldoret, Nakuru, Nyeri, Thika? Five people and a room is enough to start.</p>
         <KenyaMap className="mx-auto my-3 w-full max-w-[150px] flex-1" fill="var(--paper)" label={false} />
@@ -44,7 +44,7 @@ function PortraitPlaceholder({ city }: { city: City }) {
         <circle cx="50" cy="52" r="20" fill="currentColor" />
         <path d="M10 125c4-28 20-40 40-40s36 12 40 40z" fill="currentColor" />
       </svg>
-      <span className="absolute left-4 top-4 font-display text-4xl italic text-paper-card">{city}</span>
+      <span className="absolute left-4 top-4 font-display text-4xl text-paper-card">{city}</span>
       <div aria-hidden="true" className="kanga-strip absolute inset-x-0 bottom-0 h-2" />
     </div>
   );

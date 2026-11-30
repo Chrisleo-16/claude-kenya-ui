@@ -166,7 +166,7 @@ export function FormCard({ title, children, step }: { title: string; children: R
   return (
     <section className="rounded-[1.5rem] border border-sand-2/80 bg-paper-card p-6 shadow-[var(--shadow-card)] sm:p-8">
       <div className="mb-6 flex items-center gap-3">
-        {step && <span className="grid size-8 place-items-center rounded-full bg-ink font-mono text-xs text-paper-card">{step}</span>}
+        {step && <span className="grid size-8 place-items-center rounded-full bg-ink font-sans font-semibold text-[13px] text-paper-card">{step}</span>}
         <h2 className="text-2xl text-ink">{title}</h2>
       </div>
       <div className="space-y-5">{children}</div>
@@ -179,7 +179,7 @@ export function SuccessPanel({ title, children, onReset }: { title: string; chil
     <div role="status" className="animate-rise overflow-hidden rounded-[1.5rem] border border-sand-2 bg-paper-card text-center shadow-[var(--shadow-lift)]">
       <div className="kikoi h-2" />
       <div className="px-6 py-12 sm:px-12">
-        <p className="font-mono text-xs uppercase tracking-[0.26em] text-clay">Asante sana</p>
+        <p className="font-sans font-semibold text-[13px] text-clay">Asante sana</p>
         <h2 className="mt-3 text-4xl text-ink">{title}</h2>
         <div className="mx-auto mt-4 max-w-md text-ink-soft">{children}</div>
         {onReset && (

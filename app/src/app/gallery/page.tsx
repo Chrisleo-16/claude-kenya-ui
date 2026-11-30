@@ -16,7 +16,7 @@ export default async function GalleryPage() {
   return (
     <>
       <PageHero eyebrow="Gallery" title={<>The faces <em className="font-display text-clay">of CCK.</em></>} lead="Every photo here is from a real community event. Select one to see it larger.">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">{realPhotos.length} photos · {eventAlbums.length} event albums</p>
+        <p className="font-sans font-semibold text-[13px] text-ink-muted">{realPhotos.length} photos · {eventAlbums.length} event albums</p>
       </PageHero>
       <section className="pb-20">
         <Container>
@@ -36,7 +36,7 @@ export default async function GalleryPage() {
                   <Link href={`/events/${a.eventSlug}`} className="group block overflow-hidden rounded-[1.5rem] bg-paper-card shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
                     <EventPoster event={ev} size="sm" showDate={false} className="aspect-[4/3]" />
                     <div className="p-5">
-                      <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-clay">{formatDate(a.date, { day: "numeric", month: "short", year: "numeric" })}</p>
+                      <p className="font-sans font-semibold text-[13px] text-clay">{formatDate(a.date, { day: "numeric", month: "short", year: "numeric" })}</p>
                       <h3 className="mt-1 text-xl leading-snug text-ink group-hover:text-clay-dark">{a.title}</h3>
                       <p className="mt-2 text-sm text-ink-muted">{ready ? `${ready} photos` : "Photos being uploaded"}</p>
                     </div>

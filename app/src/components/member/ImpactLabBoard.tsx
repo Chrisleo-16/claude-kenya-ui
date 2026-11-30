@@ -64,7 +64,7 @@ function CohortHeader({ cohort }: { cohort: Cohort }) {
   return (
     <section className="relative isolate overflow-hidden rounded-[1.75rem] bg-ink p-7 text-on-dark sm:p-9">
       <div aria-hidden="true" className="kanga-strip absolute inset-x-0 top-0 h-2" />
-      <div className="flex flex-wrap items-center gap-3"><span className="font-mono text-[11px] uppercase tracking-[0.22em] text-clay-light">Impact Lab</span><TimeBadge startsAt={cohort.startsAt} endsAt={cohort.endsAt} /></div>
+      <div className="flex flex-wrap items-center gap-3"><span className="font-sans font-semibold text-[13px] text-clay-light">Impact Lab</span><TimeBadge startsAt={cohort.startsAt} endsAt={cohort.endsAt} /></div>
       <h1 className="mt-4 text-4xl leading-tight text-on-dark sm:text-5xl">{cohort.title}</h1>
       <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-3">
         <div><dt className="text-on-dark-muted">When</dt><dd className="mt-1 font-semibold">{formatDate(cohort.startsAt, { weekday: "short", day: "numeric", month: "short" })}, {t(cohort.startsAt)} to {formatDate(cohort.endsAt, { weekday: "short" })} {t(cohort.endsAt)} EAT</dd></div>
@@ -83,7 +83,7 @@ function TeamCard({ team }: { team: Team }) {
     <section aria-labelledby="team-h" className="rounded-[1.75rem] border border-sand-2/80 bg-paper-card p-7 shadow-[var(--shadow-card)]">
       <div className="flex flex-wrap items-start justify-between gap-6">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-clay">Your team · {team.table}</p>
+          <p className="font-sans font-semibold text-[13px] text-clay">Your team · {team.table}</p>
           <h2 id="team-h" className="mt-2 text-3xl text-ink">{team.name}</h2>
           <p className="mt-1 text-sm text-ink-muted">{team.mix}</p>
         </div>
@@ -135,7 +135,7 @@ function TrackSelector({ cohort, initial }: { cohort: Cohort; initial: string })
         <p className="text-ink-soft">{t.problem}</p>
         <p><span className="font-semibold text-ink">Who it helps: </span><span className="text-ink-soft">{t.whoItHelps}</span></p>
         <ul className="flex flex-wrap gap-2">{t.rules.map((r) => <li key={r} className="rounded-full bg-paper-alt px-3 py-1.5 text-xs text-ink-soft">{r}</li>)}</ul>
-        <p className="rounded-2xl bg-paper-alt px-4 py-3 font-display text-lg italic text-ink">The judges ask: {t.question}</p>
+        <p className="rounded-2xl bg-paper-alt px-4 py-3 font-display text-lg text-ink">The judges ask: {t.question}</p>
       </div>
     </section>
   );
@@ -208,7 +208,7 @@ function Checklist({ storageKey }: { storageKey: string }) {
   };
   return (
     <section aria-labelledby="chk-h" className="rounded-[1.75rem] bg-paper-alt p-7">
-      <div className="flex items-center justify-between"><h2 id="chk-h" className="text-2xl text-ink">First 30 minutes</h2><span className="font-mono text-xs text-ink-muted">{done.length}/{checklist.length}</span></div>
+      <div className="flex items-center justify-between"><h2 id="chk-h" className="text-2xl text-ink">First 30 minutes</h2><span className="font-sans font-semibold text-[13px] text-ink-muted">{done.length}/{checklist.length}</span></div>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-sand"><div className="h-full rounded-full bg-clay transition-[width]" style={{ width: `${(done.length / checklist.length) * 100}%` }} /></div>
       <ul className="mt-5 space-y-3">
         {checklist.map((c, i) => (
@@ -257,7 +257,7 @@ function Rules({ cohort }: { cohort: Cohort }) {
   return (
     <section aria-labelledby="rules-h" className="kanga-frame rounded-sm bg-paper-card p-7">
       <h2 id="rules-h" className="text-2xl text-ink">House rules</h2>
-      <ol className="mt-4 space-y-3">{cohort.rules.map((r, i) => <li key={r} className="flex gap-3 text-[15px] text-ink-soft"><span className="font-display text-xl italic text-clay">{i + 1}</span>{r}</li>)}</ol>
+      <ol className="mt-4 space-y-3">{cohort.rules.map((r, i) => <li key={r} className="flex gap-3 text-[15px] text-ink-soft"><span className="font-display text-xl text-clay">{i + 1}</span>{r}</li>)}</ol>
     </section>
   );
 }

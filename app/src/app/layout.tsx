@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -10,11 +9,7 @@ import { SearchPalette } from "@/components/layout/SearchPalette";
 import { buildSearchIndex } from "@/lib/search-index";
 import { Toaster } from "@/components/states/Toast";
 
-// All four families are SIL Open Font Licence and already used by the live site.
-const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", display: "swap", style: ["normal", "italic"] });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", style: ["normal", "italic"] });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+// Fonts: Anthropic Serif Display and Anthropic Sans Display, set in globals.css to match Claude Community Australia.
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -28,7 +23,7 @@ export const viewport: Viewport = { themeColor: "#a84e2d" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-KE" suppressHydrationWarning className={`${newsreader.variable} ${inter.variable} ${fraunces.variable} ${mono.variable}`}>
+    <html lang="en-KE" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SPLASH_PREPAINT_SCRIPT }} />
       </head>

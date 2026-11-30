@@ -37,20 +37,20 @@ export function TeamGrid({ team }: { team: TeamMember[] }) {
               <span className="grid size-full place-items-center rounded-full bg-paper-alt font-serif text-xl text-ink-muted">{m.city[0]}</span>
             </span>
             <div>
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-clay">{m.city}</p>
+              <p className="font-sans font-semibold text-[13px] text-clay">{m.city}</p>
               <h3 className="text-2xl text-ink">{m.role}</h3>
             </div>
           </div>
           <p className="mt-4 flex-1 text-[15px] leading-relaxed text-ink-soft">{m.bio}</p>
           <div className="mt-5 flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wide text-ink-muted">Open role</span>
+            <span className="text-xs font-semibold tracking-wide text-ink-muted">Open role</span>
             <a href="/get-involved?role=volunteer" className="text-sm font-semibold text-clay hover:underline">Volunteer →</a>
           </div>
         </article>
       ))}
       <article className="relative overflow-hidden rounded-[1.5rem] bg-clay p-6 text-paper-card sm:col-span-2 lg:col-span-2">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-on-band-soft">Plus</p>
-        <p className="mt-3 font-display text-3xl italic leading-tight">the volunteers who set up chairs, answer questions, and keep the rooms warm.</p>
+        <p className="font-sans font-semibold text-[13px] text-on-band-soft">Plus</p>
+        <p className="mt-3 font-display text-3xl leading-tight">the volunteers who set up chairs, answer questions, and keep the rooms warm.</p>
         <a href={site.links.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex h-11 items-center rounded-full bg-paper-card px-5 text-sm font-semibold text-clay-dark">Say hello on WhatsApp<span className="sr-only"> (opens in a new tab)</span></a>
       </article>
     </div>

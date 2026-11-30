@@ -35,8 +35,8 @@ export default async function ImpactLabPage({ params }: PageProps<"/impact-lab/[
             </div>
             <div className="relative overflow-hidden rounded-[1.75rem] bg-clay p-7 text-paper-card shadow-[var(--shadow-lift)]">
               <BeadRing size={300} className="pointer-events-none absolute -right-16 -top-16 opacity-30 [&_circle]:fill-paper-card" />
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-on-band-soft">Champion</p>
-              <p className="mt-2 font-display text-6xl italic">{lab.champion}</p>
+              <p className="font-sans font-semibold text-[13px] text-on-band-soft">Champion</p>
+              <p className="mt-2 font-display text-6xl">{lab.champion}</p>
             </div>
           </div>
         </Container>
@@ -47,7 +47,7 @@ export default async function ImpactLabPage({ params }: PageProps<"/impact-lab/[
             {lab.stats.map((s) => (
               <div key={s.label} className="border-l-2 border-clay pl-5">
                 <dd className="font-serif text-6xl text-on-dark">{s.value}</dd>
-                <dt className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-on-dark-muted">{s.label}</dt>
+                <dt className="mt-2 font-sans font-semibold text-[13px] text-on-dark-muted">{s.label}</dt>
               </div>
             ))}
           </dl>
@@ -59,8 +59,8 @@ export default async function ImpactLabPage({ params }: PageProps<"/impact-lab/[
           <ol className="mt-10 grid gap-5 md:grid-cols-3">
             {lab.tracks.map((t, i) => (
               <li key={t.name} className="relative overflow-hidden rounded-[1.75rem] border border-sand-2/80 bg-paper-card p-7">
-                <span aria-hidden="true" className="absolute -right-2 -top-6 font-display text-[7rem] italic text-sand">{i + 1}</span>
-                <p className="relative font-mono text-[11px] uppercase tracking-[0.2em] text-clay">Track</p>
+                <span aria-hidden="true" className="absolute -right-2 -top-6 font-display text-[7rem] text-sand">{i + 1}</span>
+                <p className="relative font-sans font-semibold text-[13px] text-clay">Track</p>
                 <h3 className="relative mt-2 text-3xl text-ink">{t.name}</h3>
                 <p className="relative mt-3 text-ink-soft">{t.description}</p>
                 <p className="relative mt-6 border-t border-sand-2 pt-4 text-sm text-ink-muted">Winner</p>

@@ -36,7 +36,7 @@ export default function CodeOfConductPage() {
             <h2 className="text-3xl text-ink">Enforcement</h2>
             <ol className="mt-6 grid gap-4 sm:grid-cols-3">
               {[["1", "First offence", "Warning"], ["2", "Repeated", "Temporary ban"], ["3", "Severe", "Permanent ban"]].map(([n, a, b]) => (
-                <li key={n} className="rounded-2xl bg-paper-alt p-5"><span className="font-display text-5xl italic text-clay">{n}</span><p className="mt-2 text-sm text-ink-muted">{a}</p><p className="font-semibold text-ink">{b}</p></li>
+                <li key={n} className="rounded-2xl bg-paper-alt p-5"><span className="font-display text-5xl text-clay">{n}</span><p className="mt-2 text-sm text-ink-muted">{a}</p><p className="font-semibold text-ink">{b}</p></li>
               ))}
             </ol>
             <p className="mt-5 text-ink-soft">Organisers reserve the right to remove anyone who violates this code of conduct.</p>

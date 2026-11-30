@@ -47,7 +47,7 @@ export function StatesDemo() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {kinds.map((k) => (
             <button key={k} type="button" onClick={() => show(k, { details: k === "validation" ? ["Enter an email address like you@example.com.", "Give your project a title."] : undefined, onRetry: () => new Promise((r) => setTimeout(r, 900)) })} className="rounded-2xl border border-sand-2 bg-paper-card p-4 text-left hover:border-clay">
-              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-clay">{k}</span>
+              <span className="font-sans font-semibold text-[13px] text-clay">{k}</span>
               <span className="mt-1 block font-semibold text-ink">{errorCopy[k].title}</span>
             </button>
           ))}

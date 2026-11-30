@@ -41,7 +41,7 @@ export function SiteHeader() {
         Skip to main content
       </a>
       <div className="bg-clay text-paper-card">
-        <p className="mx-auto max-w-7xl px-5 py-2 text-center font-display text-[13.5px] italic sm:px-8">
+        <p className="mx-auto max-w-7xl px-5 py-2 text-center font-display text-[13.5px] sm:px-8">
           <span aria-hidden="true" className="mr-2 not-italic">✳</span>
           Kenya&apos;s independent Claude builder community<span className="hidden sm:inline">. Nairobi, Mombasa, Kisumu.</span>
         </p>
@@ -60,7 +60,7 @@ export function SiteHeader() {
                     href={n.href}
                     aria-current={isActive(n.href) ? "page" : undefined}
                     className={cn(
-                      "relative rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors",
+                      "relative rounded-full px-3.5 py-2 text-[14.5px] font-semibold transition-colors",
                       isActive(n.href) ? "text-ink" : "text-ink-soft hover:text-ink",
                     )}
                   >
@@ -75,7 +75,7 @@ export function SiteHeader() {
             <button type="button" onClick={openSearch} aria-label="Search the site" className="hidden h-10 items-center gap-2 rounded-full border border-sand-2 bg-paper-card pl-3.5 pr-2 text-sm text-ink-muted hover:border-ink-faint md:inline-flex">
               <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
               <span className="hidden xl:inline">Search</span>
-              <kbd className="rounded-md border border-sand-2 bg-paper px-1.5 py-0.5 font-mono text-[11px]">⌘K</kbd>
+              <kbd className="rounded-md border border-sand-2 bg-paper px-1.5 py-0.5 font-[ui-sans-serif,system-ui,sans-serif] text-[13px]">⌘K</kbd>
             </button>
             <button type="button" onClick={openSearch} aria-label="Search the site" className="grid size-11 place-items-center rounded-full border border-sand-2 bg-paper-card md:hidden">
               <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
@@ -86,7 +86,7 @@ export function SiteHeader() {
                 Dashboard
               </Link>
             ) : (
-              <Link href="/login" className="hidden rounded-full px-3.5 py-2 text-[14.5px] font-medium text-ink-soft hover:text-ink sm:block">
+              <Link href="/login" className="hidden rounded-full px-3.5 py-2 text-[14.5px] font-semibold text-ink-soft hover:text-ink sm:block">
                 Sign in
               </Link>
             )}

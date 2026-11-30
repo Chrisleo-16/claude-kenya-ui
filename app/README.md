@@ -79,11 +79,38 @@ All colours are the existing brand colours, unchanged. They live in `src/app/glo
 | Claude orange / black / ivory | `#d97757` / `#141413` / `#faf9f5` | Clawd and small accents only |
 | error | `#a03024` | Errors |
 
-Type: Newsreader (headings), Fraunces italic (display moments), Inter (body), JetBrains Mono (labels), all via `next/font/google` and open licensed.
+Type matches Claude Community Australia (claudecommunity.com.au) exactly, read from its computed styles on 30 November 2026:
+
+| Role | Family and fallbacks | Weight |
+| --- | --- | --- |
+| Headings, display numbers, card titles, sub-lines | `"Anthropic Serif Display", Georgia, "Times New Roman", serif` | 300 |
+| Body copy and inline links | `"Anthropic Serif Display", Georgia, "Times New Roman", serif` | 400 |
+| Labels, navigation, buttons, chips, dates | `"Anthropic Sans Display", Helvetica, Arial, sans-serif` | 600 |
+| Code | `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace` | 400 |
+
+No italics, no uppercase labels and no extra display face. `font-display` and `font-serif` are the same serif; the poster feel comes from size and layout only.
+Australia self-hosts one static cut of each Anthropic face (Serif Display Light, Sans Display Semibold) for weights 100 to 900. Those files are Anthropic brand fonts and are not in this repo.
+TODO(brand): request them from Anthropic through the Claude Community Ambassadors program, add them to `public/fonts/` and add a `url()` to the two `@font-face` rules in `globals.css`. Until then the Georgia and Helvetica fallbacks render.
 
 Kenyan identity comes only from patterns drawn in the brand colours (beadwork rings, kikoi stripes, kanga borders), real community photos and light Swahili copy. Pattern classes: `.kikoi`, `.kikoi-v`, `.beads-field`, `.kanga-frame`, `.kanga-strip`, `.bead-ring`.
 
 Contrast was checked: clay on paper 4.8:1, ink-faint on paper 4.58:1, clay-light on ink 6.6:1, paper-card on clay 5.2:1. Claude orange is decorative only.
+
+## Summit Season home (branch `summit-season`)
+The home page follows the "Summit Season" direction in `../world-class-references.md`. References guided layout and motion only; nothing was copied.
+
+Order: Clawd loader (animation unchanged, no skip button; its caption now uses the Australia serif) → Mount Kenya contour hero with a fixed "Next meetup" ticket (bottom left on desktop, bottom bar on phones, hidden over the footer) → the +254 photo reveal → fixtures rail with date-stub tickets (past events greyed and marked "Recap") and a next-fixture block → manifesto with three words turning Claude orange and a self-drawing "Karibu" → stats that count up once → "Season moments" trading cards over a ghosted MSIMU → players (organisers and the build day podium) → "Pick your role" deck → talks and learning → partners and the single orange "Tuko pamoja" band → footer with contours and Clawd's flag.
+Components live in `src/components/summit/`.
+
+Motion tokens (`src/lib/motion.ts`, mirrored as CSS variables in `globals.css`):
+- Eases: editorial `cubic-bezier(.65,.05,.36,1)`, UI `cubic-bezier(.4,0,.2,1)`, cover `cubic-bezier(.85,0,.15,1)`, reveal `cubic-bezier(.16,1,.3,1)` (registered with GSAP CustomEase).
+- Durations: UI 0.25 s, reveals 0.7 s, cover moves 1.2 s. Staggers: 0.02 s per character, 0.07 s per line.
+- Scroll: scenes start at "top 80%" with scrub 0.6. One Lenis instance (lerp 0.12) on desktop fine pointers only; phones keep native scroll.
+- Reduced motion: no smooth scroll, scrub, parallax, pin or tilt. Every scene shows its finished state, and the +254 section becomes a still photo with the numerals as a caption.
+- Scenes run inside `gsap.matchMedia()` and are reverted on unmount.
+
+Data: every figure on the home page comes from the live site. Mombasa and Kisumu organiser portraits are labelled placeholders, and the build day agenda is labelled as a sample.
+Screenshots and scroll recordings: `../redesign-screenshots/summit-season/` (capture script `scripts/summit-shoot.py`).
 
 ## Where to connect the backend
 

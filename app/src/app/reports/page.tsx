@@ -21,7 +21,7 @@ export default async function ReportsPage() {
                 <>
                   {i === 0 && <BeadRing size={380} className="pointer-events-none absolute -right-20 -top-20 opacity-25" />}
                   <div className="relative">
-                    <p className={`font-mono text-[11px] uppercase tracking-[0.2em] ${i === 0 ? "text-on-band-soft" : "text-clay"}`}>{r.kind} · {formatDate(r.date)}</p>
+                    <p className={`font-sans font-semibold text-[13px] ${i === 0 ? "text-on-band-soft" : "text-clay"}`}>{r.kind} · {formatDate(r.date)}</p>
                     <h2 className={`mt-4 text-3xl leading-tight sm:text-4xl ${i === 0 ? "text-paper-card" : "text-ink"}`}>{r.title}</h2>
                     <p className={`mt-3 ${i === 0 ? "text-paper-card" : "text-ink-soft"}`}>{r.summary}</p>
                     <p className={`mt-6 text-sm font-semibold ${i === 0 ? "text-paper-card" : "text-clay"}`}>{r.external ? "Open the PDF" : "Read the report"} →{r.external && <span className="sr-only"> (opens in a new tab)</span>}</p>

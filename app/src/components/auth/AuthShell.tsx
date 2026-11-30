@@ -14,8 +14,8 @@ export function AuthShell({ title, lead, children, photo, quote, footer }: { tit
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-transparent" />
           <BeadRing size={420} className="pointer-events-none absolute -right-24 -top-24 opacity-30 [&_circle]:fill-paper-card" />
           <div className="absolute inset-x-10 bottom-10 text-paper-card">
-            <p className="font-mono text-xs uppercase tracking-[0.26em] text-on-band-soft">Karibu</p>
-            <p className="mt-3 max-w-md font-display text-4xl italic leading-tight">{quote}</p>
+            <p className="font-sans font-semibold text-[13px] text-on-band-soft">Karibu</p>
+            <p className="mt-3 max-w-md font-display text-4xl leading-tight">{quote}</p>
           </div>
           <div aria-hidden="true" className="kikoi-v absolute inset-y-0 right-0 w-2.5" />
         </div>
