@@ -7,18 +7,18 @@
 export default function GlobalError({ retry }: { error: unknown; retry: () => void }) {
   return (
     <html lang="en-KE">
-      <body style={{ margin: 0, background: "#f4eee3", color: "#23201b", fontFamily: '"Anthropic Serif Display", Georgia, "Times New Roman", serif', fontWeight: 400 }}>
+      <body style={{ margin: 0, background: "#f4eee3", color: "#23201b", fontFamily: "Inter, system-ui, sans-serif", letterSpacing: "-0.01em" }}>
         <div style={{ height: 8, background: "repeating-linear-gradient(90deg,#a84e2d 0 28px,#f4eee3 28px 31px,#23201b 31px 37px,#f4eee3 37px 40px,#e6906f 40px 58px,#e4dac8 58px 64px)" }} />
         <main style={{ maxWidth: 640, margin: "0 auto", padding: "15vh 24px" }}>
-          <p style={{ fontFamily: '"Anthropic Sans Display", Helvetica, Arial, sans-serif', fontWeight: 600, fontSize: 14, lineHeight: 1, color: "#a84e2d" }}>Pole sana</p>
-          <h1 style={{ fontSize: 52, lineHeight: 1.05, fontWeight: 300, margin: "16px 0" }}>Something went wrong on our side.</h1>
-          <p style={{ fontSize: 18, lineHeight: 1.6, color: "#5c5349" }}>
+          <p style={{ font: "500 12px/1 Inter, system-ui, sans-serif", letterSpacing: "-0.01em", textTransform: "uppercase", color: "#a84e2d" }}>Sorry</p>
+          <h1 style={{ fontSize: 52, lineHeight: 1.05, fontWeight: 500, margin: "16px 0" }}>Something went wrong on our side.</h1>
+          <p style={{ fontFamily: "system-ui, sans-serif", fontSize: 18, lineHeight: 1.6, color: "#5c5349" }}>
             The site could not finish loading. It is not something you did. Please try again, or come back in a few minutes.
           </p>
-          <div style={{ display: "flex", gap: 12, marginTop: 32, fontFamily: '"Anthropic Sans Display", Helvetica, Arial, sans-serif' }}>
-            <button type="button" onClick={() => retry()} style={{ height: 48, padding: "0 28px", borderRadius: 999, border: 0, background: "#a84e2d", color: "#fbf7f0", fontWeight: 600, fontSize: 16, cursor: "pointer" }}>Try again</button>
+          <div style={{ display: "flex", gap: 12, marginTop: 32, fontFamily: "system-ui, sans-serif" }}>
+            <button type="button" onClick={() => retry()} style={{ height: 48, padding: "0 28px", borderRadius: 999, border: 0, background: "#a84e2d", color: "#fbf7f0", fontWeight: 500, fontSize: 16, cursor: "pointer" }}>Try again</button>
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-            <a href="/" style={{ height: 48, padding: "0 24px", borderRadius: 999, border: "1.5px solid #23201b", color: "#23201b", fontWeight: 600, display: "inline-flex", alignItems: "center", textDecoration: "none" }}>Go home</a>
+            <a href="/" style={{ height: 48, padding: "0 24px", borderRadius: 999, border: "1.5px solid #23201b", color: "#23201b", fontWeight: 500, display: "inline-flex", alignItems: "center", textDecoration: "none" }}>Go home</a>
           </div>
         </main>
       </body>

@@ -24,13 +24,13 @@ function Stub({ e }: { e: Event }) {
         }
       >
         <div className="flex w-[5.25rem] shrink-0 flex-col items-center justify-center border-r-2 border-dashed border-sand-2 bg-paper-card/60 py-5 text-center">
-          <span className="font-sans font-semibold text-[13px]">{formatDate(e.startsAt, { month: "short" })}</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.18em]">{formatDate(e.startsAt, { month: "short" })}</span>
           <span className="font-display text-[2.6rem] leading-none text-ink">{formatDate(e.startsAt, { day: "numeric" })}</span>
-          <span className="mt-1 font-sans font-semibold text-[13px]">{formatDate(e.startsAt, { year: "numeric" })}</span>
+          <span className="mt-1 font-mono text-[12px]">{formatDate(e.startsAt, { year: "numeric" })}</span>
         </div>
         <div aria-hidden="true" className="kikoi w-1.5 shrink-0 opacity-50 grayscale group-hover:opacity-100 group-hover:grayscale-0" />
         <div className="flex min-w-0 flex-1 flex-col p-4">
-          <div className="flex items-center gap-2 font-sans font-semibold text-[13px]">
+          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em]">
             <span className="rounded-full border border-current/30 px-2 py-0.5">{e.city}</span>
             {past && <span className="rounded-full bg-sand px-2 py-0.5 text-ink-soft">Recap</span>}
           </div>
@@ -62,15 +62,15 @@ export function Fixtures({ events, next, seasonLabel }: { events: Event[]; next:
             <div className="flex size-28 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-on-dark-faint text-center">
               {next ? (
                 <>
-                  <span className="font-sans font-semibold text-[13px] text-clay-light">{formatDate(next.startsAt, { month: "short" })}</span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-clay-light">{formatDate(next.startsAt, { month: "short" })}</span>
                   <span className="font-display text-5xl leading-none">{formatDate(next.startsAt, { day: "numeric" })}</span>
                 </>
               ) : (
-                <span className="px-3 font-sans font-semibold text-[13px] leading-relaxed text-on-dark-soft">Date to be announced</span>
+                <span className="px-3 font-mono text-[11px] uppercase tracking-[0.18em] leading-relaxed text-on-dark-soft">Date to be announced</span>
               )}
             </div>
             <div>
-              <p className="font-sans font-semibold text-[13px] text-clay-light">Next fixture</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-clay-light">Next fixture</p>
               <p className="mt-2 font-display text-3xl leading-tight sm:text-5xl">{next ? next.title : "The next meetup is being planned."}</p>
               <p className="mt-3 max-w-xl text-on-dark-soft">
                 {next ? `${next.venue} · ${formatDate(next.startsAt, { weekday: "long", day: "numeric", month: "long" })}` : "Invites go out on WhatsApp and Luma first. Nairobi, Mombasa and Kisumu, always free."}

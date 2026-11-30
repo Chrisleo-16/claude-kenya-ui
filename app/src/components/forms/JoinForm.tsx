@@ -19,7 +19,7 @@ export function JoinForm() {
   });
   if (done) {
     return (
-      <SuccessPanel title="Karibu sana!" onReset={() => setDone(false)}>
+      <SuccessPanel title="Welcome in!" onReset={() => setDone(false)}>
         <p>You are on the list. The fastest way in is the WhatsApp group.</p>
         <a href={site.links.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-12 items-center rounded-full bg-clay px-6 font-semibold text-paper-card">Open WhatsApp<span className="sr-only"> (opens in a new tab)</span></a>
       </SuccessPanel>

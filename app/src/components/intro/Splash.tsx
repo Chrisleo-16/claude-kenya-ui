@@ -60,6 +60,6 @@ export function Splash() {
   if (finished) return null;
 
   return (
-    <div id="cck-loader" role="status" aria-label="Loading Claude Community Kenya. Karibu." dangerouslySetInnerHTML={{ __html: INTRO_MARKUP }} />
+    <div id="cck-loader" role="status" aria-label="Loading Claude Community Kenya." dangerouslySetInnerHTML={{ __html: INTRO_MARKUP }} />
   );
 }

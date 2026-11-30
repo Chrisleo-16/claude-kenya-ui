@@ -2,7 +2,7 @@
 
 /**
  * Season moments: trading cards of real photos and verified results, on a native
- * scroll-snap carousel over a faint ghosted "MSIMU" (season). The ghost word drifts a
+ * scroll-snap carousel over a faint ghosted "SEASON". The ghost word drifts a
  * little with scroll on desktop only; it stays still for reduced motion and touch.
  */
 import { useLayoutEffect, useRef } from "react";
@@ -28,15 +28,15 @@ function Card({ m }: { m: Moment }) {
               {m.stats?.map((s) => (
                 <p key={s.k} className="flex items-baseline justify-between border-b border-dark-border pb-2">
                   <span className="font-display text-5xl leading-none">{s.v}</span>
-                  <span className="font-sans font-semibold text-[13px] text-on-dark-muted">{s.k}</span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-on-dark-muted">{s.k}</span>
                 </p>
               ))}
             </div>
           )}
-          <span className="absolute left-3 top-3 rounded-full bg-paper-card px-2.5 py-1 font-sans font-semibold text-[13px] text-ink">No. {m.no}</span>
+          <span className="absolute left-3 top-3 rounded-full bg-paper-card px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ink">No. {m.no}</span>
         </div>
         <div className="px-2 pb-2 pt-4">
-          <p className="font-sans font-semibold text-[13px] text-clay">{m.tag}</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-clay">{m.tag}</p>
           <p className="mt-1.5 font-display text-[1.35rem] leading-tight text-ink">{m.title}</p>
           <p className="mt-1.5 text-[13.5px] text-ink-muted">{m.line}</p>
         </div>
@@ -61,12 +61,12 @@ export function SeasonMoments({ moments }: { moments: Moment[] }) {
 
   return (
     <section ref={root} aria-labelledby="moments-title" className="relative isolate overflow-hidden bg-paper-alt py-24 sm:py-32">
-      <p data-ghost aria-hidden="true" className="pointer-events-none absolute left-0 top-1/2 -z-10 -translate-y-1/2 select-none whitespace-nowrap font-display text-[clamp(160px,30vw,520px)] font-light leading-none tracking-[-0.05em] text-ink/[0.06]">
-        MSIMU
+      <p data-ghost aria-hidden="true" className="pointer-events-none absolute left-0 top-1/2 -z-10 -translate-y-1/2 select-none whitespace-nowrap font-display text-[clamp(160px,30vw,520px)] font-black leading-none tracking-[-0.05em] text-ink/[0.06]">
+        SEASON
       </p>
       <Container className="flex flex-wrap items-end justify-between gap-6">
         <div data-reveal>
-          <Eyebrow>Msimu · the season</Eyebrow>
+          <Eyebrow>The season</Eyebrow>
           <h2 id="moments-title" className="mt-4 font-display text-5xl leading-[0.95] tracking-[-0.03em] text-ink sm:text-7xl">Season moments.</h2>
           <p className="mt-4 max-w-md text-ink-soft">Collect them all. Real rooms, real numbers, from the first meetup to the last build day.</p>
         </div>

@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Manifesto: serif display lines rise one by one (0.07 s line stagger, reveal ease), three words
- * turn Claude orange as you scroll, and a "Karibu" signature draws itself.
+ * Manifesto: Fraunces lines rise one by one (0.07 s line stagger, reveal ease), three words
+ * turn Claude orange as you scroll, and a "Welcome" signature draws itself.
  * Reduced motion: the finished state, in place, with no scrub.
  */
 import { useLayoutEffect, useRef } from "react";
@@ -79,7 +79,7 @@ export function Manifesto() {
           ))}
         </p>
         <div className="mt-14 flex flex-wrap items-end justify-between gap-6">
-          <svg viewBox="0 0 520 170" className="h-auto w-[min(70vw,420px)]" role="img" aria-label="Karibu, signed by the organisers">
+          <svg viewBox="0 0 640 170" className="h-auto w-[min(70vw,420px)]" role="img" aria-label="Welcome, signed by the organisers">
             <text
               data-sig
               x="6"
@@ -88,12 +88,12 @@ export function Manifesto() {
               stroke="#d97757"
               strokeWidth="1.4"
               strokeDasharray="900"
-              style={{ fontFamily: '"Anthropic Serif Display", Georgia, "Times New Roman", serif', fontWeight: 300, fontSize: 150, letterSpacing: "-4px" }}
+              style={{ fontFamily: "var(--font-family-base), system-ui, sans-serif", fontWeight: 500, fontSize: 150, letterSpacing: "-4px" }}
             >
-              Karibu
+              Welcome
             </text>
           </svg>
-          <p className="max-w-sm text-[15px] leading-relaxed text-on-dark-muted">Karibu means welcome. It is the first word you will hear at every meetup, in every city.</p>
+          <p className="max-w-sm text-[15px] leading-relaxed text-on-dark-muted">It is the first word you will hear at every meetup, in every city.</p>
         </div>
       </Container>
     </section>

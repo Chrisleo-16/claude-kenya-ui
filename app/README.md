@@ -79,18 +79,12 @@ All colours are the existing brand colours, unchanged. They live in `src/app/glo
 | Claude orange / black / ivory | `#d97757` / `#141413` / `#faf9f5` | Clawd and small accents only |
 | error | `#a03024` | Errors |
 
-Type matches Claude Community Australia (claudecommunity.com.au) exactly, read from its computed styles on 30 November 2026:
+Type follows designer Rico (@_heyrico): Inter everywhere (headings, body, navigation, buttons, labels and the HeroUI components), loaded with `next/font/google`, in two weights only: 400 for body and 500 for headings and emphasis. Letter spacing is about -0.15px (-0.01em) site-wide, there are no italics, and poster headings stay big in size at weight 500. Code uses a system monospace stack.
+The family is chosen in one file, `src/app/fonts.ts`, which sets `--font-family-base`. The Tailwind font-sans, font-serif, font-display and font-mono tokens in `globals.css` all read it, and every weight utility resolves to 400 or 500, so swapping the family is a single edit in `fonts.ts`.
 
-| Role | Family and fallbacks | Weight |
-| --- | --- | --- |
-| Headings, display numbers, card titles, sub-lines | `"Anthropic Serif Display", Georgia, "Times New Roman", serif` | 300 |
-| Body copy and inline links | `"Anthropic Serif Display", Georgia, "Times New Roman", serif` | 400 |
-| Labels, navigation, buttons, chips, dates | `"Anthropic Sans Display", Helvetica, Arial, sans-serif` | 600 |
-| Code | `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace` | 400 |
+Copy is plain English throughout. There is no Kiswahili copy; only proper place and organisation names (Nairobi, Mombasa, Kisumu, Mount Kenya, AI Mashinani) stay as they are. The manifesto signature reads "Welcome".
 
-No italics, no uppercase labels and no extra display face. `font-display` and `font-serif` are the same serif; the poster feel comes from size and layout only.
-Australia self-hosts one static cut of each Anthropic face (Serif Display Light, Sans Display Semibold) for weights 100 to 900. Those files are Anthropic brand fonts and are not in this repo.
-TODO(brand): request them from Anthropic through the Claude Community Ambassadors program, add them to `public/fonts/` and add a `url()` to the two `@font-face` rules in `globals.css`. Until then the Georgia and Helvetica fallbacks render.
+UI components: the navbar and the events calendar use HeroUI v2 (MIT; `@heroui/navbar`, `@heroui/calendar`), themed with the brand tokens in `src/app/hero.ts` and loaded through `@plugin "./hero.ts"` in `globals.css`. HeroUI v3, the current major, has no Navbar component, so v2 is used for both pieces.
 
 Kenyan identity comes only from patterns drawn in the brand colours (beadwork rings, kikoi stripes, kanga borders), real community photos and light Swahili copy. Pattern classes: `.kikoi`, `.kikoi-v`, `.beads-field`, `.kanga-frame`, `.kanga-strip`, `.bead-ring`.
 
@@ -99,7 +93,7 @@ Contrast was checked: clay on paper 4.8:1, ink-faint on paper 4.58:1, clay-light
 ## Summit Season home (branch `summit-season`)
 The home page follows the "Summit Season" direction in `../world-class-references.md`. References guided layout and motion only; nothing was copied.
 
-Order: Clawd loader (animation unchanged, no skip button; its caption now uses the Australia serif) → Mount Kenya contour hero with a fixed "Next meetup" ticket (bottom left on desktop, bottom bar on phones, hidden over the footer) → the +254 photo reveal → fixtures rail with date-stub tickets (past events greyed and marked "Recap") and a next-fixture block → manifesto with three words turning Claude orange and a self-drawing "Karibu" → stats that count up once → "Season moments" trading cards over a ghosted MSIMU → players (organisers and the build day podium) → "Pick your role" deck → talks and learning → partners and the single orange "Tuko pamoja" band → footer with contours and Clawd's flag.
+Order: Clawd loader (unchanged apart from a calmer Kenyan flag wave, no skip button) → Mount Kenya contour hero with a mixed-size Fraunces headline and a fixed "Next meetup" ticket (bottom left on desktop, bottom bar on phones, hidden over the footer) → the +254 photo reveal → fixtures rail with date-stub tickets (past events greyed and marked "Recap") and a next-fixture block → manifesto with three words turning Claude orange and a self-drawing "Welcome" → stats that count up once → "Season moments" trading cards over a ghosted MSIMU → players (organisers and the build day podium) → "Pick your role" deck → talks and learning → partners, flowing straight into the footer with contours and Clawd holding the Kenyan flag (Wikimedia geometry, official colours).
 Components live in `src/components/summit/`.
 
 Motion tokens (`src/lib/motion.ts`, mirrored as CSS variables in `globals.css`):

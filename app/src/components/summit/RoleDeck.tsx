@@ -11,11 +11,11 @@ import { motion, EASE, MQ, SCRUB } from "@/lib/motion";
 import { Container, Eyebrow } from "@/components/ui/Primitives";
 import { ClawdFigure, type Figure } from "./ClawdFigure";
 
-const roles: { n: string; title: string; sw: string; body: string; cta: string; href: string; fig: Figure; tone: string }[] = [
-  { n: "01", title: "Member", sw: "Mwanachama", body: "Join the WhatsApp room, come to a meetup and build beside people who have used the tool.", cta: "Join free", href: "/join", fig: "typing", tone: "bg-paper-card text-ink" },
-  { n: "02", title: "Speaker", sw: "Mzungumzaji", body: "Show what you built in five minutes. Lightning talks, demos and honest war stories.", cta: "Offer a talk", href: "/get-involved", fig: "presenting", tone: "bg-ink text-on-dark" },
-  { n: "03", title: "Host a city", sw: "Mwenyeji", body: "Bring CCK to your campus or town. We help with the format, the invites and the credits.", cta: "Host a city", href: "/get-involved", fig: "flag", tone: "bg-clay text-paper-card" },
-  { n: "04", title: "Partner", sw: "Mshirika", body: "Open your venue, fund a build day or mentor a team. Always free for the people who come.", cta: "Partner with us", href: "/get-involved", fig: "pair", tone: "bg-sand text-ink" },
+const roles: { n: string; title: string; body: string; cta: string; href: string; fig: Figure; tone: string }[] = [
+  { n: "01", title: "Member", body: "Join the WhatsApp room, come to a meetup and build beside people who have used the tool.", cta: "Join free", href: "/join", fig: "typing", tone: "bg-paper-card text-ink" },
+  { n: "02", title: "Speaker", body: "Show what you built in five minutes. Lightning talks, demos and honest war stories.", cta: "Offer a talk", href: "/get-involved", fig: "presenting", tone: "bg-ink text-on-dark" },
+  { n: "03", title: "Host a city", body: "Bring CCK to your campus or town. We help with the format, the invites and the credits.", cta: "Host a city", href: "/get-involved", fig: "flag", tone: "bg-clay text-paper-card" },
+  { n: "04", title: "Partner", body: "Open your venue, fund a build day or mentor a team. Always free for the people who come.", cta: "Partner with us", href: "/get-involved", fig: "pair", tone: "bg-sand text-ink" },
 ];
 
 export function RoleDeck() {
@@ -61,9 +61,8 @@ export function RoleDeck() {
         {roles.map((r) => (
           <li key={r.n} data-role className="w-[82%] shrink-0 snap-center sm:w-[46%] lg:w-auto">
             <Link href={r.href} className={`group flex h-full min-h-[27rem] flex-col rounded-[1.6rem] p-6 shadow-[var(--shadow-lift)] ring-1 ring-ink/10 ${r.tone}`}>
-              <div className="flex items-start justify-between font-sans font-semibold text-[13px]">
+              <div className="flex items-start justify-between font-mono text-[11px] uppercase tracking-[0.18em]">
                 <span>{r.n}</span>
-                <span className="opacity-80">{r.sw}</span>
               </div>
               <div className="my-6 grid flex-1 place-items-center rounded-2xl bg-paper-card/90 p-6">
                 <ClawdFigure kind={r.fig} className="w-full max-w-[11rem]" />

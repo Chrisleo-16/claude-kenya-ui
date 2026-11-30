@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Confirm your email", description: "C
 
 export default function VerifyPage() {
   return (
-    <AuthShell title={<>Confirm your <em className="font-display text-clay">email.</em></>} lead="One last step, then you are in." photo={media.crowdNairobi} quote="Karibu sana. The room is waiting.">
+    <AuthShell title={<>Confirm your <em className="font-display text-clay">email.</em></>} lead="One last step, then you are in." photo={media.crowdNairobi} quote="The room is waiting.">
       <VerifyForm />
     </AuthShell>
   );

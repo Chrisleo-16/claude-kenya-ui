@@ -4,6 +4,7 @@
  * Rights to Clawd and the Claude marks sit with Anthropic. TODO(brand): confirm use with Anthropic before launch.
  */
 import { cn } from "@/lib/format";
+import { FlagOnPole } from "@/components/ui/KenyaFlag";
 
 const BODY =
   "M20.998 5.949H24v3.102h-3v3.028h-1.487V15H18v-2.921h-1.487V15H15v-2.921H9V15H7.488v-2.921H6V15H4.487v-2.921H3V9.05H0V5.95h3V0h17.998v5.949zM6 5.949h1.488V3.102H6v2.847zm10.51 0H18V3.102h-1.49v2.847z";
@@ -45,10 +46,7 @@ export function ClawdFigure({ kind, className, onDark = false }: { kind: Figure;
       )}
       {kind === "flag" && (
         <>
-          <rect x="40" y="2" width="2" height="38" fill={ink} />
-          <rect x="42" y="3" width="18" height="4" fill={ink} />
-          <rect x="42" y="7" width="18" height="4" fill="var(--clay)" />
-          <rect x="42" y="11" width="18" height="4" fill="var(--paper-card)" stroke={ink} strokeWidth="0.6" />
+          <FlagOnPole x={40} top={3} height={37} w={22} pole={ink} />
           <Body x={8} y={20} s={1.1} bob />
         </>
       )}

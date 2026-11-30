@@ -20,7 +20,7 @@ export function EventPoster({ event, className, size = "md", showDate = true }: 
           }),
         )}
       </svg>
-      <p className="font-sans font-semibold text-[12.5px] opacity-85">Claude Community · {event.kind}</p>
+      <p className="font-mono text-[10px] uppercase tracking-[0.22em] opacity-85">Claude Community · {event.kind}</p>
       <div>
         <p className={cn("font-display leading-[0.9]", size === "lg" ? "text-7xl" : size === "sm" ? "text-3xl" : "text-5xl")}>{event.city}</p>
         {showDate && <p className="mt-2 text-sm font-medium opacity-90">{formatDate(event.startsAt, { day: "numeric", month: "long", year: "numeric" })}</p>}

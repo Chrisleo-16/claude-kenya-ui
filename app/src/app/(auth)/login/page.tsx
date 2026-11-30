@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Sign in", description: "Sign in to y
 
 export default function LoginPage() {
   return (
-    <AuthShell title={<>Karibu <em className="font-display text-clay">tena.</em></>} lead="Sign in to see your dashboard, Impact Lab team and submissions." photo={media.workshopRoom} quote="Welcome back to the room." footer={<>New here? <Link href="/signup" className="font-semibold text-clay hover:underline">Create an account</Link></>}>
+    <AuthShell title={<>Welcome <em className="font-display text-clay">back.</em></>} lead="Sign in to see your dashboard, Impact Lab team and submissions." photo={media.workshopRoom} quote="Welcome back to the room." footer={<>New here? <Link href="/signup" className="font-semibold text-clay hover:underline">Create an account</Link></>}>
       <LoginForm />
     </AuthShell>
   );

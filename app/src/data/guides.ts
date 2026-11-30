@@ -25,7 +25,7 @@ export const guides: Guide[] = [
   { slug: "api-guide", number: "05", title: "Claude API Guide", summary: "Authentication, models, streaming, tool use, and code examples.", minutes: 15, sections: [
     { heading: "Claude API overview", body: ["The Messages API takes a list of messages and returns Claude's reply. Everything else, including tools, vision and streaming, builds on that."] },
     { heading: "Keep your key safe", body: ["Store your key in an environment file and never commit it."], code: "# Store your key securely\necho 'ANTHROPIC_API_KEY=sk-ant-...' >> .env.local\n\n# Never commit this file to git\necho '.env.local' >> .gitignore" },
-    { heading: "Your first request", body: ["Using the TypeScript SDK:"], code: "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst client = new Anthropic();\nconst msg = await client.messages.create({\n  model: \"claude-sonnet-latest\",\n  max_tokens: 512,\n  messages: [{ role: \"user\", content: \"Karibu! Explain prompt caching in two lines.\" }],\n});" },
+    { heading: "Your first request", body: ["Using the TypeScript SDK:"], code: "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst client = new Anthropic();\nconst msg = await client.messages.create({\n  model: \"claude-sonnet-latest\",\n  max_tokens: 512,\n  messages: [{ role: \"user\", content: \"Hello! Explain prompt caching in two lines.\" }],\n});" },
   ] },
   { slug: "production-guide", number: "06", title: "Production Guide", summary: "Error handling, rate limits, cost optimisation, and security.", minutes: 16, sections: [
     { heading: "Request flow", body: ["Validate input, call Claude with a timeout, retry on 429 and 529 with backoff, then log usage and cost per request."] },

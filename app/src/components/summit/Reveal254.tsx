@@ -43,7 +43,7 @@ export function Reveal254() {
             <mask id="cck-254-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="800">
               <rect width="1200" height="800" fill="#fff" />
               <g data-254-type>
-                <text x="600" y="400" textAnchor="middle" dominantBaseline="central" style={{ fontFamily: '"Anthropic Serif Display", Georgia, "Times New Roman", serif', fontWeight: 300 }} fontSize="520" letterSpacing="-20" fill="#000">254</text>
+                <text x="600" y="400" textAnchor="middle" dominantBaseline="central" style={{ fontFamily: "var(--font-family-base), system-ui, sans-serif", fontWeight: 500 }} fontSize="430" letterSpacing="-24" fill="#000">254</text>
               </g>
             </mask>
           </defs>
@@ -52,7 +52,7 @@ export function Reveal254() {
 
         <div data-254-caption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-claude-black/80 via-claude-black/35 to-transparent px-5 pb-10 pt-24 text-on-dark sm:px-10 sm:pb-14">
           <div className="mx-auto max-w-7xl">
-            <p className="font-sans font-semibold text-[13px] text-on-dark-soft">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-on-dark-soft">
               <span className="font-display text-4xl normal-case tracking-tight text-on-dark sm:text-5xl">+254</span>
               <span className="ml-3 align-middle">{media.crowdNairobi.caption}</span>
             </p>

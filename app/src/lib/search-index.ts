@@ -17,7 +17,7 @@ export function buildSearchIndex(): SearchItem[] {
     ...site.nav.map((n) => ({ group: "Pages" as const, label: n.label, href: n.href })),
     { group: "Pages", label: "Blog", href: "/blog" },
     { group: "Pages", label: "Team", href: "/team", keywords: "people organisers volunteers peter kibet" },
-    { group: "Pages", label: "Join the community", href: "/join", keywords: "whatsapp discord karibu" },
+    { group: "Pages", label: "Join the community", href: "/join", keywords: "whatsapp discord welcome" },
     { group: "Pages", label: "Get involved: speak, volunteer, pitch", href: "/get-involved" },
     { group: "Pages", label: "Projects", href: "/projects" },
     { group: "Pages", label: "FAQ", href: "/faq", keywords: "questions help" },

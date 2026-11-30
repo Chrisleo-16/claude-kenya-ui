@@ -53,7 +53,7 @@ export function GetInvolvedForms() {
             onKeyDown={(e) => onKey(e, i)}
             className={cn("rounded-[1.25rem] border-[1.5px] p-5 text-left transition", tab === t.id ? "border-clay bg-paper-card shadow-[var(--shadow-card)]" : "border-sand-2 bg-paper hover:border-ink-faint")}
           >
-            <span className={cn("font-sans font-semibold text-[13px]", tab === t.id ? "text-clay" : "text-ink-muted")}>0{i + 1}</span>
+            <span className={cn("font-mono text-[11px] uppercase tracking-[0.2em]", tab === t.id ? "text-clay" : "text-ink-muted")}>0{i + 1}</span>
             <span className="mt-2 block font-serif text-2xl text-ink">{t.label}</span>
             <span className="mt-1 block text-sm text-ink-soft">{t.blurb}</span>
           </button>
@@ -76,7 +76,7 @@ function InvolvedForm({ tab, defaults }: { tab: Tab; defaults: { name: string; e
     if (tab === "idea" && x.details.trim().length < 20) e.details = "A sentence or two helps us understand it.";
     return e;
   });
-  const titles = { speak: "Thank you for offering to speak.", volunteer: "Asante for volunteering.", idea: "We love a good idea." };
+  const titles = { speak: "Thank you for offering to speak.", volunteer: "Thank you for volunteering.", idea: "We love a good idea." };
   if (done) return <SuccessPanel title={titles[tab]} onReset={() => setDone(false)}>An organiser will reply by email within a week.</SuccessPanel>;
 
   return (

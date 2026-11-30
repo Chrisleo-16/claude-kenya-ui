@@ -10,7 +10,7 @@ export function Newsletter() {
   const { errors, pending, done, run } = useFormSubmit<{ email: string }>("newsletter", (v): Record<string, string> => (isEmail(v.email) ? {} : { email: "Enter an email address like you@example.com." }));
 
   if (done) {
-    return <p role="status" className="rounded-2xl border border-dark-border bg-white/5 px-4 py-3 text-on-dark-soft">Asante. Check your inbox to confirm, and karibu.</p>;
+    return <p role="status" className="rounded-2xl border border-dark-border bg-white/5 px-4 py-3 text-on-dark-soft">Thank you. Check your inbox to confirm.</p>;
   }
   return (
     <form noValidate onSubmit={(e) => { e.preventDefault(); run({ email }); }} className="space-y-2">

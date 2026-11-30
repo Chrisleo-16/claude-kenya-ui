@@ -25,8 +25,8 @@ export default async function DashboardPage() {
     <div className="space-y-8">
       <header className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-sans font-semibold text-[13px] text-clay">Dashboard</p>
-          <h1 className="mt-3 text-5xl text-ink sm:text-6xl">Habari, <em className="font-display text-clay">{m.firstName}.</em></h1>
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-clay">Dashboard</p>
+          <h1 className="mt-3 text-5xl text-ink sm:text-6xl">Hello, <em className="font-display text-clay">{m.firstName}.</em></h1>
           <p className="mt-2 text-lg text-ink-soft">Good to have you here. This is everything in one place.</p>
         </div>
       </header>
@@ -58,7 +58,7 @@ export default async function DashboardPage() {
           <section aria-labelledby="lab-h" className="relative isolate overflow-hidden rounded-[1.75rem] bg-ink p-7 text-on-dark sm:p-9">
             <BeadRing size={420} className="pointer-events-none absolute -right-24 -top-28 -z-10 opacity-25" />
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-sans font-semibold text-[13px] text-clay-light">Impact Lab</span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-clay-light">Impact Lab</span>
               <TimeBadge startsAt={lab.startsAt} endsAt={lab.endsAt} />
             </div>
             <h2 id="lab-h" className="mt-4 max-w-xl text-4xl leading-tight text-on-dark">{lab.title}</h2>

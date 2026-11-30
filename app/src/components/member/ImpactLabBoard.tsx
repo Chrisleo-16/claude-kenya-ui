@@ -64,7 +64,7 @@ function CohortHeader({ cohort }: { cohort: Cohort }) {
   return (
     <section className="relative isolate overflow-hidden rounded-[1.75rem] bg-ink p-7 text-on-dark sm:p-9">
       <div aria-hidden="true" className="kanga-strip absolute inset-x-0 top-0 h-2" />
-      <div className="flex flex-wrap items-center gap-3"><span className="font-sans font-semibold text-[13px] text-clay-light">Impact Lab</span><TimeBadge startsAt={cohort.startsAt} endsAt={cohort.endsAt} /></div>
+      <div className="flex flex-wrap items-center gap-3"><span className="font-mono text-[11px] uppercase tracking-[0.22em] text-clay-light">Impact Lab</span><TimeBadge startsAt={cohort.startsAt} endsAt={cohort.endsAt} /></div>
       <h1 className="mt-4 text-4xl leading-tight text-on-dark sm:text-5xl">{cohort.title}</h1>
       <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-3">
         <div><dt className="text-on-dark-muted">When</dt><dd className="mt-1 font-semibold">{formatDate(cohort.startsAt, { weekday: "short", day: "numeric", month: "short" })}, {t(cohort.startsAt)} to {formatDate(cohort.endsAt, { weekday: "short" })} {t(cohort.endsAt)} EAT</dd></div>
@@ -83,7 +83,7 @@ function TeamCard({ team }: { team: Team }) {
     <section aria-labelledby="team-h" className="rounded-[1.75rem] border border-sand-2/80 bg-paper-card p-7 shadow-[var(--shadow-card)]">
       <div className="flex flex-wrap items-start justify-between gap-6">
         <div>
-          <p className="font-sans font-semibold text-[13px] text-clay">Your team · {team.table}</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-clay">Your team · {team.table}</p>
           <h2 id="team-h" className="mt-2 text-3xl text-ink">{team.name}</h2>
           <p className="mt-1 text-sm text-ink-muted">{team.mix}</p>
         </div>
@@ -171,7 +171,7 @@ function SubmissionPanel({ cohort }: { cohort: Cohort }) {
       )}
       {state.s === "error" && (
         <div className="mt-5 rounded-2xl border border-dashed border-sand-2 p-6 text-center">
-          <p className="font-semibold text-ink">Pole, we could not load your submission.</p>
+          <p className="font-semibold text-ink">Sorry, we could not load your submission.</p>
           <p className="mt-1 text-sm text-ink-soft">Your work is safe. This is only the display.</p>
           <button type="button" onClick={retry} className="mt-4 inline-flex h-10 items-center rounded-full bg-clay px-5 text-sm font-semibold text-paper-card hover:bg-clay-dark">Try again</button>
         </div>
@@ -208,7 +208,7 @@ function Checklist({ storageKey }: { storageKey: string }) {
   };
   return (
     <section aria-labelledby="chk-h" className="rounded-[1.75rem] bg-paper-alt p-7">
-      <div className="flex items-center justify-between"><h2 id="chk-h" className="text-2xl text-ink">First 30 minutes</h2><span className="font-sans font-semibold text-[13px] text-ink-muted">{done.length}/{checklist.length}</span></div>
+      <div className="flex items-center justify-between"><h2 id="chk-h" className="text-2xl text-ink">First 30 minutes</h2><span className="font-mono text-xs text-ink-muted">{done.length}/{checklist.length}</span></div>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-sand"><div className="h-full rounded-full bg-clay transition-[width]" style={{ width: `${(done.length / checklist.length) * 100}%` }} /></div>
       <ul className="mt-5 space-y-3">
         {checklist.map((c, i) => (

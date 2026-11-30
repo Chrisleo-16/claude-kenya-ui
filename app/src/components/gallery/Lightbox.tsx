@@ -45,7 +45,7 @@ export function PhotoWall({ photos }: { photos: Photo[] }) {
             </div>
             <figcaption className="mt-3 flex items-center justify-between gap-4 text-paper-card">
               <span className="text-sm">{current.alt}</span>
-              <span className="font-sans font-semibold text-[13px] text-on-dark-muted">{(index ?? 0) + 1} / {photos.length}</span>
+              <span className="font-mono text-xs text-on-dark-muted">{(index ?? 0) + 1} / {photos.length}</span>
             </figcaption>
             <div className="absolute -top-14 right-0 flex gap-2">
               {[["Previous photo", -1, "M12 4 6 10l6 6"], ["Next photo", 1, "m8 4 6 6-6 6"]].map(([label, d, path]) => (

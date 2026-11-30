@@ -114,7 +114,7 @@ export function runIntro(api) {
     for (var i = 0; i < stops.length; i++) {
       var x = FW * i / 8, c = Math.cos(x * 0.16 - time * 9) * Math.min(1, amp / 2);
       stops[i].setAttribute("stop-color", c > 0 ? "#000" : "#fff");
-      stops[i].setAttribute("stop-opacity", (Math.abs(c) * (c > 0 ? .22 : .14) * (0.3 + x / FW)).toFixed(3));
+      stops[i].setAttribute("stop-opacity", (Math.abs(c) * (c > 0 ? .1 : .06) * (0.3 + x / FW)).toFixed(3));
     }
   }
 
@@ -189,7 +189,7 @@ export function runIntro(api) {
     }
     if (planted) { px0 = 0; pb = 2; }
     attr(pole, { opacity: pop > 0 ? 1 : 0, transform: "translate(" + px0.toFixed(2) + " " + pb.toFixed(2) + ")" + (pop < 1 ? " scale(" + sc.toFixed(3) + ")" : "") });
-    waveFlag(waveTime, planted ? 2.6 : 1.8);
+    waveFlag(waveTime, planted ? 1.1 : 0.8);   /* subtle: the flag must stay readable */
     var armUp = (raising && seg(t, T.raiseA, T.raiseB) > 0.3 && t < T.slamB - 0.04) || (planted && t >= T.slamB + 0.06);
     armUpF.setAttribute("opacity", armUp ? 1 : 0);
     armUpB.setAttribute("opacity", planted && t >= T.slamB + 0.06 ? 1 : 0);

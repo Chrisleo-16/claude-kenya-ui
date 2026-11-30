@@ -37,17 +37,17 @@ export function Players() {
               <div className="relative aspect-[4/5] bg-sand">
                 {o.placeholder ? (
                   <div role="img" aria-label={`Portrait placeholder for the ${o.city} organiser`} className="placeholder-weave absolute inset-0 grid place-items-center text-ink-soft">
-                    <span className="rounded-full bg-paper-card px-3 py-1 font-sans font-semibold text-[13px]">Placeholder portrait</span>
+                    <span className="rounded-full bg-paper-card px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em]">Placeholder portrait</span>
                   </div>
                 ) : (
                   <Image src={peterPortrait.src!} alt={peterPortrait.alt} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
                 )}
-                <span className="absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 font-sans font-semibold text-[13px] text-on-dark">{o.city}</span>
+                <span className="absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-on-dark">{o.city}</span>
               </div>
               <div className="p-5">
                 <p className="font-display text-2xl leading-tight text-ink">{o.name}</p>
                 <p className="mt-1 text-[14px] font-medium text-ink-soft">{o.role}</p>
-                <p className="mt-4 border-t border-dashed border-sand-2 pt-3 font-sans font-semibold text-[13px] text-ink-muted">{o.stat}</p>
+                <p className="mt-4 border-t border-dashed border-sand-2 pt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">{o.stat}</p>
               </div>
             </li>
           ))}
@@ -55,7 +55,7 @@ export function Players() {
             <Link href="/get-involved" className="group flex h-full min-h-72 flex-col justify-between rounded-[1.4rem] border-2 border-dashed border-ink/30 p-6 transition-colors duration-200 hover:border-clay hover:bg-paper-card">
               <ClawdFigure kind="flag" className="w-28" />
               <div>
-                <p className="font-sans font-semibold text-[13px] text-clay">Open role</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-clay">Open role</p>
                 <p className="mt-2 font-display text-3xl leading-tight text-ink">Bring CCK to your city.</p>
                 <p className="mt-2 text-[14.5px] text-ink-soft">Nakuru, Eldoret, Nyeri? Tell us and we will help you host.</p>
                 <span className="mt-5 inline-flex items-center gap-2 font-semibold text-clay">Host a city <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span></span>
@@ -67,7 +67,7 @@ export function Players() {
         {/* Top shippers podium */}
         <div className="mt-24 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div data-reveal>
-            <p className="font-sans font-semibold text-[13px] text-clay">Top shippers</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-clay">Top shippers</p>
             <p className="mt-3 font-display text-4xl leading-[1] tracking-[-0.02em] text-ink sm:text-5xl">The Fable 5.1 Build Day podium.</p>
             <p className="mt-4 max-w-md text-ink-soft">Track winners from 19 to 20 September 2026 at Hackhouse Africa: 88+ checked in, 42 teams formed and 19 projects submitted.</p>
             <Link href="/impact-lab/build-day-2026-09" className="mt-6 inline-flex items-center gap-2 font-semibold text-clay hover:underline">Read the build day recap <span aria-hidden="true">→</span></Link>
@@ -79,7 +79,7 @@ export function Players() {
                   <p className="font-display text-xl leading-tight text-ink sm:text-3xl">{p.name}</p>
                   <p className="mx-auto mt-1 hidden max-w-[16ch] text-[12.5px] leading-snug text-ink-muted sm:block">{p.note}</p>
                   <div className={`mt-4 flex flex-col items-center justify-start rounded-t-2xl pt-4 ${p.h} ${p.top ? "bg-ink text-on-dark" : "bg-sand text-ink"}`}>
-                    <span className="font-sans font-semibold text-[13px]">{p.place}</span>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.18em]">{p.place}</span>
                     {p.top && <span aria-hidden="true" className="mt-3 font-display text-5xl text-claude-orange sm:text-6xl">1</span>}
                   </div>
                 </Link>

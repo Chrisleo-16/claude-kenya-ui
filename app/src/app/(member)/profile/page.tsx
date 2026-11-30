@@ -32,7 +32,7 @@ export default async function ProfilePage() {
       </section>
       <aside className="space-y-6">
         <div className="rounded-[1.75rem] bg-ink p-7 text-on-dark">
-          <p className="font-sans font-semibold text-[13px] text-clay-light">Activity</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-clay-light">Activity</p>
           <dl className="mt-5 grid grid-cols-2 gap-5">
             {[["3", "Events"], ["1", "Impact Lab"], ["1", "Showcase post"], [m.experience, "Level"]].map(([v, l]) => <div key={l}><dd className={`font-serif ${v.length > 4 ? "text-xl" : "text-3xl"}`}>{v}</dd><dt className="text-sm text-on-dark-muted">{l}</dt></div>)}
           </dl>

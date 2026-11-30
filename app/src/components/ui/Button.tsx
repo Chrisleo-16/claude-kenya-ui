@@ -6,7 +6,7 @@ type Variant = "primary" | "secondary" | "ghost" | "ghostDark" | "dark" | "light
 type Size = "md" | "lg" | "sm";
 
 const base =
-  "group inline-flex items-center justify-center gap-2 rounded-full font-sans font-semibold tracking-[-0.005em] transition-[transform,background-color,box-shadow,color] duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-3";
+  "group inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.005em] transition-[transform,background-color,box-shadow,color] duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-3";
 const variants: Record<Variant, string> = {
   primary: "bg-clay text-paper-card shadow-[0_10px_24px_-12px_rgba(168,78,45,0.8)] hover:bg-clay-dark hover:shadow-[0_14px_30px_-12px_rgba(143,64,35,0.85)]",
   secondary: "border-[1.5px] border-ink/80 text-ink hover:bg-ink hover:text-paper-card",

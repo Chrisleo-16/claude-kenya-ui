@@ -34,7 +34,7 @@ export function TalksLearning({ talks, guides }: { talks: (Event & { blurb: stri
             {talks.map((t) => (
               <li key={t.slug} data-reveal>
                 <Link href={t.href} className="cck-tilt group flex h-full flex-col rounded-[1.3rem] border border-sand-2 bg-paper-card p-6">
-                  <div className="flex items-center gap-2 font-sans font-semibold text-[13px] text-ink-muted">
+                  <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
                     <span className="rounded-full bg-ink px-2 py-0.5 text-on-dark">{t.city}</span>
                     <span>{t.kind}</span>
                     <span aria-hidden="true">·</span>
@@ -50,14 +50,14 @@ export function TalksLearning({ talks, guides }: { talks: (Event & { blurb: stri
           <div className="grid gap-5">
             <div data-reveal className="rounded-[1.3rem] bg-ink p-6 text-on-dark">
               <div className="flex items-center justify-between">
-                <p className="font-sans font-semibold text-[13px] text-clay-light">Agenda at a glance</p>
-                <span className="rounded-full border border-on-dark-faint px-2 py-0.5 font-sans font-semibold text-[12.5px] text-on-dark-muted">Sample</span>
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-clay-light">Agenda at a glance</p>
+                <span className="rounded-full border border-on-dark-faint px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-on-dark-muted">Sample</span>
               </div>
               <p className="mt-3 font-display text-2xl leading-tight">How an overnight build day runs</p>
               <ol className="mt-5 divide-y divide-dark-border">
                 {agenda.map((a) => (
                   <li key={a.t} className="flex gap-4 py-2.5 text-[14.5px]">
-                    <span className="w-20 shrink-0 font-sans font-semibold text-[13px] text-clay-light">{a.t}</span>
+                    <span className="w-20 shrink-0 font-mono text-[12px] text-clay-light">{a.t}</span>
                     <span className="text-on-dark-soft">{a.what}</span>
                   </li>
                 ))}
@@ -68,9 +68,9 @@ export function TalksLearning({ talks, guides }: { talks: (Event & { blurb: stri
               {guides.map((g) => (
                 <li key={g.slug}>
                   <Link href={`/resources/${g.slug}`} className="flex items-center gap-4 rounded-xl px-4 py-3 transition-colors duration-200 hover:bg-paper-alt">
-                    <span className="font-sans font-semibold text-[13px] text-clay">{g.number}</span>
+                    <span className="font-mono text-[12px] text-clay">{g.number}</span>
                     <span className="flex-1 font-medium text-ink">{g.title}</span>
-                    <span className="font-sans font-semibold text-[13px] text-ink-muted">{g.minutes} min</span>
+                    <span className="font-mono text-[12px] text-ink-muted">{g.minutes} min</span>
                   </Link>
                 </li>
               ))}

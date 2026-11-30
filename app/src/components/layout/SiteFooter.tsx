@@ -21,10 +21,10 @@ export function SiteFooter() {
         <div className="grid gap-12 border-b border-dark-border pb-16 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <div className="flex items-end gap-4">
-              <p className="font-display text-6xl leading-none text-on-dark sm:text-8xl">Karibu tena.</p>
+              <p className="font-display text-6xl leading-none text-on-dark sm:text-8xl">See you soon.</p>
               <ClawdFigure kind="flag" onDark className="mb-1 w-20 shrink-0 sm:w-28" />
             </div>
-            <p className="mt-5 max-w-md text-lg text-on-dark-muted">Come back soon. The room is always open, and the next meetup is never far away.</p>
+            <p className="mt-5 max-w-md text-lg text-on-dark-muted">The room is always open, and the next meetup is never far away.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={site.links.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full bg-clay-light px-6 font-semibold text-ink hover:bg-paper-card">Join on WhatsApp<span className="sr-only"> (opens in a new tab)</span></a>
               <a href={site.links.discord} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full border border-on-dark-faint px-6 font-semibold text-on-dark hover:bg-white/10">Join Discord<span className="sr-only"> (opens in a new tab)</span></a>
@@ -42,7 +42,7 @@ export function SiteFooter() {
           </div>
           {cols.map((c) => (
             <nav key={c.title} aria-label={c.title}>
-              <h2 className="font-sans font-semibold text-[13px] text-clay-light">{c.title}</h2>
+              <h2 className="font-mono text-[11px] uppercase tracking-[0.22em] text-clay-light">{c.title}</h2>
               <ul className="mt-4 space-y-2.5 text-[15px]">
                 {c.links.map((l) => (
                   <li key={l.href}><Link href={l.href} className="text-on-dark-soft hover:text-on-dark hover:underline hover:underline-offset-4">{l.label}</Link></li>

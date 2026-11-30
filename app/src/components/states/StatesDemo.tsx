@@ -47,7 +47,7 @@ export function StatesDemo() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {kinds.map((k) => (
             <button key={k} type="button" onClick={() => show(k, { details: k === "validation" ? ["Enter an email address like you@example.com.", "Give your project a title."] : undefined, onRetry: () => new Promise((r) => setTimeout(r, 900)) })} className="rounded-2xl border border-sand-2 bg-paper-card p-4 text-left hover:border-clay">
-              <span className="font-sans font-semibold text-[13px] text-clay">{k}</span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-clay">{k}</span>
               <span className="mt-1 block font-semibold text-ink">{errorCopy[k].title}</span>
             </button>
           ))}
@@ -61,9 +61,9 @@ export function StatesDemo() {
 
       <Block title="Toasts">
         <div className="flex flex-wrap gap-3">
-          <button type="button" onClick={() => toast({ tone: "success", title: "Asante!", text: "Your form was sent." })} className="h-11 rounded-full bg-clay px-5 font-semibold text-paper-card">Success</button>
+          <button type="button" onClick={() => toast({ tone: "success", title: "Thank you", text: "Your form was sent." })} className="h-11 rounded-full bg-clay px-5 font-semibold text-paper-card">Success</button>
           <button type="button" onClick={() => toast({ tone: "info", title: "Heads up", text: "The next meetup is being planned." })} className="h-11 rounded-full bg-ink px-5 font-semibold text-paper-card">Info</button>
-          <button type="button" onClick={() => toast({ tone: "error", title: "Pole sana", text: "That did not send. Try again." })} className="h-11 rounded-full border-[1.5px] border-error px-5 font-semibold text-error">Error</button>
+          <button type="button" onClick={() => toast({ tone: "error", title: "Sorry", text: "That did not send. Try again." })} className="h-11 rounded-full border-[1.5px] border-error px-5 font-semibold text-error">Error</button>
           <button type="button" onClick={() => toast({ tone: "loading", title: "Saving", text: "One moment." })} className="h-11 rounded-full border-[1.5px] border-ink px-5 font-semibold text-ink">Loading</button>
         </div>
       </Block>

@@ -26,7 +26,7 @@ export function FeedbackForm() {
     if (x.email && !isEmail(x.email)) e.email = "Enter an email address like you@example.com, or leave it empty.";
     return e;
   });
-  if (done) return <SuccessPanel title="Asante for the feedback." onReset={() => { setDone(false); setV({ ...v, rating: 0, good: "", better: "" }); }}>Every note is read by an organiser. It shapes the next event.</SuccessPanel>;
+  if (done) return <SuccessPanel title="Thank you for the feedback." onReset={() => { setDone(false); setV({ ...v, rating: 0, good: "", better: "" }); }}>Every note is read by an organiser. It shapes the next event.</SuccessPanel>;
   return (
     <form noValidate onSubmit={(e) => { e.preventDefault(); run(v); }} className="space-y-6">
       <FormCard title="Quick feedback">

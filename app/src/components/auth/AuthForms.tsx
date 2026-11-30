@@ -2,12 +2,47 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { SubmitButton, SuccessPanel, TextField } from "@/components/forms/Fields";
+import { useEffect, useState, type ReactNode } from "react";
+import { Button } from "@heroui/button";
+import { Card, CardBody } from "@heroui/card";
+import { Checkbox } from "@heroui/checkbox";
+import { Divider } from "@heroui/divider";
+import { Link as HeroLink } from "@heroui/link";
+import { Input } from "@heroui/input";
+import { InputOtp } from "@heroui/input-otp";
+import { SuccessPanel } from "@/components/forms/Fields";
 import { isEmail, useFormSubmit } from "@/components/forms/useFormSubmit";
 import { signIn, submitForm } from "@/lib/api";
 import { toast } from "@/components/states/Toast";
 import { cn } from "@/lib/format";
+
+const inputClass = {
+  label: "text-[13px] font-medium text-ink",
+  inputWrapper: "h-12 rounded-xl border-[1.5px] border-sand-2 bg-paper shadow-none group-data-[focus=true]:border-clay data-[hover=true]:border-ink-muted group-data-[invalid=true]:border-error",
+  input: "text-[15px] text-ink placeholder:text-ink-muted",
+  errorMessage: "text-[13px] font-medium text-error",
+  description: "text-[13px] text-ink-muted",
+};
+
+function Field(props: { label: string; name: string; type?: string; value: string; onChange: (v: string) => void; error?: string; autoComplete: string; hint?: string }) {
+  return (
+    <Input
+      label={props.label}
+      labelPlacement="outside"
+      placeholder=" "
+      name={props.name}
+      type={props.type ?? "text"}
+      value={props.value}
+      onValueChange={props.onChange}
+      autoComplete={props.autoComplete}
+      isInvalid={Boolean(props.error)}
+      errorMessage={props.error}
+      description={props.hint}
+      variant="bordered"
+      classNames={inputClass}
+    />
+  );
+}
 
 function PasswordField({ label, name, value, onChange, error, autoComplete, meter }: { label: string; name: string; value: string; onChange: (v: string) => void; error?: string; autoComplete: string; meter?: boolean }) {
   const [show, setShow] = useState(false);
@@ -15,10 +50,25 @@ function PasswordField({ label, name, value, onChange, error, autoComplete, mete
   const words = ["Too short", "Weak", "Okay", "Good", "Strong"];
   return (
     <div className="space-y-2">
-      <div className="relative">
-        <TextField label={label} name={name} type={show ? "text" : "password"} value={value} onChange={(e) => onChange(e.target.value)} autoComplete={autoComplete} error={error} className="[&_input]:pr-20" />
-        <button type="button" onClick={() => setShow(!show)} aria-pressed={show} className="absolute right-3 top-[2.15rem] rounded-full px-3 py-1.5 text-xs font-semibold text-clay hover:bg-paper-alt">{show ? "Hide" : "Show"}<span className="sr-only"> password</span></button>
-      </div>
+      <Input
+        label={label}
+        labelPlacement="outside"
+        placeholder=" "
+        name={name}
+        type={show ? "text" : "password"}
+        value={value}
+        onValueChange={onChange}
+        autoComplete={autoComplete}
+        isInvalid={Boolean(error)}
+        errorMessage={error}
+        variant="bordered"
+        classNames={inputClass}
+        endContent={
+          <button type="button" onClick={() => setShow(!show)} aria-pressed={show} className="rounded-full px-3 py-1.5 text-xs font-medium text-clay hover:bg-paper-alt focus-visible:outline-2 focus-visible:outline-clay">
+            {show ? "Hide" : "Show"}<span className="sr-only"> password</span>
+          </button>
+        }
+      />
       {meter && value && (
         <div aria-live="polite">
           <div className="flex gap-1" aria-hidden="true">{[0, 1, 2, 3].map((i) => <span key={i} className={cn("h-1.5 flex-1 rounded-full", i < score ? (score < 2 ? "bg-error" : score < 4 ? "bg-clay-light" : "bg-clay") : "bg-sand")} />)}</div>
@@ -26,6 +76,22 @@ function PasswordField({ label, name, value, onChange, error, autoComplete, mete
         </div>
       )}
     </div>
+  );
+}
+
+function Submit({ pending, children }: { pending: boolean; children: ReactNode }) {
+  return (
+    <Button type="submit" isLoading={pending} radius="full" className="h-12 w-full bg-ink text-[13px] font-medium uppercase text-paper-card data-[hover=true]:bg-clay-dark data-[hover=true]:opacity-100">
+      {children}
+    </Button>
+  );
+}
+
+function FormCard({ children }: { children: ReactNode }) {
+  return (
+    <Card shadow="none" radius="lg" className="border border-sand-2 bg-paper-card">
+      <CardBody className="gap-0 p-6 sm:p-8">{children}</CardBody>
+    </Card>
   );
 }
 
@@ -44,20 +110,20 @@ export function LoginForm() {
     },
     async (x) => {
       await signIn(x.email, x.password);
-      toast({ tone: "success", title: "Karibu tena", text: "You are signed in." });
+      toast({ tone: "success", title: "Welcome back", text: "You are signed in." });
       router.push(callback());
     },
   );
   return (
-    <form noValidate onSubmit={(e) => { e.preventDefault(); run(v); }} className="space-y-5">
-      <TextField label="Email" name="email" type="email" autoComplete="email" value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} error={errors.email} />
+    <FormCard><form noValidate onSubmit={(e) => { e.preventDefault(); run(v); }} className="space-y-5">
+      <Field label="Email" name="email" type="email" autoComplete="email" value={v.email} onChange={(t) => setV({ ...v, email: t })} error={errors.email} />
       <PasswordField label="Password" name="password" autoComplete="current-password" value={v.password} onChange={(p) => setV({ ...v, password: p })} error={errors.password} />
       <div className="flex items-center justify-between text-sm">
-        <label className="flex cursor-pointer items-center gap-2 text-ink-soft"><input type="checkbox" className="cck-check" checked={v.remember} onChange={(e) => setV({ ...v, remember: e.target.checked })} />Keep me signed in</label>
-        <Link href="/forgot-password" className="font-semibold text-clay hover:underline">Forgot password?</Link>
+        <Checkbox isSelected={v.remember} onValueChange={(c) => setV({ ...v, remember: c })} size="sm" classNames={{ label: "text-sm text-ink-soft", wrapper: "after:bg-clay before:border-sand-2" }}>Keep me signed in</Checkbox>
+        <HeroLink as={Link} href="/forgot-password" className="text-sm font-medium text-clay" underline="hover">Forgot password?</HeroLink>
       </div>
-      <SubmitButton pending={pending}>Sign in</SubmitButton>
-    </form>
+      <Submit pending={pending}>Sign in</Submit>
+    </form></FormCard>
   );
 }
 
@@ -80,17 +146,18 @@ export function SignupForm() {
     },
   );
   return (
-    <form noValidate onSubmit={(e) => { e.preventDefault(); run(v); }} className="space-y-5">
-      <TextField label="Full name" name="name" autoComplete="name" value={v.name} onChange={(e) => setV({ ...v, name: e.target.value })} error={errors.name} />
-      <TextField label="Email" name="email" type="email" autoComplete="email" value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} error={errors.email} />
+    <FormCard><form noValidate onSubmit={(e) => { e.preventDefault(); run(v); }} className="space-y-5">
+      <Field label="Full name" name="name" autoComplete="name" value={v.name} onChange={(t) => setV({ ...v, name: t })} error={errors.name} />
+      <Field label="Email" name="email" type="email" autoComplete="email" value={v.email} onChange={(t) => setV({ ...v, email: t })} error={errors.email} />
       <PasswordField meter label="Password" name="password" autoComplete="new-password" value={v.password} onChange={(p) => setV({ ...v, password: p })} error={errors.password} />
-      <label className="flex cursor-pointer items-start gap-3 text-sm text-ink-soft">
-        <input type="checkbox" className="cck-check mt-0.5" checked={v.agree} onChange={(e) => setV({ ...v, agree: e.target.checked })} aria-invalid={errors.agree ? true : undefined} />
-        <span>I agree to the <Link href="/code-of-conduct" className="font-semibold text-clay underline underline-offset-2">Code of Conduct</Link>.</span>
-      </label>
-      {errors.agree && <p className="text-sm font-medium text-error">{errors.agree}</p>}
-      <SubmitButton pending={pending}>Create my account</SubmitButton>
-    </form>
+      <div>
+        <Checkbox isSelected={v.agree} onValueChange={(c) => setV({ ...v, agree: c })} isInvalid={Boolean(errors.agree)} size="sm" classNames={{ label: "text-sm text-ink-soft", wrapper: "after:bg-clay before:border-sand-2" }}>
+          I agree to the <HeroLink as={Link} href="/code-of-conduct" className="text-sm font-medium text-clay" underline="always">Code of Conduct</HeroLink>.
+        </Checkbox>
+        {errors.agree && <p className="mt-1.5 text-[13px] font-medium text-error" role="alert">{errors.agree}</p>}
+      </div>
+      <Submit pending={pending}>Create my account</Submit>
+    </form></FormCard>
   );
 }
 
@@ -99,10 +166,10 @@ export function ForgotForm() {
   const { errors, pending, done, run } = useFormSubmit<{ email: string }>("forgot-password", (x): Record<string, string> => (isEmail(x.email) ? {} : { email: "Enter the email you signed up with." }));
   if (done) return <SuccessPanel title="Check your inbox.">If an account exists for <strong className="text-ink">{email}</strong>, a reset link is on its way. It works for one hour.</SuccessPanel>;
   return (
-    <form noValidate onSubmit={(e) => { e.preventDefault(); run({ email }); }} className="space-y-5">
-      <TextField label="Email" name="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email} hint="We will send a link to reset your password." />
-      <SubmitButton pending={pending}>Send reset link</SubmitButton>
-    </form>
+    <FormCard><form noValidate onSubmit={(e) => { e.preventDefault(); run({ email }); }} className="space-y-5">
+      <Field label="Email" name="email" type="email" autoComplete="email" value={email} onChange={(t) => setEmail(t)} error={errors.email} hint="We will send a link to reset your password." />
+      <Submit pending={pending}>Send reset link</Submit>
+    </form></FormCard>
   );
 }
 
@@ -115,22 +182,20 @@ export function ResetForm() {
     return e;
   });
   // TODO(auth): read the token from ?token= and POST it with the new password.
-  if (done) return <SuccessPanel title="Password updated."><p>You can sign in with your new password now.</p><Link href="/login" className="mt-6 inline-flex h-12 items-center rounded-full bg-clay px-6 font-semibold text-paper-card">Sign in</Link></SuccessPanel>;
+  if (done) return <SuccessPanel title="Password updated."><p>You can sign in with your new password now.</p><Link href="/login" className="mt-6 inline-flex h-12 items-center rounded-full bg-ink px-7 text-[13px] font-medium uppercase text-paper-card">Sign in</Link></SuccessPanel>;
   return (
-    <form noValidate onSubmit={(e) => { e.preventDefault(); run(v); }} className="space-y-5">
+    <FormCard><form noValidate onSubmit={(e) => { e.preventDefault(); run(v); }} className="space-y-5">
       <PasswordField meter label="New password" name="password" autoComplete="new-password" value={v.password} onChange={(p) => setV({ ...v, password: p })} error={errors.password} />
       <PasswordField label="Confirm new password" name="confirm" autoComplete="new-password" value={v.confirm} onChange={(p) => setV({ ...v, confirm: p })} error={errors.confirm} />
-      <SubmitButton pending={pending}>Update password</SubmitButton>
-    </form>
+      <Submit pending={pending}>Update password</Submit>
+    </form></FormCard>
   );
 }
 
 export function VerifyForm() {
-  const [digits, setDigits] = useState(["", "", "", "", "", ""]);
+  const [code, setCode] = useState("");
   const [email, setEmail] = useState("your email");
   const [wait, setWait] = useState(30);
-  const refs = useRef<(HTMLInputElement | null)[]>([]);
-  const code = digits.join("");
   const { errors, pending, done, run } = useFormSubmit<{ code: string }>("verify-email", (x): Record<string, string> => (/^\d{6}$/.test(x.code) ? {} : { code: "Enter all six digits from the email." }));
 
   useEffect(() => {
@@ -145,50 +210,30 @@ export function VerifyForm() {
     return () => clearTimeout(t);
   }, [wait]);
 
-  if (done) return <SuccessPanel title="Email confirmed."><p>Your account is ready.</p><Link href="/dashboard" className="mt-6 inline-flex h-12 items-center rounded-full bg-clay px-6 font-semibold text-paper-card">Go to my dashboard</Link></SuccessPanel>;
-
-  const setAt = (i: number, val: string) => {
-    const d = val.replace(/\D/g, "");
-    if (d.length > 1) {
-      const next = [...digits];
-      d.slice(0, 6 - i).split("").forEach((c, k) => { next[i + k] = c; });
-      setDigits(next);
-      refs.current[Math.min(i + d.length, 5)]?.focus();
-      return;
-    }
-    const next = [...digits];
-    next[i] = d;
-    setDigits(next);
-    if (d && i < 5) refs.current[i + 1]?.focus();
-  };
+  if (done) return <SuccessPanel title="Email confirmed."><p>Your account is ready.</p><Link href="/dashboard" className="mt-6 inline-flex h-12 items-center rounded-full bg-ink px-7 text-[13px] font-medium uppercase text-paper-card">Go to my dashboard</Link></SuccessPanel>;
 
   return (
-    <form noValidate onSubmit={(e) => { e.preventDefault(); run({ code }); }} className="space-y-6">
+    <FormCard><form noValidate onSubmit={(e) => { e.preventDefault(); run({ code }); }} className="space-y-6">
       <p className="text-sm text-ink-soft">We sent a six-digit code to <strong className="text-ink">{email}</strong>.</p>
-      <fieldset>
-        <legend className="mb-3 text-sm font-semibold text-ink">Verification code</legend>
-        <div className="grid grid-cols-6 gap-2">
-          {digits.map((d, i) => (
-            <input
-              key={i}
-              ref={(el) => { refs.current[i] = el; }}
-              inputMode="numeric"
-              autoComplete={i === 0 ? "one-time-code" : "off"}
-              aria-label={`Digit ${i + 1}`}
-              value={d}
-              onChange={(e) => setAt(i, e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Backspace" && !digits[i] && i > 0) refs.current[i - 1]?.focus(); }}
-              aria-invalid={errors.code ? true : undefined}
-              className="h-14 w-full rounded-xl border-[1.5px] border-sand-2 bg-paper text-center font-serif text-2xl text-ink focus:border-clay focus:outline-none focus:ring-4 focus:ring-clay/15 aria-[invalid=true]:border-error"
-            />
-          ))}
-        </div>
-        {errors.code && <p className="mt-2 text-sm font-medium text-error">{errors.code}</p>}
-      </fieldset>
-      <SubmitButton pending={pending}>Confirm my email</SubmitButton>
+      <div>
+        <p id="otp-label" className="mb-3 text-[13px] font-medium text-ink">Verification code</p>
+        <InputOtp
+          aria-labelledby="otp-label"
+          length={6}
+          value={code}
+          onValueChange={setCode}
+          isInvalid={Boolean(errors.code)}
+          errorMessage={errors.code}
+          variant="bordered"
+          size="lg"
+          classNames={{ segmentWrapper: "gap-2", segment: "h-14 w-12 rounded-xl border-[1.5px] border-sand-2 bg-paper text-2xl font-medium text-ink data-[active=true]:border-clay data-[active=true]:ring-4 data-[active=true]:ring-clay/15", errorMessage: "text-[13px] font-medium text-error" }}
+        />
+      </div>
+      <Submit pending={pending}>Confirm my email</Submit>
+      <Divider className="bg-sand-2" />
       <p className="text-center text-sm text-ink-soft">
-        {wait > 0 ? <>You can resend the code in {wait} seconds.</> : <button type="button" className="font-semibold text-clay underline underline-offset-4" onClick={() => { setWait(30); toast({ tone: "info", title: "Code sent", text: "Check your inbox and spam folder." }); }}>Resend the code</button>}
+        {wait > 0 ? <>You can resend the code in {wait} seconds.</> : <button type="button" className="font-medium text-clay underline underline-offset-4" onClick={() => { setWait(30); toast({ tone: "info", title: "Code sent", text: "Check your inbox and spam folder." }); }}>Resend the code</button>}
       </p>
-    </form>
+    </form></FormCard>
   );
 }

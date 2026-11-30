@@ -52,7 +52,7 @@ export function StatsStrip({ stats }: { stats: StatItem[] }) {
               {s.suffix && <span className="text-clay">{s.suffix}</span>}
             </p>
             <p className="mt-3 text-[15px] font-medium text-ink-soft">{s.label}</p>
-            <p className="mt-1 font-sans font-semibold text-[13px] text-ink-muted">{s.source}</p>
+            <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">{s.source}</p>
           </div>
         ))}
       </div>

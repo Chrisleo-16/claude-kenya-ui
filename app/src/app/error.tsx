@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { ErrorScreen } from "@/components/states/ErrorScreen";
 import { useErrorModal } from "@/components/states/ErrorModalProvider";
 
-/** Route-level error boundary: friendly page plus the Pole sana modal with Try again. */
+/** Route-level error boundary: friendly page plus the error modal with Try again. */
 export default function RouteError({ error, retry }: { error: unknown; retry: () => void }) {
   const { show } = useErrorModal();
   const digest = error instanceof Error && "digest" in error ? String((error as Error & { digest?: string }).digest ?? "") : undefined;

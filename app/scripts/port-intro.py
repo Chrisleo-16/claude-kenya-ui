@@ -26,7 +26,7 @@ b = src.index('<button id="cck-skip"', a)
 markup = src[a:b].strip()
 for k, v in {"--cck-black": "--claude-black", "--cck-ivory": "--claude-ivory", "--cck-orange": "--claude-orange"}.items():
     markup = markup.replace(f"var({k})", f"var({v})")
-markup, n = re.subn(r'font-family="[^"]*"', 'style="font-family:var(--font-serif);font-weight:300"', markup)
+markup, n = re.subn(r'font-family="[^"]*"', 'style="font-family:var(--font-family-base),system-ui,sans-serif;font-weight:500"', markup)
 assert n >= 1, "caption font not found"
 assert markup.startswith('<div id="cck-veil">') and markup.endswith("</div>")
 

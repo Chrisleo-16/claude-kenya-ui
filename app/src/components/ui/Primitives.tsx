@@ -4,7 +4,7 @@ import { cn } from "@/lib/format";
 export function Eyebrow({ children, className, tone = "clay" }: { children: ReactNode; className?: string; tone?: "clay" | "light" | "muted" }) {
   const color = tone === "light" ? "text-clay-light" : tone === "muted" ? "text-ink-muted" : "text-clay";
   return (
-    <p className={cn("flex items-center gap-2.5 font-sans font-semibold text-[13px] font-medium", color, className)}>
+    <p className={cn("flex items-center gap-2.5 font-mono text-[11.5px] font-medium uppercase tracking-[0.22em]", color, className)}>
       <span aria-hidden="true" className="inline-flex gap-[3px]">
         <span className="size-[5px] rounded-full bg-current" />
         <span className="size-[5px] rounded-full bg-current opacity-60" />
@@ -60,7 +60,7 @@ export function Stat({ value, label, tone = "light" }: { value: string; label: s
   return (
     <div>
       <p className={cn("font-serif text-5xl leading-none tracking-tight sm:text-6xl", tone === "dark" ? "text-on-dark" : "text-ink")}>{value}</p>
-      <p className={cn("mt-2 font-sans font-semibold text-[13px]", tone === "dark" ? "text-on-dark-muted" : "text-ink-muted")}>{label}</p>
+      <p className={cn("mt-2 font-mono text-[11px] uppercase tracking-[0.2em]", tone === "dark" ? "text-on-dark-muted" : "text-ink-muted")}>{label}</p>
     </div>
   );
 }

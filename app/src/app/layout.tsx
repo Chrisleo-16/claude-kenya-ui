@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { fontVariables } from "./fonts";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Splash, SPLASH_PREPAINT_SCRIPT } from "@/components/intro/Splash";
 import { ErrorModalProvider } from "@/components/states/ErrorModalProvider";
+import { HeroProvider } from "@/components/layout/HeroProvider";
 import { site } from "@/data/site";
 import { SearchPalette } from "@/components/layout/SearchPalette";
 import { buildSearchIndex } from "@/lib/search-index";
 import { Toaster } from "@/components/states/Toast";
 
-// Fonts: Anthropic Serif Display and Anthropic Sans Display, set in globals.css to match Claude Community Australia.
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -23,11 +24,12 @@ export const viewport: Viewport = { themeColor: "#a84e2d" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-KE" suppressHydrationWarning>
+    <html lang="en-KE" suppressHydrationWarning className={fontVariables}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SPLASH_PREPAINT_SCRIPT }} />
       </head>
       <body className="min-h-dvh">
+        <HeroProvider>
         <ErrorModalProvider>
           <Splash />
           <SiteHeader />
@@ -36,6 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SearchPalette items={buildSearchIndex()} />
           <Toaster />
         </ErrorModalProvider>
+        </HeroProvider>
       </body>
     </html>
   );

@@ -24,7 +24,7 @@ export interface FriendlyError {
 
 export const errorCopy: Record<ErrorKind, Omit<FriendlyError, "kind">> = {
   offline: {
-    kicker: "Pole sana",
+    kicker: "Sorry",
     title: "You seem to be offline",
     message: "We could not reach Claude Community Kenya because your device lost its internet connection.",
     next: "Check your Wi-Fi or mobile data. We will keep what you typed, so you can try again once you are back.",
@@ -32,7 +32,7 @@ export const errorCopy: Record<ErrorKind, Omit<FriendlyError, "kind">> = {
     secondary: { label: "Keep browsing" },
   },
   "load-failed": {
-    kicker: "Pole sana",
+    kicker: "Sorry",
     title: "This section did not load",
     message: "Something on our side stopped this part of the page from loading. Nothing is wrong with your device.",
     next: "Try again in a moment. If it keeps happening, tell us on WhatsApp and we will look at it.",
@@ -40,7 +40,7 @@ export const errorCopy: Record<ErrorKind, Omit<FriendlyError, "kind">> = {
     secondary: { label: "Go to the home page", href: "/" },
   },
   "not-found": {
-    kicker: "404 \u00b7 Pole sana",
+    kicker: "404 \u00b7 Not found",
     title: "This page wandered off",
     message: "The link may be old, or the page may have moved when we tidied the site.",
     next: "Try the home page, browse events, or start with Learn.",
@@ -48,7 +48,7 @@ export const errorCopy: Record<ErrorKind, Omit<FriendlyError, "kind">> = {
     secondary: { label: "See events", href: "/events" },
   },
   server: {
-    kicker: "Pole sana",
+    kicker: "Sorry",
     title: "Something went wrong on our side",
     message: "Our server had a problem finishing your request. It is not something you did.",
     next: "Please try again. If it still fails, wait a few minutes. The volunteers are notified automatically.",
@@ -63,7 +63,7 @@ export const errorCopy: Record<ErrorKind, Omit<FriendlyError, "kind">> = {
     primary: "Review the form",
   },
   "submit-failed": {
-    kicker: "Pole sana",
+    kicker: "Sorry",
     title: "We could not send that",
     message: "Your form did not reach us. Your answers are still in the form, so nothing is lost.",
     next: "Try sending it again. If it keeps failing, message us on WhatsApp and we will sort it out.",
@@ -71,7 +71,7 @@ export const errorCopy: Record<ErrorKind, Omit<FriendlyError, "kind">> = {
     secondary: { label: "Ask on WhatsApp", href: "https://chat.whatsapp.com/HSNkqvKklyZBvI3zcpEMhX" },
   },
   "session-expired": {
-    kicker: "Karibu tena",
+    kicker: "Welcome back",
     title: "Please sign in again",
     message: "For your safety, you were signed out after a while without activity.",
     next: "Sign in again and we will bring you straight back to where you were.",
@@ -79,7 +79,7 @@ export const errorCopy: Record<ErrorKind, Omit<FriendlyError, "kind">> = {
     secondary: { label: "Not now" },
   },
   "rate-limited": {
-    kicker: "Pole pole",
+    kicker: "Slow down",
     title: "That was a lot of requests at once",
     message: "To keep the site fast for everyone, we pause repeated attempts for a short while.",
     next: "Wait about a minute, then try again. Your work is still here.",

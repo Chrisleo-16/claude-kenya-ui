@@ -33,7 +33,7 @@ export function DataActions({ email }: { email: string }) {
     try {
       await submitForm("delete-account", { email });
       setOpen(false);
-      toast({ tone: "info", title: "Deletion requested", text: "Your account will be removed within 7 days. Kwaheri for now." });
+      toast({ tone: "info", title: "Deletion requested", text: "Your account will be removed within 7 days. Goodbye for now." });
     } catch (e) {
       setOpen(false);
       showError(e, { onRetry: doDelete });

@@ -16,7 +16,7 @@ export default function ShowcaseSubmitPage() {
           <Eyebrow className="mt-12">Showcase</Eyebrow>
           <h1 className="mt-5 text-6xl leading-[0.98] text-ink sm:text-7xl">Share what you <em className="font-display text-clay">built.</em></h1>
           <p className="mt-5 text-lg text-ink-soft">Half-finished is fine. Weekend hacks are fine. If Claude helped you make it, the community wants to see it.</p>
-          <KangaPlate className="mt-10 hidden lg:block" proverb="Haba na haba hujaza kibaba." translation="Little by little fills the measure." />
+          <KangaPlate className="mt-10 hidden lg:block" proverb="Little by little fills the measure." translation="A Kenyan proverb about shipping small and often." />
         </div>
         <div className="lg:pt-16"><ShowcaseSubmitForm /></div>
       </Container>

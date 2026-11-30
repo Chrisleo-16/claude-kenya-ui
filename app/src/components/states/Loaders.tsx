@@ -88,7 +88,7 @@ export function PageSkeleton({ variant = "grid", title = "Loading" }: { variant?
         <div className="mx-auto max-w-7xl px-5 pb-14 pt-16 sm:px-8">
           <div className="flex items-center gap-4">
             <BeadSpinner size={34} label={title} />
-            <span className="font-sans font-semibold text-[13px] text-ink-muted">Tafadhali subiri · One moment</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-ink-muted">Tafadhali subiri · One moment</span>
           </div>
           <Skeleton className="mt-8 h-12 w-full max-w-xl" />
           <Skeleton className="mt-4 h-5 w-full max-w-md" />

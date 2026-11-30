@@ -10,7 +10,7 @@ export default async function AccountDataPage() {
   return (
     <div className="space-y-8">
       <header>
-        <p className="font-sans font-semibold text-[13px] text-clay">Account</p>
+        <p className="font-mono text-xs uppercase tracking-[0.22em] text-clay">Account</p>
         <h1 className="mt-3 text-5xl text-ink">Your data, <em className="font-display text-clay">your call.</em></h1>
         <p className="mt-2 max-w-2xl text-ink-soft">Download a copy at any time, or delete your account. Read the <Link href="/privacy" className="font-semibold text-clay underline underline-offset-4">privacy notice</Link> for what we keep and why.</p>
       </header>
