@@ -56,7 +56,7 @@ export function Reveal254() {
               <span className="font-display text-4xl normal-case tracking-tight text-on-dark sm:text-5xl">+254</span>
               <span className="ml-3 align-middle">{media.crowdNairobi.caption}</span>
             </p>
-            <h2 id="r254-title" className="mt-3 max-w-3xl font-display text-4xl leading-[1.02] sm:text-6xl">One country code. Every builder who turns up.</h2>
+            <h2 id="r254-title" className="cck-poster mt-3 max-w-4xl text-[clamp(40px,6vw,96px)]">One country code. Every builder who turns up.</h2>
           </div>
         </div>
       </div>

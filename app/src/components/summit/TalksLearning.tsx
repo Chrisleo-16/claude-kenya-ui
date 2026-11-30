@@ -24,7 +24,7 @@ export function TalksLearning({ talks, guides }: { talks: (Event & { blurb: stri
         <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <Eyebrow>Talks and learning</Eyebrow>
-            <h2 id="talks-title" className="mt-4 font-display text-5xl leading-[0.95] tracking-[-0.03em] text-ink sm:text-7xl">Learn it in the room.</h2>
+            <h2 id="talks-title" className="mt-4 cck-poster text-[clamp(52px,8.4vw,136px)] text-ink">Learn it in the room.</h2>
           </div>
           <Link href="/resources" className="font-semibold text-clay hover:underline">All guides →</Link>
         </div>

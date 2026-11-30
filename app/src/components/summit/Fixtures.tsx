@@ -50,7 +50,7 @@ export function Fixtures({ events, next, seasonLabel }: { events: Event[]; next:
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div data-reveal>
             <Eyebrow>Fixtures · {seasonLabel}</Eyebrow>
-            <h2 id="fixtures-title" className="mt-4 font-display text-5xl leading-[0.95] tracking-[-0.03em] text-ink sm:text-7xl">The season so far.</h2>
+            <h2 id="fixtures-title" className="mt-4 cck-poster text-[clamp(52px,8.4vw,136px)] text-ink">The season so far.</h2>
           </div>
           <RailButtons target="cck-fixture-rail" />
         </div>

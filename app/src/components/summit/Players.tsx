@@ -28,24 +28,24 @@ export function Players() {
       <Container>
         <div data-reveal>
           <Eyebrow>The players</Eyebrow>
-          <h2 id="players-title" className="mt-4 font-display text-5xl leading-[0.95] tracking-[-0.03em] text-ink sm:text-7xl">Run by people from your city.</h2>
+          <h2 id="players-title" className="mt-4 cck-poster text-[clamp(52px,8.4vw,136px)] text-ink">Run by people from your city.</h2>
         </div>
 
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {organisers.map((o) => (
-            <li key={o.city} data-reveal className="cck-tilt overflow-hidden rounded-[1.4rem] border border-sand-2 bg-paper-card">
+            <li key={o.city} data-reveal className="cck-tilt group overflow-hidden rounded-[1.4rem] border border-sand-2 bg-paper-card">
               <div className="relative aspect-[4/5] bg-sand">
                 {o.placeholder ? (
                   <div role="img" aria-label={`Portrait placeholder for the ${o.city} organiser`} className="placeholder-weave absolute inset-0 grid place-items-center text-ink-soft">
                     <span className="rounded-full bg-paper-card px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em]">Placeholder portrait</span>
                   </div>
                 ) : (
-                  <Image src={peterPortrait.src!} alt={peterPortrait.alt} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+                  <Image src={peterPortrait.src!} alt={peterPortrait.alt} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover grayscale transition-[filter,transform] duration-700 [transition-timing-function:var(--ease-reveal)] group-hover:scale-[1.03] group-hover:grayscale-0" />
                 )}
                 <span className="absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-on-dark">{o.city}</span>
               </div>
               <div className="p-5">
-                <p className="font-display text-2xl leading-tight text-ink">{o.name}</p>
+                <p className="cck-poster text-[34px] text-ink">{o.name}</p>
                 <p className="mt-1 text-[14px] font-medium text-ink-soft">{o.role}</p>
                 <p className="mt-4 border-t border-dashed border-sand-2 pt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">{o.stat}</p>
               </div>
@@ -68,7 +68,7 @@ export function Players() {
         <div className="mt-24 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div data-reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-clay">Top shippers</p>
-            <p className="mt-3 font-display text-4xl leading-[1] tracking-[-0.02em] text-ink sm:text-5xl">The Fable 5.1 Build Day podium.</p>
+            <p className="cck-poster mt-3 text-[clamp(36px,5vw,72px)] text-ink">The Fable 5.1 Build Day podium.</p>
             <p className="mt-4 max-w-md text-ink-soft">Track winners from 19 to 20 September 2026 at Hackhouse Africa: 88+ checked in, 42 teams formed and 19 projects submitted.</p>
             <Link href="/impact-lab/build-day-2026-09" className="mt-6 inline-flex items-center gap-2 font-semibold text-clay hover:underline">Read the build day recap <span aria-hidden="true">→</span></Link>
           </div>
@@ -80,7 +80,7 @@ export function Players() {
                   <p className="mx-auto mt-1 hidden max-w-[16ch] text-[12.5px] leading-snug text-ink-muted sm:block">{p.note}</p>
                   <div className={`mt-4 flex flex-col items-center justify-start rounded-t-2xl pt-4 ${p.h} ${p.top ? "bg-ink text-on-dark" : "bg-sand text-ink"}`}>
                     <span className="font-mono text-[11px] uppercase tracking-[0.18em]">{p.place}</span>
-                    {p.top && <span aria-hidden="true" className="mt-3 font-display text-5xl text-claude-orange sm:text-6xl">1</span>}
+                    {p.top && <span aria-hidden="true" className="cck-poster mt-3 text-[80px] text-claude-orange">1</span>}
                   </div>
                 </Link>
               </li>

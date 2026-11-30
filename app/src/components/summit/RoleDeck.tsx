@@ -53,7 +53,7 @@ export function RoleDeck() {
       <Container>
         <div data-reveal className="max-w-2xl">
           <Eyebrow>Get involved</Eyebrow>
-          <h2 id="roles-title" className="mt-4 font-display text-5xl leading-[0.95] tracking-[-0.03em] text-ink sm:text-7xl">Pick your role.</h2>
+          <h2 id="roles-title" className="mt-4 cck-poster text-[clamp(52px,8.4vw,136px)] text-ink">Pick your role.</h2>
           <p className="mt-4 text-ink-soft">Every role is volunteer and every event is free. <span className="lg:hidden">Swipe through the deck.</span></p>
         </div>
       </Container>

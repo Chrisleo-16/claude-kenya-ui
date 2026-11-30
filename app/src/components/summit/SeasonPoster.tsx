@@ -31,10 +31,12 @@ export function SeasonPoster() {
     const el = title.current;
     if (!el) return;
     const fit = () => {
-      const box = el.parentElement!.clientWidth;
+      const parent = el.parentElement!;
+      const cs = getComputedStyle(parent);
+      const box = parent.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       el.style.fontSize = "100px";
       const w = el.scrollWidth;
-      if (w) el.style.fontSize = `${Math.floor((100 * box) / w * 0.995)}px`;
+      if (w) el.style.fontSize = `${Math.floor((100 * box) / w * 0.99)}px`;
     };
     fit();
     const ro = new ResizeObserver(fit);

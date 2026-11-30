@@ -47,7 +47,7 @@ export function StatsStrip({ stats }: { stats: StatItem[] }) {
       <div ref={root} className="mx-auto grid max-w-7xl grid-cols-2 divide-sand-2 px-5 sm:px-8 lg:grid-cols-4 lg:divide-x">
         {stats.map((s) => (
           <div key={s.label} className="py-9 lg:px-8 lg:first:pl-0">
-            <p className="font-display text-[clamp(48px,6vw,88px)] leading-none tracking-[-0.04em] text-ink tabular-nums">
+            <p className="cck-poster text-[clamp(64px,8vw,132px)] text-ink tabular-nums">
               <span data-count={s.value}>{s.value}</span>
               {s.suffix && <span className="text-clay">{s.suffix}</span>}
             </p>
