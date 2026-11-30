@@ -3,6 +3,7 @@ import "./globals.css";
 import { fontVariables } from "./fonts";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { FooterGate } from "@/components/layout/FooterGate";
 import { Splash, SPLASH_PREPAINT_SCRIPT } from "@/components/intro/Splash";
 import { ErrorModalProvider } from "@/components/states/ErrorModalProvider";
 import { HeroProvider } from "@/components/layout/HeroProvider";
@@ -36,7 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Splash />
           <SiteHeader />
           <main id="main-content">{children}</main>
-          <SiteFooter />
+          <FooterGate><SiteFooter /></FooterGate>
           <SearchPalette items={buildSearchIndex()} />
           <Toaster />
         </ErrorModalProvider>

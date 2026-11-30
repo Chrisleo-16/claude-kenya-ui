@@ -8,12 +8,13 @@ import { KenyaFlag } from "@/components/ui/KenyaFlag";
 /**
  * One split layout for every auth screen: the form on paper on the left (inside a HeroUI Card,
  * see AuthForms), and a full-bleed real community photo with a Kenyan flag moment on the right.
- * On phones the photo becomes a short band above the form.
+ * On phones the photo becomes a short band above the form. Auth routes have no site footer
+ * (see FooterGate), so the split fills the rest of the screen under the header (about 110px).
  */
 export function AuthShell({ title, lead, children, photo, quote, footer }: { title: ReactNode; lead: ReactNode; children: ReactNode; photo: PhotoT; quote: string; footer?: ReactNode }) {
   return (
     <section className="relative isolate bg-paper">
-      <div className="mx-auto grid min-h-[calc(100vh-7rem)] max-w-[1440px] lg:grid-cols-[1.05fr_1fr]">
+      <div className="mx-auto grid min-h-[calc(100dvh-110px)] max-w-[1440px] lg:grid-cols-[1.05fr_1fr]">
         <div className="relative order-2 flex items-center px-5 py-12 sm:px-10 lg:order-1 lg:py-16">
           <div className="mx-auto w-full max-w-[30rem]">
             <Link href="/" aria-label="Claude Community Kenya, home" className="inline-flex rounded-full"><LogoMark size={44} /></Link>

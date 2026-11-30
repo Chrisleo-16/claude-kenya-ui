@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Forgot password", description: "Rese
 
 export default function ForgotPage() {
   return (
-    <AuthShell title={<>Forgot your <em className="font-display text-clay">password?</em></>} lead="It happens. Enter your email and we will send a reset link." photo={media.micQuestion} quote="Usijali. We will get you back in." footer={<Link href="/login" className="font-semibold text-clay hover:underline">← Back to sign in</Link>}>
+    <AuthShell title={<>Forgot your <em className="font-display text-clay">password?</em></>} lead="It happens. Enter your email and we will send a reset link." photo={media.micQuestion} quote="Do not worry. We will get you back in." footer={<Link href="/login" className="font-semibold text-clay hover:underline">← Back to sign in</Link>}>
       <ForgotForm />
     </AuthShell>
   );
