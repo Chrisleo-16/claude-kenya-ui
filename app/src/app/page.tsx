@@ -1,6 +1,6 @@
 /**
  * Home, Summit Season direction (see world-class-references.md). Section order:
- * hero → +254 reveal → fixtures → manifesto → stats → season moments → people (organisers) →
+ * hero → +254 reveal → fixtures → manifesto → stats → people (organisers) →
  * podium →
  * pick your role → talks and learning → partners → footer (layout).
  * The Clawd splash runs from the root layout, unchanged.
@@ -12,7 +12,6 @@ import { Reveal254 } from "@/components/summit/Reveal254";
 import { Fixtures } from "@/components/summit/Fixtures";
 import { Manifesto } from "@/components/summit/Manifesto";
 import { StatsStrip, type StatItem } from "@/components/summit/StatsStrip";
-import { SeasonPoster } from "@/components/summit/SeasonPoster";
 import { Players } from "@/components/summit/Players";
 import { People } from "@/components/sections/People";
 import { RoleDeck } from "@/components/summit/RoleDeck";
@@ -63,7 +62,6 @@ export default async function Home() {
       <Fixtures events={events} next={next} seasonLabel="2026" />
       <Manifesto />
       <StatsStrip stats={stats} />
-      <SeasonPoster />
       <People team={team} id="players-title" />
       <Players />
       <RoleDeck />

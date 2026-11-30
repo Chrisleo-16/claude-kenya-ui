@@ -66,7 +66,9 @@ export function EventsExplorer({ events }: { events: Event[] }) {
           <div className="mt-4 space-y-12">
             {groups.map(([label, items]) => (
               <section key={label} aria-labelledby={`m-${label}`}>
-                <h3 id={`m-${label}`} className="sticky top-20 z-10 -mx-1 bg-paper/90 px-1 py-2 font-mono text-xs uppercase tracking-[0.22em] text-clay backdrop-blur">{label}</h3>
+                {/* Sticky month bar: it tucks under the 68px navbar, covers the rows scrolling beneath it,
+                    and is pushed away by the next month when its own section ends. */}
+                <h3 id={`m-${label}`} data-month-bar className="sticky top-[68px] z-20 -mx-3 border-b border-ink/10 bg-paper/95 px-3 py-3 font-mono text-xs uppercase tracking-[0.22em] text-clay backdrop-blur-md sm:-mx-4 sm:px-4">{label}</h3>
                 <ol className="mt-3 space-y-4">
                   {items.map((e) => <EventRow key={e.id} event={e} />)}
                 </ol>
@@ -84,7 +86,8 @@ export function EventsExplorer({ events }: { events: Event[] }) {
           <Calendar
             aria-label="Event calendar"
             className="mt-3"
-            calendarWidth={300}
+            calendarWidth="100%"
+            visibleMonths={1}
             showShadow={false}
             weekdayStyle="short"
             defaultFocusedValue={firstMonth}
@@ -92,17 +95,23 @@ export function EventsExplorer({ events }: { events: Event[] }) {
             onChange={(d) => setDay(dayKey(d))}
             isDateUnavailable={(d) => !eventDays.has(dayKey(d))}
             classNames={{
-              base: "w-full bg-transparent shadow-none",
+              // Full-width override: the calendar fills the card, the 7 columns share the width
+              // evenly and nothing can scroll sideways.
+              base: "block w-full max-w-full overflow-hidden bg-transparent shadow-none",
+              content: "w-full",
               headerWrapper: "bg-transparent px-0 pb-3 pt-1",
               title: "font-serif text-xl font-normal text-ink",
               prevButton: "size-8 min-w-8 rounded-full border border-sand-2 bg-transparent text-ink data-[hover=true]:border-clay data-[hover=true]:text-clay",
               nextButton: "size-8 min-w-8 rounded-full border border-sand-2 bg-transparent text-ink data-[hover=true]:border-clay data-[hover=true]:text-clay",
+              gridWrapper: "w-full px-0",
+              grid: "w-full table-fixed",
               gridHeader: "bg-transparent shadow-none",
-              gridHeaderRow: "px-0 text-ink-muted",
-              gridHeaderCell: "w-9 text-[11px] font-semibold uppercase",
-              gridWrapper: "px-0",
+              gridHeaderRow: "flex w-full px-0 text-ink-muted",
+              gridHeaderCell: "flex w-auto min-w-0 flex-1 basis-0 justify-center text-[11px] font-semibold uppercase",
+              gridBodyRow: "flex w-full",
+              cell: "flex min-w-0 flex-1 basis-0 justify-center px-0 py-0.5",
               cellButton: [
-                "relative size-9 text-[14px] font-bold text-ink",
+                "relative aspect-square h-auto w-full min-w-9 max-w-11 text-[14px] font-bold text-ink",
                 "after:absolute after:bottom-[3px] after:left-1/2 after:size-[5px] after:-translate-x-1/2 after:rounded-full after:bg-clay after:content-['']",
                 "data-[hover=true]:bg-paper-alt",
                 "data-[unavailable=true]:font-normal data-[unavailable=true]:text-ink-faint data-[unavailable=true]:no-underline data-[unavailable=true]:after:hidden",

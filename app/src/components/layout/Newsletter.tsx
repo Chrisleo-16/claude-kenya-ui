@@ -30,7 +30,7 @@ export function Newsletter() {
         />
         <button type="submit" disabled={pending} aria-busy={pending || undefined} className="grid h-11 shrink-0 place-items-center rounded-full bg-clay-light px-5 text-sm font-medium text-ink hover:bg-paper-card disabled:cursor-wait disabled:bg-paper-card">
           <span className={pending ? "invisible col-start-1 row-start-1" : "col-start-1 row-start-1"}>Subscribe</span>
-          {pending && <ClaudeThinking label="Subscribing..." showLabel={false} className="col-start-1 row-start-1" />}
+          {pending && <ClaudeThinking label="Subscribing..." showLabel={false} tone="inherit" className="col-start-1 row-start-1" />}
         </button>
       </div>
       {errors.email && <p className="text-sm font-medium text-clay-light">{errors.email}</p>}

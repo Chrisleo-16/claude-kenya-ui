@@ -16,7 +16,7 @@ export default async function TeamPage() {
           <ButtonLink href="/about" variant="secondary">Read our story</ButtonLink>
         </div>
       </PageHero>
-      <People team={team} action={{ href: "/get-involved?role=volunteer", label: "Volunteer with us" }} className="pt-4 sm:pt-8" />
+      <People team={team} action={{ href: "/events", label: "See where we meet" }} className="pt-4 sm:pt-8" />
       <CtaBand title="Want your face here?" lead="City hosts and volunteers are the heart of every event. Tell us your city and what you would like to help with." />
     </>
   );

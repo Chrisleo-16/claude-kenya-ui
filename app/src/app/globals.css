@@ -514,18 +514,26 @@ html.lenis, html.lenis body { height: auto; }
 /* Horizontal scan lines that fade across a card, our own take on a broadcast results card. */
 .cck-scan { background-image: repeating-linear-gradient(to bottom, rgba(255,255,255,.12) 0 1px, transparent 1px 4px); }
 
-/* ───────── ClaudeThinking loader (Chrisben's spec) ───────── */
-@keyframes cck-think {
-  0% { transform: rotate(0deg) scale(0.85); opacity: 0.75; }
-  50% { transform: rotate(180deg) scale(1.1); opacity: 1; }
-  100% { transform: rotate(360deg) scale(0.85); opacity: 0.75; }
+/* ───────── ClaudeThinking loader: Clawd on a skateboard ───────── */
+@keyframes cck-skate-glide {
+  0%, 100% { transform: translateX(calc(var(--skate-travel) * -1)) rotate(-6deg); }
+  50% { transform: translateX(var(--skate-travel)) rotate(6deg); }
 }
-@keyframes cck-think-fade { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+@keyframes cck-skate-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.9px); } }
+@keyframes cck-skate-spin { to { transform: rotate(360deg); } }
+@keyframes cck-skate-trail-l { 0%, 50%, 100% { opacity: 0; transform: translateX(1.5px); } 22% { opacity: 0.9; transform: translateX(0); } }
+@keyframes cck-skate-trail-r { 0%, 50%, 100% { opacity: 0; transform: translateX(-1.5px); } 72% { opacity: 0.9; transform: translateX(0); } }
 @keyframes cck-think-label { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
-.cck-think-star { transform-origin: 50% 50%; animation: cck-think 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.cck-skate-ride { transform-origin: 50% 92%; animation: cck-skate-glide 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite; will-change: transform; }
+.cck-skate-body { animation: cck-skate-bob 0.7s ease-in-out infinite; }
+.cck-skate-wheel { transform-box: fill-box; transform-origin: center; animation: cck-skate-spin 0.5s linear infinite; }
+.cck-skate-trail { opacity: 0; }
+.cck-skate-trail-l { animation: cck-skate-trail-l 2.8s ease-in-out infinite; }
+.cck-skate-trail-r { animation: cck-skate-trail-r 2.8s ease-in-out infinite; }
 .cck-think-label { font-family: var(--font-family-base), system-ui, sans-serif; letter-spacing: -0.01em; animation: cck-think-label 1.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .cck-think-star { animation: cck-think-fade 2.4s ease-in-out infinite !important; animation-duration: 2.4s !important; animation-iteration-count: infinite !important; transform: none !important; }
+  .cck-skate-ride, .cck-skate-body, .cck-skate-wheel { animation: none !important; transform: none !important; }
+  .cck-skate-trail { animation: none !important; opacity: 0 !important; }
   .cck-think-label { animation: cck-think-label 1.8s ease-in-out infinite !important; animation-duration: 1.8s !important; animation-iteration-count: infinite !important; }
 }
 

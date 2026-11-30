@@ -89,7 +89,7 @@ function Submit({ pending, children, loadingLabel }: { pending: boolean; childre
     <Button
       type="submit"
       isLoading={pending}
-      spinner={<ClaudeThinking label={loadingLabel} showLabel={false} />}
+      spinner={<ClaudeThinking label={loadingLabel} showLabel={false} tone="inherit" />}
       radius="full"
       aria-busy={pending || undefined}
       className="h-12 w-full bg-ink text-[13px] font-medium text-paper-card data-[hover=true]:bg-clay-dark data-[hover=true]:opacity-100 data-[loading=true]:opacity-100 data-[disabled=true]:opacity-100"

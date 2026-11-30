@@ -60,7 +60,7 @@ export function PageSkeleton({ variant = "grid", title = "Loading" }: { variant?
     <div className="min-h-[70vh]" aria-busy="true">
       <div className="relative overflow-hidden border-b border-sand-2/60 bg-paper-alt">
         <div className="mx-auto max-w-7xl px-5 pb-14 pt-16 sm:px-8">
-          <ClaudeThinking label={title === "Loading" ? "Loading..." : title} />
+          <ClaudeThinking size="lg" label={title === "Loading" ? "Loading..." : title} />
           <Skeleton className="mt-8 h-12 w-full max-w-xl" />
           <Skeleton className="mt-4 h-5 w-full max-w-md" />
         </div>

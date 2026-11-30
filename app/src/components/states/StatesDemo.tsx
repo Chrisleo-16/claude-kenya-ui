@@ -9,7 +9,7 @@ import { errorCopy, type ErrorKind } from "@/lib/errors";
 import { TimeBadge } from "@/components/member/TimeBadge";
 import { cn } from "@/lib/format";
 import { Button } from "@heroui/button";
-import { ClaudeStar, ClaudeThinking } from "@/components/ui/ClaudeThinking";
+import { ClaudeThinking, SkatingClawd } from "@/components/ui/ClaudeThinking";
 import { SubmitButton } from "@/components/forms/Fields";
 
 const kinds = Object.keys(errorCopy) as ErrorKind[];
@@ -33,17 +33,17 @@ export function StatesDemo() {
         </div>
       </Block>
 
-      <Block title="ClaudeThinking" lead="The one loader used everywhere: route loading screens, form submits, submission panels and HeroUI buttons. Reduced motion keeps only a gentle fade.">
+      <Block title="ClaudeThinking" lead="The one loader used everywhere: route loading screens, form submits, submission panels and HeroUI buttons. Clawd skates left and right on a small board. Reduced motion keeps him still on the board while the label pulses.">
         <div data-loader-demo className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <div className="grid min-h-36 place-items-center rounded-[1.25rem] border border-sand-2 bg-paper-card p-6"><ClaudeThinking /></div>
           <div className="grid min-h-36 place-items-center rounded-[1.25rem] border border-sand-2 bg-paper-card p-6"><ClaudeThinking label="Loading the season..." /></div>
-          <div className="grid min-h-36 place-items-center rounded-[1.25rem] border border-sand-2 bg-paper-card p-6"><span role="status" aria-label="Loading" className="inline-flex"><ClaudeStar /></span></div>
+          <div className="grid min-h-36 place-items-center rounded-[1.25rem] border border-sand-2 bg-paper-card p-6"><span role="status" aria-label="Loading" className="inline-flex cck-think-muted"><SkatingClawd size="lg" /></span></div>
           <div className="grid min-h-36 place-items-center rounded-[1.25rem] bg-night p-6 text-on-dark-soft"><ClaudeThinking label="Thinking..." tone="inherit" /></div>
         </div>
         <div data-loader-buttons className="mt-4 grid gap-4 rounded-[1.25rem] border border-sand-2 bg-paper-card p-6 md:grid-cols-[1fr_1fr_auto] md:items-center">
           <Button
             isLoading={busy}
-            spinner={<ClaudeThinking label="Signing in..." showLabel={false} />}
+            spinner={<ClaudeThinking label="Signing in..." showLabel={false} tone="inherit" />}
             radius="full"
             className="h-12 w-full bg-ink text-[13px] font-medium text-paper-card data-[loading=true]:opacity-100 data-[disabled=true]:opacity-100"
           >
@@ -60,7 +60,7 @@ export function StatesDemo() {
 
       <Block title="Skeletons" lead="Every route has a loading.tsx built from these.">
         <div className="mb-5 flex flex-wrap gap-2">{skeletons.map((s) => <button key={s} type="button" aria-pressed={sk === s} onClick={() => setSk(s)} className={cn("h-9 rounded-full border px-4 text-sm font-semibold capitalize", sk === s ? "border-ink bg-ink text-paper-card" : "border-sand-2 text-ink-soft")}>{s}</button>)}</div>
-        <div className="overflow-hidden rounded-[1.5rem] border border-sand-2 bg-paper"><PageSkeleton variant={sk} /></div>
+        <div data-page-skeleton-demo className="overflow-hidden rounded-[1.5rem] border border-sand-2 bg-paper"><PageSkeleton variant={sk} /></div>
         <div className="mt-6 grid gap-5 md:grid-cols-3"><SkeletonCard /><SkeletonCard media={false} /><div className="rounded-[1.5rem] bg-paper-card p-6"><SkeletonText lines={5} /></div></div>
       </Block>
 
