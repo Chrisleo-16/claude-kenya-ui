@@ -8,7 +8,9 @@ import { cn } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Learn", description: "Guides, courses and curated links for learning and building with Claude." };
 
-const tones = ["bg-clay text-paper-card", "bg-ink text-on-dark", "bg-paper-card text-ink", "bg-clay-light text-ink", "bg-paper-card text-ink", "bg-ink text-on-dark"];
+// Card surfaces. "night" and "claude-black" stay dark in both themes, unlike "ink", which flips to off-white
+// in dark mode (that flip is what blanked guides 02 and 06: off-white text on an off-white card).
+const tones = ["bg-clay text-paper-card", "bg-night text-on-dark", "bg-paper-card text-ink", "bg-clay-light text-claude-black", "bg-paper-card text-ink", "bg-night text-on-dark"];
 
 export default async function ResourcesPage() {
   const guides = await getGuides();
@@ -20,11 +22,11 @@ export default async function ResourcesPage() {
           <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {guides.map((g, i) => (
               <li key={g.slug}>
-                <Link href={`/resources/${g.slug}`} className={cn("group relative flex h-full min-h-72 flex-col overflow-hidden rounded-[1.75rem] p-7 shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]", tones[i], tones[i].includes("paper-card") && "border border-sand-2/80")}>
+                <Link href={`/resources/${g.slug}`} className={cn("group relative flex h-full min-h-72 flex-col overflow-hidden rounded-[1.75rem] p-7 shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]", tones[i], tones[i].startsWith("bg-paper-card") && "border border-sand-2/80", tones[i].startsWith("bg-night") && "ring-1 ring-on-dark/10")}>
                   <span aria-hidden="true" className="absolute -right-3 -top-8 font-display text-[9rem] leading-none opacity-15">{g.number}</span>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] opacity-80">Guide {g.number} · {g.minutes} min</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em]">Guide {g.number} · {g.minutes} min</p>
                   <h2 className="mt-auto pt-16 text-4xl">{g.title}</h2>
-                  <p className="mt-3 opacity-90">{g.summary}</p>
+                  <p className="mt-3">{g.summary}</p>
                   <span className="mt-6 text-sm font-semibold">Start the guide →</span>
                 </Link>
               </li>

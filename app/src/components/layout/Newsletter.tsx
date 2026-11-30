@@ -28,7 +28,7 @@ export function Newsletter() {
           aria-describedby="footer-newsletter-hint"
           className="h-11 min-w-0 flex-1 rounded-full border border-dark-border bg-white/5 px-4 text-on-dark placeholder:text-on-dark-faint focus:border-clay-light focus:outline-none focus:ring-4 focus:ring-clay-light/20"
         />
-        <button type="submit" disabled={pending} aria-busy={pending || undefined} className="grid h-11 shrink-0 place-items-center rounded-full bg-clay-light px-5 text-sm font-medium text-ink hover:bg-paper-card disabled:cursor-wait disabled:bg-paper-card">
+        <button type="submit" disabled={pending} aria-busy={pending || undefined} className="grid h-11 shrink-0 place-items-center rounded-full bg-clay-light px-5 text-sm font-medium text-claude-black hover:bg-on-dark disabled:cursor-wait disabled:bg-on-dark">
           <span className={pending ? "invisible col-start-1 row-start-1" : "col-start-1 row-start-1"}>Subscribe</span>
           {pending && <ClaudeThinking label="Subscribing..." showLabel={false} tone="inherit" className="col-start-1 row-start-1" />}
         </button>

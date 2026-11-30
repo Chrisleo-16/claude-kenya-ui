@@ -11,7 +11,7 @@ export default async function FaqPage() {
   const groups = (["General", "Events", "Technical"] as const).map((c) => ({ c, items: faqs.filter((f) => f.category === c) }));
   return (
     <>
-      <PageHero eyebrow="FAQ" title={<>Maswali? <em className="font-display text-clay">Ask away.</em></>} lead="The questions people ask us most. If yours is not here, ask in the WhatsApp group and someone will answer." />
+      <PageHero eyebrow="FAQ" title={<>Questions? <em className="font-display text-clay">Ask away.</em></>} lead="The questions people ask us most. If yours is not here, ask in the WhatsApp group and someone will answer." />
       <section className="pb-24">
         <Container className="grid gap-12 lg:grid-cols-[240px_minmax(0,1fr)]">
           <nav aria-label="FAQ sections" className="lg:sticky lg:top-24 lg:self-start">

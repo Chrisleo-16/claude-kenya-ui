@@ -10,7 +10,7 @@ export default function FeedbackPage() {
       <div aria-hidden="true" className="beads-field absolute inset-x-0 top-0 -z-10 h-80 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <Container size="md" className="pb-24 pt-16">
         <Eyebrow>Feedback</Eyebrow>
-        <h1 className="mt-5 text-6xl leading-[0.98] text-ink">Tuambie. <em className="font-display text-clay">Tell us.</em></h1>
+        <h1 className="mt-5 text-6xl leading-[0.98] text-ink">Your thoughts. <em className="font-display text-clay">Tell us.</em></h1>
         <p className="mt-4 text-lg text-ink-soft">Two minutes, anonymous if you like. For new event ideas, use <a href="/get-involved?role=idea" className="font-semibold text-clay underline underline-offset-4">Pitch an idea</a> instead.</p>
         <div className="mt-10"><FeedbackForm /></div>
       </Container>

@@ -30,7 +30,7 @@ export function PhotoWall({ photos }: { photos: Photo[] }) {
             <button type="button" onClick={() => open(i)} className="group relative block w-full overflow-hidden rounded-[1.25rem] bg-sand">
               <Image src={p.src!} alt={p.alt} width={p.width} height={p.height} sizes="(min-width: 768px) 33vw, 50vw" className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]" />
               {p.caption && (
-                <span className="absolute inset-x-2 bottom-2 translate-y-1 rounded-full bg-paper-card/90 px-3 py-1.5 text-left text-xs font-semibold text-ink opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">{p.caption}</span>
+                <span className="absolute inset-x-2 bottom-2 translate-y-1 rounded-full bg-paper-card/90 px-3 py-1.5 text-left text-xs font-semibold text-ink opacity-0 transition [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">{p.caption}</span>
               )}
               <span className="sr-only">Open photo: {p.alt}</span>
             </button>

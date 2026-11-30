@@ -10,7 +10,7 @@ export function Wordmark({ tone = "dark" }: { tone?: "dark" | "light" }) {
     <span className="flex items-center gap-2.5">
       <LogoMark />
       <span className={`font-serif text-[15.5px] leading-none tracking-[-0.01em] min-[400px]:text-[17px] sm:text-[18px] ${tone === "light" ? "text-on-dark" : "text-ink"}`}>
-        Claude Community <span className="text-clay-dark">Kenya</span>
+        Claude Community <span className={tone === "light" ? "text-clay-light" : "text-clay"}>Kenya</span>
       </span>
     </span>
   );

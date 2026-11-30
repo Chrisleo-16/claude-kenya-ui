@@ -90,7 +90,7 @@ export function Manifesto() {
           ))}
         </p>
         <div className="mt-16 flex flex-col items-center gap-4">
-          <svg viewBox="0 0 640 170" className="h-auto w-[min(76vw,380px)]" role="img" aria-label="Welcome, signed by the organisers">
+          <svg viewBox="0 0 640 170" className="h-auto w-[min(76vw,380px)] overflow-visible" role="img" aria-label="Welcome, signed by the organisers">
             <text data-sig x="320" y="126" textAnchor="middle" fill="#d97757" stroke="#d97757" strokeWidth="1.4" strokeDasharray="1100"
               style={{ fontFamily: "var(--font-family-base), system-ui, sans-serif", fontWeight: 500, fontSize: 150, letterSpacing: "-4px" }}>
               Welcome

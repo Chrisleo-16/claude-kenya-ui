@@ -117,7 +117,7 @@ export function EventsExplorer({ events }: { events: Event[] }) {
                 "data-[unavailable=true]:font-normal data-[unavailable=true]:text-ink-faint data-[unavailable=true]:no-underline data-[unavailable=true]:after:hidden",
                 "data-[selected=true]:bg-clay data-[selected=true]:text-paper-card data-[selected=true]:after:bg-paper-card",
                 "data-[today=true]:ring-1 data-[today=true]:ring-clay/60",
-                "data-[outside-month=true]:opacity-40",
+                "data-[outside-month=true]:opacity-90",
               ].join(" "),
             }}
           />
@@ -153,7 +153,7 @@ function ChipRow<T extends string>({ label, options, value, onChange, counts }: 
           )}
         >
           {o}
-          {counts && <span className={cn("text-xs", value === o ? "text-on-dark-muted" : "text-ink-muted")}>{counts[o]}</span>}
+          {counts && <span className={cn("text-xs", value === o ? "text-paper-card/75" : "text-ink-muted")}>{counts[o]}</span>}
         </button>
       ))}
     </div>
