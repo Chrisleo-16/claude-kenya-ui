@@ -2,7 +2,7 @@
 
 /**
  * Fixed "Next meetup" ticket: bottom-left on desktop, a slim bottom bar on phones.
- * It waits until the hero buttons have scrolled away, hides over the +254 scene and the footer,
+ * It waits until the hero buttons have scrolled away, hides over the KE hero and the footer,
  * and on desktop it also checks what lies under its resting spot on every scroll frame: if any
  * text, link, button or image would be covered, it slides away until the spot is clear.
  */

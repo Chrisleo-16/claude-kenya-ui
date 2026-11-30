@@ -93,7 +93,7 @@ Contrast was checked: clay on paper 4.8:1, ink-faint on paper 4.58:1, clay-light
 ## Summit Season home (branch `summit-season`)
 The home page follows the "Summit Season" direction in `../world-class-references.md`. References guided layout and motion only; nothing was copied.
 
-Order: Clawd loader (unchanged apart from a calmer Kenyan flag wave, no skip button) → Mount Kenya contour hero with a mixed-size Fraunces headline and a fixed "Next meetup" ticket (bottom left on desktop, bottom bar on phones, hidden over the footer) → the +254 photo reveal → fixtures rail with date-stub tickets (past events greyed and marked "Recap") and a next-fixture block → manifesto with three words turning Claude orange and a self-drawing "Welcome" → stats that count up once → the organisers ("Run by people from your city.") and the build day podium → "Pick your role" deck → talks and learning → partners, flowing straight into the footer with contours and Clawd holding the Kenyan flag (Wikimedia geometry, official colours).
+Order: Clawd loader (unchanged apart from a calmer Kenyan flag wave, no skip button) → KE hero (a Clawd, KE and NBO KSM MBA mark with a Nairobi video playing through it shrinks into the navbar logo on scroll, then Nairobi, Mombasa and Kisumu panels slide over each other) → Mount Kenya contour welcome section with a mixed-size Fraunces headline and a fixed "Next meetup" ticket (bottom left on desktop, bottom bar on phones, hidden over the footer) → fixtures rail with date-stub tickets (past events greyed and marked "Recap") and a next-fixture block → manifesto with three words turning Claude orange and a self-drawing "Welcome" → stats that count up once → the organisers ("Run by people from your city.") and the build day podium → "Pick your role" deck → talks and learning → partners, flowing straight into the footer with contours and Clawd holding the Kenyan flag (Wikimedia geometry, official colours).
 Components live in `src/components/summit/`.
 
 Motion tokens (`src/lib/motion.ts`, mirrored as CSS variables in `globals.css`):
@@ -142,6 +142,8 @@ Search the code for `TODO(` to see every integration point. The main ones:
 - To change the mascot, edit `<g id="clawd">` in `../loader-prototype/index.html` and run `python3 scripts/port-intro.py`. To remove the intro, delete `<Splash />` and the prepaint script from `src/app/layout.tsx`.
 
 ## Credits and licences
+- KE hero mark fonts: Unbounded Black ("KE") and Anton ("NBO KSM MBA"), both SIL Open Font License 1.1 from Google Fonts (github.com/google/fonts). The glyphs are converted to SVG paths by `scripts/ke-mark-geometry.py`, so no font file ships. Licences: `public/licenses/unbounded-OFL.txt`, `public/licenses/anton-OFL.txt`.
+- KE hero media: Nairobi sunset video by Ken Mwaura; photos by Ken Mwaura (Nairobi), Royal Wave ENT (Mombasa) and Ric Andy (Kisumu); all Pexels License. Sources in `src/data/media.ts`.
 - Clawd from clawdicons (MIT), see `public/licenses/clawdicons-LICENSE.txt`. Rights to Clawd and the Claude marks sit with Anthropic; confirm permission before launch.
 - Toast, checkbox and cookie ideas adapted from Uiverse (MIT), recoloured.
 - cmdk (MIT), Radix UI (MIT), react-day-picker (MIT), GSAP (free licence).

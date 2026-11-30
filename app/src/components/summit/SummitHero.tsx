@@ -23,7 +23,7 @@ export function SummitHero({ facts }: { facts: string[] }) {
       <ContourField className="absolute inset-0 -z-10 h-full w-full" />
       <Container className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
         <div>
-          <h1 className="font-display leading-[0.86] tracking-[-0.035em] text-ink">
+          <h2 className="font-display leading-[0.86] tracking-[-0.035em] text-ink">
             <span className="sr-only">Welcome to Kenya&apos;s Claude builders, in Nairobi, Mombasa and Kisumu.</span>
             <span aria-hidden="true" className="block">
               <span className="block font-sans text-[13px] font-medium uppercase text-ink-soft sm:text-sm">
@@ -39,7 +39,7 @@ export function SummitHero({ facts }: { facts: string[] }) {
                 </span>
               </span>
             </span>
-          </h1>
+          </h2>
 
           <ul data-hero style={{ ["--d" as string]: 2 }} className="mt-8 flex flex-wrap gap-2" aria-label="Quick facts">
             {facts.map((f) => (

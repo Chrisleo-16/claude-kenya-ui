@@ -70,14 +70,12 @@ export function Fixtures({ events, next, seasonLabel }: { events: Event[]; next:
       <Container>
         {/* Stripe-style header: hairline, label column, headline, note on the right. */}
         <div className="border-t border-ink/15 pt-6">
-          <div className="grid gap-6 lg:grid-cols-[12rem_1fr_20rem]">
-            <p className="text-[12px] font-medium uppercase text-ink-soft">Fixtures · {seasonLabel}</p>
-            <h2 id="fixtures-title" data-reveal className="cck-poster text-[clamp(52px,8.4vw,136px)] text-ink">The season<br />so far.</h2>
-            <div className="flex flex-col justify-end gap-5">
-              <p className="text-[15px] leading-relaxed text-ink-soft">Every meetup, build day and talk since January. Free, always, in Nairobi, Mombasa and Kisumu.</p>
-              <RailButtons target="cck-fixture-rail" />
-            </div>
+          <div className="grid gap-6 lg:grid-cols-[1fr_22rem] lg:items-end">
+            <p className="text-[12px] font-medium uppercase text-ink-soft lg:self-start">Fixtures · {seasonLabel}</p>
+            <p className="text-[15px] leading-relaxed text-ink-soft">Every meetup, build day and talk since January. Free, always, in Nairobi, Mombasa and Kisumu.</p>
           </div>
+          {/* One straight line on desktop; it wraps gracefully on phones. */}
+          <h2 id="fixtures-title" data-reveal className="cck-poster mt-6 text-balance text-[clamp(48px,11vw,96px)] text-ink lg:whitespace-nowrap lg:text-[min(9.4vw,148px)]">The season so far.</h2>
         </div>
 
         {/* Next fixture: one large dark ticket. */}
@@ -119,6 +117,11 @@ export function Fixtures({ events, next, seasonLabel }: { events: Event[]; next:
         </ol>
         <div aria-hidden="true" className="mx-5 mt-2 h-px bg-night/15 sm:mx-8" />
       </div>
+      {/* Arrows sit under the cards, so the events stay in view while people scroll. */}
+      <Container className="mt-6 flex items-center justify-end gap-4">
+        <span className="text-[12px] font-medium uppercase text-ink-soft">All fixtures</span>
+        <RailButtons target="cck-fixture-rail" />
+      </Container>
     </section>
   );
 }

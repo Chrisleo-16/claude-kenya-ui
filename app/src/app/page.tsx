@@ -1,6 +1,6 @@
 /**
  * Home, Summit Season direction (see world-class-references.md). Section order:
- * hero → +254 reveal → fixtures → manifesto → stats → people (organisers) →
+ * KE hero (mark flies into the navbar, then Nairobi, Mombasa and Kisumu panels) → welcome → fixtures → manifesto → stats → people (organisers) →
  * podium →
  * pick your role → talks and learning → partners → footer (layout).
  * The Clawd splash runs from the root layout, unchanged.
@@ -8,7 +8,7 @@
  */
 import { SummitHero } from "@/components/summit/SummitHero";
 import { NextTicket } from "@/components/summit/NextTicket";
-import { Reveal254 } from "@/components/summit/Reveal254";
+import { KeHero } from "@/components/summit/KeHero";
 import { Fixtures } from "@/components/summit/Fixtures";
 import { Manifesto } from "@/components/summit/Manifesto";
 import { StatsStrip, type StatItem } from "@/components/summit/StatsStrip";
@@ -57,8 +57,8 @@ export default async function Home() {
   return (
     <>
       <SummitMotion />
+      <KeHero />
       <SummitHero facts={facts} />
-      <Reveal254 />
       <Fixtures events={events} next={next} seasonLabel="2026" />
       <Manifesto />
       <StatsStrip stats={stats} />

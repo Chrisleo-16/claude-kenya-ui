@@ -71,7 +71,7 @@ export function SiteHeader() {
         </p>
       </div>
       <KikoiRule height={5} />
-      <div ref={shell} className="sticky top-0 z-50">
+      <div ref={shell} data-site-header className="sticky top-0 z-50">
         <Navbar
           isMenuOpen={open}
           onMenuOpenChange={onMenuOpenChange}
@@ -91,7 +91,7 @@ export function SiteHeader() {
           }}
         >
           <NavbarBrand className="grow-0 basis-auto">
-            <Link href="/" className="rounded-lg" aria-label="Claude Community Kenya, home">
+            <Link href="/" data-site-logo className="rounded-lg" aria-label="Claude Community Kenya, home">
               <Wordmark />
             </Link>
           </NavbarBrand>

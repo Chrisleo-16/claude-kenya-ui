@@ -29,3 +29,70 @@ export const realPhotos: Photo[] = Object.values(media);
  * Ambassador with Claude Community Kenya and links claudekenya.org. Converted to grayscale, 800 x 800.
  */
 export const billyPortrait: Photo = { id: "billy", src: "/images/billy-mwangi.webp", alt: "Portrait of Billy Mwangi, Claude Community Ambassador with Claude Community Kenya", width: 800, height: 800 };
+
+/** One licensed stock asset with its source and licence. */
+export interface LicensedMedia {
+  src: string;
+  alt: string;
+  /** Short place label shown on the panel. */
+  place: string;
+  code: string;
+  credit: string;
+  source: string;
+  licence: string;
+  width: number;
+  height: number;
+}
+
+const PEXELS = "Pexels License (free to use, no attribution required; https://www.pexels.com/license/)";
+
+/**
+ * KE hero media (round 4). Downloaded 30 November 2026 from Pexels, compressed on the box.
+ * The video is a muted 1080p loop (H.264 MP4 and VP9 WebM, 30 fps, about 8.9 s) with a poster frame.
+ */
+export const heroVideo = {
+  mp4: "/media/hero/nairobi-sunset.mp4",
+  webm: "/media/hero/nairobi-sunset.webm",
+  poster: "/media/hero/nairobi-sunset-poster.webp",
+  alt: "Aerial view of the Nairobi skyline at sunset",
+  credit: "Ken Mwaura",
+  source: "https://www.pexels.com/video/29069413/ (Sunset Over Nairobi Cityscape, Aerial View)",
+  licence: PEXELS,
+} as const;
+
+/** The three city panels that slide over each other under the hero mark: Nairobi, Mombasa, Kisumu. */
+export const heroPanels: LicensedMedia[] = [
+  {
+    src: "/media/hero/nairobi-aerial.webp",
+    alt: "High angle view of the Nairobi skyline with modern buildings under a blue sky",
+    place: "Nairobi",
+    code: "NBO",
+    credit: "Ken Mwaura",
+    source: "https://www.pexels.com/photo/aerial-view-of-nairobi-s-modern-cityscape-29069429/",
+    licence: PEXELS,
+    width: 2000,
+    height: 1333,
+  },
+  {
+    src: "/media/hero/mombasa-coast.webp",
+    alt: "Palm trees above a white sand beach on the Mombasa coast",
+    place: "Mombasa",
+    code: "MBA",
+    credit: "Royal Wave ENT",
+    source: "https://www.pexels.com/photo/seaside-resort-among-palm-trees-20693411/",
+    licence: PEXELS,
+    width: 2000,
+    height: 1333,
+  },
+  {
+    src: "/media/hero/kisumu-lake-victoria.webp",
+    alt: "Fishermen unload boats at a wooden dock on Lake Victoria, in black and white",
+    place: "Kisumu",
+    code: "KSM",
+    credit: "Ric Andy",
+    source: "https://www.pexels.com/photo/busy-people-walking-on-the-wooden-dock-near-fishing-boats-8579239/",
+    licence: PEXELS,
+    width: 2000,
+    height: 1328,
+  },
+];

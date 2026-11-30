@@ -558,3 +558,6 @@ html.dark {
   .text-ink\/85 { color: rgba(250, 249, 245, .85); }
 }
 .cck-think-muted { color: var(--think-muted); }
+
+/* KE hero: the fixed mark steps aside while the mobile menu is open. */
+html:has(nav[data-menu-open="true"]) [data-ke-layer] { visibility: hidden; }
