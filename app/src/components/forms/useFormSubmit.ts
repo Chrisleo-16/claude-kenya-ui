@@ -1,0 +1,40 @@
+"use client";
+
+import { useState } from "react";
+import { submitForm } from "@/lib/api";
+import { useErrorModal } from "@/components/states/ErrorModalProvider";
+
+export type Validator<T> = (values: T) => Record<string, string>;
+
+/**
+ * Small form helper: validates, submits through src/lib/api.ts, and routes every failure
+ * to the friendly error modal (validation, submit failure, offline, rate limit, session expired).
+ */
+export function useFormSubmit<T extends Record<string, unknown>>(form: string, validate: Validator<T>, send?: (v: T) => Promise<unknown>) {
+  const { show, showError } = useErrorModal();
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [pending, setPending] = useState(false);
+  const [done, setDone] = useState(false);
+
+  async function run(values: T) {
+    const errs = validate(values);
+    setErrors(errs);
+    if (Object.keys(errs).length) {
+      show("validation", { details: Object.values(errs) });
+      return;
+    }
+    setPending(true);
+    try {
+      await (send ? send(values) : submitForm(form, values));
+      setDone(true);
+    } catch (err) {
+      showError(err, { onRetry: () => run(values) });
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return { errors, pending, done, setDone, run, setErrors };
+}
+
+export const isEmail = (v: unknown) => typeof v === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());

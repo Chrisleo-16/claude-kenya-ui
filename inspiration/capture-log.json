@@ -1,0 +1,260 @@
+[
+  {
+    "slug": "claude-community-nyc",
+    "url": "https://claudecommunitynyc.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://claudecommunitynyc.com/",
+    "bytes": 1542054,
+    "title": "Claude Community NYC | Claude Meetups Across New York City",
+    "mid_bytes": 294548
+  },
+  {
+    "slug": "claude-community-australia",
+    "url": "https://claudecommunity.com.au/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://claudecommunity.com.au/",
+    "bytes": 458457,
+    "title": "Claude Code Community Australia | Claude Code Meetups",
+    "mid_bytes": 274268
+  },
+  {
+    "slug": "claude-official-community",
+    "url": "https://claude.com/community",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://claude.com/community",
+    "bytes": 107442,
+    "title": "Community | Claude by Anthropic",
+    "mid_bytes": 92778
+  },
+  {
+    "slug": "luma-claude-community",
+    "url": "https://lu.ma/claudecommunity",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://luma.com/claudecommunity",
+    "bytes": 209312,
+    "title": "Claude Community Events \u00b7 Events Calendar",
+    "mid_bytes": 206241
+  },
+  {
+    "slug": "luma-claude-map",
+    "url": "https://lu.ma/claudecommunity/map",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://luma.com/claudecommunity/map",
+    "bytes": 410402,
+    "title": "Claude Community Events \u00b7 Events Calendar"
+  },
+  {
+    "slug": "she-code-africa-nairobi",
+    "url": "https://www.shecodeafricanairobi.org/",
+    "ok": false,
+    "error": "Error: Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://www.shecodeafricanairobi.org/\nCall log:\n  - navigating to \"https://www.shecodeafricanairobi.org/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "slug": "pwani-teknowgalz",
+    "url": "https://pwaniteknowgalz.org/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://pwaniteknowgalz.org/",
+    "bytes": 1665116,
+    "title": "Pwaniteknowgalz"
+  },
+  {
+    "slug": "ushahidi",
+    "url": "https://www.ushahidi.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://www.ushahidi.com/",
+    "bytes": 376942,
+    "title": "Ushahidi - Crowdsourcing Solutions to Empower Communities",
+    "mid_bytes": 120650
+  },
+  {
+    "slug": "ihub-nairobi",
+    "url": "https://ihub.co.ke/",
+    "ok": true,
+    "status": 403,
+    "final_url": "https://ihub.co.ke/",
+    "bytes": 30788,
+    "title": "iHUB"
+  },
+  {
+    "slug": "she-code-africa",
+    "url": "https://shecodeafrica.org/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://shecodeafrica.org/",
+    "bytes": 615214,
+    "title": "She Code Africa"
+  },
+  {
+    "slug": "cmdk",
+    "url": "https://cmdk.paco.me/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://github.com/dip/cmdk",
+    "bytes": 142052,
+    "title": "GitHub - dip/cmdk: Fast, unstyled command menu React component. \u00b7 GitHub"
+  },
+  {
+    "slug": "ingot-search-field",
+    "url": "https://ingotui.com/components/search-field",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://ingotui.com/components/search-field",
+    "bytes": 115013,
+    "title": "Search field form React component (Figma + code) | Ingot UI",
+    "mid_bytes": 116541
+  },
+  {
+    "slug": "shadcn-command",
+    "url": "https://ui.shadcn.com/docs/components/command",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://ui.shadcn.com/docs/components/base/command",
+    "bytes": 92334,
+    "title": "Command - shadcn/ui",
+    "mid_bytes": 154723
+  },
+  {
+    "slug": "shadcn-alert-dialog",
+    "url": "https://ui.shadcn.com/docs/components/alert-dialog",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://ui.shadcn.com/docs/components/base/alert-dialog",
+    "bytes": 99575,
+    "title": "Alert Dialog - shadcn/ui",
+    "mid_bytes": 150295
+  },
+  {
+    "slug": "watermelon-ui",
+    "url": "https://ui.watermelon.sh/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://ui.watermelon.sh/",
+    "bytes": 70591,
+    "title": "Watermelon UI: Free React Components, Blocks & Dashboards"
+  },
+  {
+    "slug": "watermelon-blocks",
+    "url": "https://ui.watermelon.sh/free/tailwind-blocks",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://ui.watermelon.sh/free/tailwind-blocks",
+    "bytes": 139226,
+    "title": "Free Tailwind Blocks for React (Open Source) | Watermelon UI",
+    "mid_bytes": 139199
+  },
+  {
+    "slug": "nextjs",
+    "url": "https://nextjs.org/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://nextjs.org/",
+    "bytes": 66657,
+    "title": "Next.js by Vercel - The React Framework"
+  },
+  {
+    "slug": "github-universe",
+    "url": "https://githubuniverse.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://githubuniverse.com/",
+    "bytes": 166358,
+    "title": "GitHub Universe 2026",
+    "mid_bytes": 457312
+  },
+  {
+    "slug": "curio-kanga",
+    "url": "https://designbycurio.com/kenyan-kanga-print-fabric-modern",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://designbycurio.com/kenyan-kanga-print-fabric-modern",
+    "bytes": 535830,
+    "title": "Kenyan Kanga Print design system & DESIGN.md | Curio",
+    "mid_bytes": 202374
+  },
+  {
+    "slug": "framestudio-mistari",
+    "url": "https://www.framestudio.co.ke/portfolio/mistari-kikoi-house",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://www.framestudio.co.ke/portfolio/mistari-kikoi-house",
+    "bytes": 140604,
+    "title": "MISTARI \u2014 kikoi house storefront | The FrameStudio Work",
+    "mid_bytes": 392865
+  },
+  {
+    "slug": "smitha-zanzibar",
+    "url": "https://smithaalampur.com/work/zanzibar-hoejskolen/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://smithaalampur.com/work/zanzibar-hoejskolen/",
+    "bytes": 341517,
+    "title": "Zanzibar H\u00f8jskolen \u2013 Smitha Alampur"
+  },
+  {
+    "slug": "stonehenge-encani",
+    "url": "https://stonehengeke.com/portfolio/encani-website/",
+    "ok": true,
+    "status": 522,
+    "final_url": "https://stonehengeke.com/portfolio/encani-website/",
+    "bytes": 93825,
+    "title": "stonehengeke.com | 522: Connection timed out"
+  },
+  {
+    "slug": "uiverse-akshat-profile",
+    "url": "https://uiverse.io/profile/akshat-patel28",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://uiverse.io/profile/akshat-patel28",
+    "bytes": 107194,
+    "title": "Akshat Patel (@akshat-patel28) | Uiverse.io"
+  },
+  {
+    "slug": "claude-ambassadors",
+    "url": "https://claude.com/community/ambassadors",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://claude.com/community/ambassadors",
+    "bytes": 102398,
+    "title": "Claude Community Ambassadors | Claude by Anthropic"
+  },
+  {
+    "slug": "beui-pro",
+    "url": "https://pro.beui.dev/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://pro.beui.dev/",
+    "bytes": 192792,
+    "title": "beUI Pro \u2014 Animated React & React Native Blocks and Templates"
+  },
+  {
+    "slug": "affectui",
+    "url": "https://www.affectui.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://www.affectui.com/",
+    "bytes": 94291,
+    "title": "affectUI \u00b7 Agent-ready React UI for AI products"
+  },
+  {
+    "slug": "kigh-houston",
+    "url": "https://kenyansingreaterhouston.org/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://www.kenyansingreaterhouston.org/",
+    "bytes": 1125764,
+    "title": "Home \u2014 Kenyans in Greater Houston"
+  },
+  {
+    "slug": "luma-event-detail",
+    "url": null,
+    "ok": false,
+    "error": "no event link found"
+  }
+]

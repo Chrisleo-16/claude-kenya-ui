@@ -1,0 +1,28 @@
+HTTP/2 200 
+date: Mon, 30 Nov 2026 11:24:52 GMT
+content-type: text/html; charset=utf-8
+age: 0
+cache-control: private, no-cache, no-store, max-age=0, must-revalidate
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+link: </_next/static/media/03fc1b4a8d284b5e-s.p.af4fcd24.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/57b02995d6e1530a-s.p.eac18356.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/5f402bd2d8eef81a-s.p.b72f0478.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/70bc3e132a0a741e-s.p.15008bfb.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/83afe278b6a6bb3c-s.p.3a6ba036.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/9433d1a810498265-s.p.8f3b692e.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/b67966e0b83b2cd0-s.p.85e63c96.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/chunks/0cbefee7504a1f5d.css?dpl=dpl_eeq6zXtwnqi7qRyPryKTuedEooVu>; rel=preload; as="style", </_next/static/chunks/7704d1efbb400969.css?dpl=dpl_eeq6zXtwnqi7qRyPryKTuedEooVu>; rel=preload; as="style"
+permissions-policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+referrer-policy: strict-origin-when-cross-origin
+server: cloudflare
+set-cookie: cck-visitor=2ffbd503-aa05-4579-9db4-4deaed220644; Path=/; Expires=Tue, 30 Nov 2027 11:24:52 GMT; Max-Age=31536000; Secure; HttpOnly; SameSite=lax
+set-cookie: __Host-authjs.csrf-token=62e16c98b4b76aeed5b5ab980f9c3399bb27ed3fe63ded05d0ba769020981497%7Cf685326c47cae8bc567e5afe1df888587d60b0ce0a5bf42cba90cf1a24ef3a8b; Path=/; HttpOnly; Secure; SameSite=Lax
+set-cookie: __Secure-authjs.callback-url=https%3A%2F%2Fwww.claudekenya.org; Path=/; HttpOnly; Secure; SameSite=Lax
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+vary: accept-encoding
+x-content-type-options: nosniff
+x-dns-prefetch-control: on
+x-frame-options: SAMEORIGIN
+x-matched-path: /admin/login
+x-powered-by: Next.js
+x-vercel-cache: MISS
+x-vercel-id: pdx1::iad1::td7xf-1796037892283-8f607d8316c1
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=nonOaer%2B2aJ2I0Undeu1XrBrMi6KzCF4P%2BfqOlCQXfQa3%2FlBdE4wkB7%2Fojse4SfZJQRu%2Fxscj%2FPDfFUX9aJA1gG0KbNb4ll7lAl%2FfC6knXlUnu0fHkFEpDJsjNNbUNRi%2B0WlaXRihM6dcDkbyvHBtaGy"}]}
+cf-ray: a6297cfabf92efa4-PDX
+alt-svc: h3=":443"; ma=86400
+

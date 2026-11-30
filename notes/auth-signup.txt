@@ -1,0 +1,152 @@
+title=Create an account | Claude Community Kenya | Claude Community Kenya
+url=https://www.claudekenya.org/signup
+status=200
+headings=[{'tag': 'h1', 'text': 'Create your account'}]
+fields=[
+  {
+    "tag": "input",
+    "type": "text",
+    "name": "firstName",
+    "id": "_r_0_",
+    "placeholder": "Wanjiru",
+    "required": true,
+    "autocomplete": "given-name",
+    "label": "FIRST NAME"
+  },
+  {
+    "tag": "input",
+    "type": "text",
+    "name": "lastName",
+    "id": "_r_1_",
+    "placeholder": "Mwangi",
+    "required": true,
+    "autocomplete": "family-name",
+    "label": "LAST NAME"
+  },
+  {
+    "tag": "input",
+    "type": "email",
+    "name": "email",
+    "id": "_r_2_",
+    "placeholder": "you@email.com",
+    "required": true,
+    "autocomplete": "email",
+    "label": "EMAIL"
+  },
+  {
+    "tag": "input",
+    "type": "password",
+    "name": "password",
+    "id": "_r_3_",
+    "placeholder": "",
+    "required": true,
+    "autocomplete": "new-password",
+    "label": "PASSWORD"
+  },
+  {
+    "tag": "input",
+    "type": "email",
+    "name": "email",
+    "id": "footer-newsletter-email",
+    "placeholder": "you@example.com",
+    "required": true,
+    "autocomplete": "email",
+    "label": "Community updates by email"
+  }
+]
+buttons=[
+  {
+    "text": "Switch to dark mode",
+    "type": "button",
+    "disabled": false
+  },
+  {
+    "text": "Switch to dark mode",
+    "type": "button",
+    "disabled": false
+  },
+  {
+    "text": "Open menu",
+    "type": "button",
+    "disabled": false
+  },
+  {
+    "text": "Create account",
+    "type": "submit",
+    "disabled": false
+  },
+  {
+    "text": "Subscribe",
+    "type": "submit",
+    "disabled": false
+  }
+]
+
+Skip to main content
+
+Kenya's independent Claude builder community. Nairobi, Mombasa, Kisumu.
+
+Claude Community Kenya
+Events
+Learn
+Showcase
+Reports
+About
+Sign in
+Join on WhatsApp
+
+JOIN
+
+Create your account
+
+Join Kenya's independent, volunteer-run Claude community.
+
+FIRST NAME
+LAST NAME
+EMAIL
+PASSWORD
+
+At least 8 characters.
+
+By creating an account you agree to the CCK Code of Conduct.
+
+Create account
+
+Already have an account? Sign in
+
+Claude Community Kenya
+
+An independent, volunteer-run community for people in Kenya learning and building with Claude. Karibu.
+
+EXPLORE
+Events
+Learn
+Showcase
+Reports
+About
+COMMUNITY
+Get involved
+FAQ
+Code of conduct
+Your data
+FOLLOW
+WhatsApp
+(opens in a new tab)
+Discord
+(opens in a new tab)
+Twitter / X
+(opens in a new tab)
+LinkedIn
+(opens in a new tab)
+Instagram
+(opens in a new tab)
+Community updates by email
+
+Enter the email address you want updates sent to.
+
+Subscribe
+
+Independently operated. Anthropic-supported via the Claude Community Ambassadors program (event funding + API credits). Views expressed here are community-held, not Anthropic's positions. “Claude” is a trademark of Anthropic PBC.
+
+© 2026 Claude Community Kenya · A community, not a product.
+Built by the community, for the community.

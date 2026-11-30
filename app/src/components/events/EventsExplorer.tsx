@@ -1,0 +1,175 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { DayPicker } from "react-day-picker";
+import type { City, Event, EventKind } from "@/data/types";
+import { cn, formatDate } from "@/lib/format";
+import { EventPoster } from "@/components/ui/EventPoster";
+import { Photo } from "@/components/ui/Photo";
+import { KenyaMap } from "@/components/patterns/Patterns";
+
+const cities: (City | "All")[] = ["All", "Nairobi", "Mombasa", "Kisumu"];
+const kinds: (EventKind | "All")[] = ["All", "Meetup", "Workshop", "Hackathon", "Conversation", "Career talk"];
+
+/** Luma-style list: filter chips, a mini month calendar, big date rows and an RSVP action. */
+export function EventsExplorer({ events }: { events: Event[] }) {
+  const [city, setCity] = useState<City | "All">("All");
+  const [kind, setKind] = useState<EventKind | "All">("All");
+  const [day, setDay] = useState<string | null>(null);
+  const [month, setMonth] = useState(() => new Date(events[0]?.startsAt ?? Date.now()));
+
+  const key = (iso: string) => formatDate(iso, { year: "numeric", month: "2-digit", day: "2-digit" });
+  const list = useMemo(
+    () => events.filter((e) => (city === "All" || e.city === city) && (kind === "All" || e.kind === kind) && (!day || key(e.startsAt) === day)),
+    [events, city, kind, day],
+  );
+  const eventDays = useMemo(() => events.map((e) => new Date(e.startsAt)), [events]);
+  const counts = useMemo(() => Object.fromEntries(cities.map((c) => [c, c === "All" ? events.length : events.filter((e) => e.city === c).length])), [events]);
+
+  const groups = useMemo(() => {
+    const m = new Map<string, Event[]>();
+    for (const e of list) {
+      const k = formatDate(e.startsAt, { month: "long", year: "numeric" });
+      m.set(k, [...(m.get(k) ?? []), e]);
+    }
+    return [...m.entries()];
+  }, [list]);
+
+  return (
+    <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
+      <div>
+        <div className="flex flex-col gap-4 rounded-[1.5rem] border border-sand-2/80 bg-paper-card p-4 sm:p-5">
+          <ChipRow label="City" options={cities} value={city} onChange={setCity} counts={counts} />
+          <ChipRow label="Format" options={kinds} value={kind} onChange={setKind} />
+          {day && (
+            <p className="flex items-center gap-3 text-sm text-ink-soft">
+              Showing {formatDate(new Date(day.split("/").reverse().join("-")).toISOString(), { day: "numeric", month: "long" })}
+              <button type="button" onClick={() => setDay(null)} className="font-semibold text-clay underline underline-offset-4">Clear date</button>
+            </p>
+          )}
+        </div>
+
+        <p className="mt-6 text-sm text-ink-muted" aria-live="polite">{list.length} {list.length === 1 ? "event" : "events"}</p>
+
+        {groups.length === 0 ? (
+          <div className="mt-6 rounded-[1.5rem] border border-dashed border-sand-2 p-10 text-center">
+            <p className="font-display text-3xl italic text-ink">Pole, nothing here yet.</p>
+            <p className="mt-2 text-ink-soft">No events match those filters. Try another city or format.</p>
+            <button type="button" onClick={() => { setCity("All"); setKind("All"); setDay(null); }} className="mt-5 font-semibold text-clay underline underline-offset-4">Reset filters</button>
+          </div>
+        ) : (
+          <div className="mt-4 space-y-12">
+            {groups.map(([label, items]) => (
+              <section key={label} aria-labelledby={`m-${label}`}>
+                <h3 id={`m-${label}`} className="sticky top-20 z-10 -mx-1 bg-paper/90 px-1 py-2 font-mono text-xs uppercase tracking-[0.22em] text-clay backdrop-blur">{label}</h3>
+                <ol className="mt-3 space-y-4">
+                  {items.map((e) => <EventRow key={e.id} event={e} />)}
+                </ol>
+              </section>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start" aria-label="Calendar and map">
+        <div className="rounded-[1.5rem] border border-sand-2/80 bg-paper-card p-5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-clay">Calendar</p>
+          {/* react-day-picker, recoloured with brand tokens. Event days carry a clay bead. */}
+          <DayPicker
+            mode="single"
+            month={month}
+            onMonthChange={setMonth}
+            timeZone="Africa/Nairobi"
+            modifiers={{ hasEvent: eventDays }}
+            modifiersClassNames={{ hasEvent: "cck-has-event" }}
+            onDayClick={(d, m) => { if (m.hasEvent) setDay(key(d.toISOString())); }}
+            classNames={{
+              root: "cck-cal mt-3 text-sm",
+              months: "relative",
+              month_caption: "flex h-10 items-center font-serif text-xl text-ink",
+              nav: "absolute right-0 top-1 flex gap-1",
+              button_previous: "grid size-8 place-items-center rounded-full border border-sand-2 text-ink hover:border-clay hover:text-clay",
+              button_next: "grid size-8 place-items-center rounded-full border border-sand-2 text-ink hover:border-clay hover:text-clay",
+              chevron: "size-3.5 fill-current",
+              weekdays: "text-ink-muted",
+              weekday: "pb-2 pt-3 text-[11px] font-semibold uppercase",
+              day: "p-0.5 text-center",
+              day_button: "relative grid size-9 place-items-center rounded-full text-ink-soft hover:bg-paper-alt",
+              today: "font-bold text-clay",
+              outside: "opacity-40",
+            }}
+          />
+          <p className="mt-2 flex items-center gap-2 text-xs text-ink-muted"><span className="size-2 rounded-full bg-clay" /> Days with an event. Select one to filter.</p>
+        </div>
+        <div className="relative overflow-hidden rounded-[1.5rem] bg-paper-alt p-5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-clay">Where we meet</p>
+          <KenyaMap className="mx-auto mt-2 w-full max-w-[260px]" fill="var(--paper-card)" />
+          <ul className="mt-2 grid grid-cols-3 gap-2 text-center text-xs">
+            {(["Nairobi", "Mombasa", "Kisumu"] as City[]).map((c) => (
+              <li key={c}><button type="button" onClick={() => setCity(c)} className={cn("w-full rounded-full px-2 py-1.5 font-semibold", city === c ? "bg-clay text-paper-card" : "bg-paper-card text-ink hover:text-clay-dark")}>{c}</button></li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  );
+}
+
+function ChipRow<T extends string>({ label, options, value, onChange, counts }: { label: string; options: T[]; value: T; onChange: (v: T) => void; counts?: Record<string, number> }) {
+  return (
+    <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
+      <span className="mr-1 w-16 text-xs font-semibold uppercase tracking-wide text-ink-muted">{label}</span>
+      {options.map((o) => (
+        <button
+          key={o}
+          type="button"
+          aria-pressed={value === o}
+          onClick={() => onChange(o)}
+          className={cn(
+            "inline-flex h-9 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors",
+            value === o ? "border-ink bg-ink text-paper-card" : "border-sand-2 bg-paper text-ink-soft hover:border-ink-faint hover:text-ink",
+          )}
+        >
+          {o}
+          {counts && <span className={cn("text-xs", value === o ? "text-on-dark-muted" : "text-ink-muted")}>{counts[o]}</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function EventRow({ event }: { event: Event }) {
+  const d = new Date(event.startsAt);
+  const upcoming = event.status === "upcoming";
+  return (
+    <li>
+      <Link href={`/events/${event.slug}`} className="group grid grid-cols-[64px_1fr] gap-4 rounded-[1.5rem] border border-transparent p-3 transition-colors hover:border-sand-2 hover:bg-paper-card sm:grid-cols-[84px_1fr_180px] sm:gap-6">
+        <div className="text-center">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-clay">{formatDate(event.startsAt, { weekday: "short" })}</p>
+          <p className="font-serif text-5xl leading-none text-ink sm:text-6xl">{formatDate(event.startsAt, { day: "numeric" })}</p>
+          <p className="mt-1 text-xs font-semibold uppercase text-ink-muted">{formatDate(event.startsAt, { month: "short" })}</p>
+        </div>
+        <div className="min-w-0 self-center">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="rounded-full bg-paper-alt px-2.5 py-1 font-semibold text-ink-soft">{event.city}</span>
+            <span className="rounded-full bg-paper-alt px-2.5 py-1 font-semibold text-ink-soft">{event.kind}</span>
+            <span className="text-ink-muted">{d.toLocaleTimeString("en-KE", { hour: "numeric", minute: "2-digit", timeZone: "Africa/Nairobi" })}</span>
+          </div>
+          <h4 className="mt-2 text-2xl leading-tight text-ink group-hover:text-clay-dark sm:text-[1.7rem]">{event.title}</h4>
+          <p className="mt-1 line-clamp-2 text-[15px] text-ink-soft">{event.summary}</p>
+          <div className="mt-3 flex items-center gap-3 text-sm">
+            {upcoming ? (
+              <span className="inline-flex h-9 items-center rounded-full bg-clay px-4 font-semibold text-paper-card">RSVP on Luma</span>
+            ) : (
+              <span className="inline-flex h-9 items-center rounded-full border border-sand-2 px-4 font-semibold text-ink-soft">{event.attendees ? `${event.attendees} attended · ` : ""}See recap</span>
+            )}
+          </div>
+        </div>
+        <div className="hidden overflow-hidden rounded-2xl sm:block">
+          {event.cover.src ? <Photo photo={event.cover} className="aspect-square" sizes="180px" /> : <EventPoster event={event} size="sm" showDate={false} className="aspect-square p-4" />}
+        </div>
+      </Link>
+    </li>
+  );
+}

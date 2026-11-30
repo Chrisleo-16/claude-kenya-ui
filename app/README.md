@@ -1,0 +1,128 @@
+# Claude Community Kenya: front-end redesign
+
+A complete front-end for www.claudekenya.org, built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS v4. Every page runs on typed mock data, so it can be reviewed today and connected to Postgres (Prisma), Cloudflare R2 and Luma later without touching the pages.
+
+This is a preview. It is not deployed anywhere, and `robots.ts` blocks indexing.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm run start      # serve the build
+npm run lint
+npm run typecheck
+```
+
+Useful URL switches:
+
+| Switch | What it does |
+| --- | --- |
+| `?intro=off` | Never play the splash intro (screenshots, tests) |
+| `?intro=replay` | Play the intro again in this browser session |
+| `?intro=replay&intro-t=1.4` | Freeze the intro on one frame for design review |
+| `/showcase?demo=load-failed` | The showcase feed fails to load (modal plus inline retry) |
+| `/dashboard/impact-lab?demo=submission-failed` | The submission panel fails to load |
+| Email ending `@fail.test`, `@limit.test`, `@expired.test` | Any form shows the submit-failed, rate-limited or session-expired modal |
+| `/states` | Every loader, skeleton, toast and error modal. Development only; in production it returns 404 unless you build with `CCK_SHOW_STATES=1` |
+
+## Structure
+
+```
+src/
+  app/                    Routes. Every route has a loading.tsx.
+    page.tsx              Home
+    about, team, events, events/[slug], gallery, blog, blog/[slug], projects, reports,
+    showcase, showcase/submit, join, resources, resources/[slug], faq, get-involved,
+    feedback, code-of-conduct, privacy, season/[slug], impact-lab/[slug], states
+    (auth)/               login, signup, forgot-password, reset-password, verify-email
+    (member)/             dashboard, dashboard/impact-lab, profile, profile/edit, account/data
+    error.tsx, not-found.tsx, global-error.tsx, loading.tsx, robots.ts, sitemap.ts
+  components/
+    intro/                Splash (Clawd loader, GSAP curtain), generated markup and engine
+    layout/               Header, footer, ⌘K search palette (cmdk), newsletter, logo
+    sections/             Home hero, ticket card, ambassadors, page hero, cards, FAQ list
+    patterns/             Kikoi rule, bead ring, bead band, contours, Kenya map, kanga plate
+    states/               Loaders, error modal (Radix Alert Dialog), provider, toast, error screen
+    forms/                Fields, useFormSubmit, join, showcase, get-involved, feedback
+    auth/, member/, events/, gallery/, showcase/, ui/
+  data/                   Typed mock data shaped like Prisma models (types.ts is the schema sketch)
+  lib/
+    repository.ts         The ONLY server data access layer. Swap mocks for Prisma here.
+    api.ts                Client calls used by forms and live sections (mocked, with demo switches)
+    errors.ts             Plain-language error catalogue (8 kinds) and classify()
+    session-client.ts     Client session stub used to prefill forms
+    intro.ts              startIntro() and the cck:intro-start event
+    format.ts             Dates in Africa/Nairobi, en-KE
+  hooks/useErrorModal.ts
+scripts/
+  port-intro.py           Regenerates the splash markup and engine from ../loader-prototype
+  shoot.py                Desktop (1440) and mobile (390) screenshots of every route
+```
+
+## Design tokens
+
+All colours are the existing brand colours, unchanged. They live in `src/app/globals.css` (`:root` and `@theme inline`), so Tailwind classes such as `bg-clay` and `text-ink-soft` map straight to them.
+
+| Token | Hex | Use |
+| --- | --- | --- |
+| paper | `#f4eee3` | Page background |
+| paper-card | `#fbf7f0` | Cards, inputs on focus |
+| paper-alt | `#efe7d8` | Alternate bands |
+| sand / sand-2 | `#e4dac8` / `#ddd3c2` | Borders, skeletons |
+| ink | `#23201b` | Text, dark bands |
+| ink-soft / ink-muted / ink-faint | `#5c5349` / `#6a6155` / `#756a5c` | Secondary text (ink-faint only on paper or paper-card) |
+| clay / clay-dark / clay-light | `#a84e2d` / `#8f4023` / `#e6906f` | Primary actions, accents (clay-light on dark only) |
+| on-dark text | `#fbf7f0`, `#e9e0d2`, `#c7beb0`, `#a79e90`, `#958b7c` | Text on ink |
+| dark-border / on-band-soft | `#3b352d` / `#f1e6d8` | Dividers on ink, text on clay |
+| Claude orange / black / ivory | `#d97757` / `#141413` / `#faf9f5` | Clawd and small accents only |
+| error | `#a03024` | Errors |
+
+Type: Newsreader (headings), Fraunces italic (display moments), Inter (body), JetBrains Mono (labels), all via `next/font/google` and open licensed.
+
+Kenyan identity comes only from patterns drawn in the brand colours (beadwork rings, kikoi stripes, kanga borders), real community photos and light Swahili copy. Pattern classes: `.kikoi`, `.kikoi-v`, `.beads-field`, `.kanga-frame`, `.kanga-strip`, `.bead-ring`.
+
+Contrast was checked: clay on paper 4.8:1, ink-faint on paper 4.58:1, clay-light on ink 6.6:1, paper-card on clay 5.2:1. Claude orange is decorative only.
+
+## Where to connect the backend
+
+Search the code for `TODO(` to see every integration point. The main ones:
+
+### Prisma and Postgres
+1. `npm i prisma @prisma/client`, then write `prisma/schema.prisma` from `src/data/types.ts` (Event, Photo, Post, Author, TeamMember, Project, Report, ShowcasePost, Guide, FaqItem, GalleryAlbum, ImpactLab, Season, plus Member, Cohort, Team, Submission from `src/data/session.ts`).
+2. Add `src/lib/db.ts` with a PrismaClient singleton.
+3. Replace each function body in `src/lib/repository.ts`. Every function already has the matching query in a comment. Pages call only these functions.
+4. Replace the mocks in `src/lib/api.ts` with fetches to Route Handlers or Server Actions. Map HTTP status codes with `statusToKind()` so the right friendly modal appears.
+
+### Auth
+- `src/lib/repository.ts` `getCurrentMember()` and `src/lib/session-client.ts` `useMember()` are the two session stubs.
+- `src/app/(member)/layout.tsx` is where to guard the member area (or use `proxy.ts`).
+- `src/components/auth/AuthForms.tsx`: `signIn` and the reset token are marked.
+- Session expiry: throw `new ApiError("session-expired")` and the modal sends people to `/login?callbackUrl=...`.
+
+### Cloudflare R2
+- Photos: `src/data/types.ts` `Photo.src` is the R2 public URL. Real photos currently live in `public/images/community/` (copied from the live public site) and are listed in `src/data/media.ts`; move them to R2 and update `src`. Add the R2 host to `images.remotePatterns` in `next.config.ts`.
+- Albums: `getAlbums()` should list objects under `events/<slug>/`.
+- Showcase screenshot upload and account data export are marked in their components.
+
+### Luma
+- `getUpcomingEvents()` in `src/lib/repository.ts`: merge `GET /v1/calendar/list-events` and cache with `"use cache"` and `cacheLife("hours")`.
+- `Event.lumaUrl` drives every Register and RSVP button, including the home ticket card.
+
+## Loading and errors
+- Each route has a `loading.tsx` using `PageSkeleton` (grid, article, list, form, dashboard variants) with a kikoi shimmer; motion is removed under `prefers-reduced-motion`.
+- `ErrorModalProvider` (in the root layout) gives `useErrorModal()` with `show(kind)` and `showError(err, { onRetry })`. It listens for offline and online events.
+- `error.tsx`, `not-found.tsx` and `global-error.tsx` use the same copy from `src/lib/errors.ts`.
+
+## The splash intro
+- `src/components/intro/Splash.tsx` plays once per browser session (sessionStorage `cck-intro-seen`), with a reduced-motion fallback and no skip button (Escape still fast-forwards).
+- The engine calls `onReveal()` mid-exit, which fires `startIntro()` and lets the hero rise under the lifting curtain, then `onDone()`.
+- To change the mascot, edit `<g id="clawd">` in `../loader-prototype/index.html` and run `python3 scripts/port-intro.py`. To remove the intro, delete `<Splash />` and the prepaint script from `src/app/layout.tsx`.
+
+## Credits and licences
+- Clawd from clawdicons (MIT), see `public/licenses/clawdicons-LICENSE.txt`. Rights to Clawd and the Claude marks sit with Anthropic; confirm permission before launch.
+- Toast, checkbox and cookie ideas adapted from Uiverse (MIT), recoloured.
+- cmdk (MIT), Radix UI (MIT), react-day-picker (MIT), GSAP (free licence).
+- Kenya outline: Natural Earth (public domain). Flag geometry: Wikimedia Commons (public domain).
+- Community photos are from the public Claude Community Kenya website.

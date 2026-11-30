@@ -1,0 +1,433 @@
+[
+ {
+  "id": "nynjfwc26",
+  "url": "https://nynjfwc26.com/",
+  "d_status": 200,
+  "d_final": "https://nynjfwc26.com/",
+  "title": "Home | FIFA World Cup 2026™ NYNJ",
+  "stack": {
+   "f": {
+    "next": false,
+    "nuxt": false,
+    "webflow": false,
+    "framer": false,
+    "gsap": true,
+    "ScrollTrigger": false,
+    "lenis": true,
+    "three": false,
+    "webgl": 0,
+    "lottie": false,
+    "swiper": true,
+    "video": 4,
+    "aem": false,
+    "react": false,
+    "wp": true
+   },
+   "eases": [],
+   "durs": [
+    [
+     "0.25s",
+     28
+    ],
+    [
+     "0.5s",
+     15
+    ],
+    [
+     "0.75s",
+     10
+    ],
+    [
+     "0.15s",
+     9
+    ],
+    [
+     "0s",
+     4
+    ],
+    [
+     "24s",
+     3
+    ]
+   ],
+   "reducedMotionRules": 3,
+   "fonts": [
+    "\"Noto Sans\"",
+    "FWC26"
+   ],
+   "h1Size": null,
+   "docH": 14302
+  },
+  "d_ms": 43045,
+  "m_status": 200,
+  "m_final": "https://nynjfwc26.com/",
+  "m_ms": 25440
+ },
+ {
+  "id": "jjettas",
+  "url": "https://jjettas.com/",
+  "d_status": 200,
+  "d_final": "https://jjettas.com/",
+  "title": "Justin Jefferson",
+  "stack": {
+   "f": {
+    "next": true,
+    "nuxt": false,
+    "webflow": false,
+    "framer": false,
+    "gsap": false,
+    "ScrollTrigger": false,
+    "lenis": true,
+    "three": false,
+    "webgl": 6,
+    "lottie": false,
+    "swiper": false,
+    "video": 1,
+    "aem": false,
+    "react": false,
+    "wp": false
+   },
+   "eases": [
+    [
+     "cubic-bezier(.4,0,.2,1)",
+     6
+    ],
+    [
+     "cubic-bezier(.16,1,.3,1)",
+     4
+    ],
+    [
+     "cubic-bezier(0,0,.2,1)",
+     3
+    ],
+    [
+     "cubic-bezier(0.16,1,0.3,1)",
+     3
+    ],
+    [
+     "cubic-bezier(.65,.05,.36,1)",
+     2
+    ],
+    [
+     "cubic-bezier(0.4,0,0.2,1)",
+     2
+    ]
+   ],
+   "durs": [
+    [
+     "0s",
+     20
+    ],
+    [
+     "0.3s",
+     8
+    ],
+    [
+     "1s",
+     7
+    ],
+    [
+     "0.2s",
+     6
+    ],
+    [
+     "0.5s",
+     6
+    ],
+    [
+     "0.55s",
+     5
+    ]
+   ],
+   "reducedMotionRules": 15,
+   "fonts": [
+    "fontBody",
+    "beachwood-variable"
+   ],
+   "h1": "Justin Jefferson",
+   "h1Size": "15.12px",
+   "docH": 17158
+  },
+  "d_ms": 53527,
+  "m_status": 200,
+  "m_final": "https://jjettas.com/",
+  "m_ms": 24784
+ },
+ {
+  "id": "champions4good",
+  "url": "https://www.champions4good.club/",
+  "d_status": 200,
+  "d_final": "https://www.champions4good.club/",
+  "title": "Champions for Good Club",
+  "stack": {
+   "f": {
+    "next": false,
+    "nuxt": false,
+    "webflow": true,
+    "framer": false,
+    "gsap": false,
+    "ScrollTrigger": false,
+    "lenis": true,
+    "three": false,
+    "webgl": 1,
+    "lottie": false,
+    "swiper": false,
+    "video": 2,
+    "aem": false,
+    "react": false,
+    "wp": false
+   },
+   "eases": [],
+   "durs": [
+    [
+     "0.2s",
+     4
+    ],
+    [
+     "0.1s",
+     1
+    ],
+    [
+     "0.3s",
+     1
+    ],
+    [
+     "0.8s",
+     1
+    ]
+   ],
+   "reducedMotionRules": 0,
+   "fonts": [
+    "Arial",
+    "\"Druk Condensed Super Desktop\""
+   ],
+   "h1": "YOUR NETWORK  OFGAME CHANGERS",
+   "h1Size": "316.8px",
+   "docH": 19734
+  },
+  "d_ms": 57302,
+  "m_status": 200,
+  "m_final": "https://www.champions4good.club/",
+  "m_ms": 29258
+ },
+ {
+  "id": "spotify-wrapped",
+  "url": "https://www.spotify.com/us/wrapped/",
+  "d_status": 200,
+  "d_final": "https://www.spotify.com/us/wrapped/",
+  "title": "2026 Wrapped",
+  "stack": {
+   "f": {
+    "next": true,
+    "nuxt": false,
+    "webflow": false,
+    "framer": false,
+    "gsap": false,
+    "ScrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "webgl": 0,
+    "lottie": false,
+    "swiper": false,
+    "video": 0,
+    "aem": false,
+    "react": true,
+    "wp": false
+   },
+   "eases": [],
+   "durs": [
+    [
+     "0.1s",
+     4
+    ],
+    [
+     "300ms",
+     3
+    ],
+    [
+     "0.2s",
+     2
+    ],
+    [
+     "0.25s",
+     2
+    ],
+    [
+     "400ms",
+     1
+    ],
+    [
+     "0.4s",
+     1
+    ]
+   ],
+   "reducedMotionRules": 0,
+   "fonts": [
+    "SpotifyMixUI",
+    "SpotifyMixUITitle"
+   ],
+   "h1": "2026 Wrapped",
+   "h1Size": "144px",
+   "docH": 1926
+  },
+  "d_ms": 26718,
+  "m_status": 200,
+  "m_final": "https://www.spotify.com/us/wrapped/",
+  "m_ms": 20430
+ },
+ {
+  "id": "chande",
+  "url": "https://www.chandebootcamp.com/",
+  "d_status": 200,
+  "d_final": "https://www.chandebootcamp.com/",
+  "title": "Chande Bootcamp 2026 by Mingg Patreon - Design Community in Vietnam",
+  "stack": {
+   "f": {
+    "next": false,
+    "nuxt": false,
+    "webflow": false,
+    "framer": false,
+    "gsap": true,
+    "ScrollTrigger": false,
+    "lenis": true,
+    "three": false,
+    "webgl": 18,
+    "lottie": false,
+    "swiper": false,
+    "video": 1,
+    "aem": false,
+    "react": false,
+    "wp": false
+   },
+   "eases": [
+    [
+     "cubic-bezier(0.65,0,0.35,1)",
+     21
+    ],
+    [
+     "cubic-bezier(0.2,0.7,0.2,1)",
+     6
+    ],
+    [
+     "cubic-bezier(.16,1,.3,1)",
+     4
+    ],
+    [
+     "cubic-bezier(0.77,0,0.18,1)",
+     3
+    ],
+    [
+     "cubic-bezier(0.3,1.4,0.5,1)",
+     3
+    ],
+    [
+     "cubic-bezier(0.76,0,0.24,1)",
+     2
+    ]
+   ],
+   "durs": [
+    [
+     "0.2s",
+     22
+    ],
+    [
+     "0.35s",
+     14
+    ],
+    [
+     "0.3s",
+     12
+    ],
+    [
+     "0.25s",
+     10
+    ],
+    [
+     "0.45s",
+     10
+    ],
+    [
+     "0.6s",
+     7
+    ]
+   ],
+   "reducedMotionRules": 8,
+   "fonts": [
+    "Phudu"
+   ],
+   "h1": "ChandeBootcampBy. Mingg",
+   "h1Size": "80.0244px",
+   "docH": 15611
+  },
+  "d_ms": 36349,
+  "m_status": 200,
+  "m_final": "https://www.chandebootcamp.com/",
+  "m_ms": 26324
+ },
+ {
+  "id": "marvel",
+  "url": "https://www.marvel.com/",
+  "d_status": 200,
+  "d_final": "https://www.marvel.com/",
+  "title": "Marvel.com | The Official Site for Marvel Movies, Characters, Comics, TV",
+  "stack": {
+   "f": {
+    "next": false,
+    "nuxt": false,
+    "webflow": false,
+    "framer": false,
+    "gsap": false,
+    "ScrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "webgl": 0,
+    "lottie": false,
+    "swiper": false,
+    "video": 0,
+    "aem": false,
+    "react": false,
+    "wp": false
+   },
+   "eases": [],
+   "durs": [
+    [
+     "0.1s",
+     4
+    ],
+    [
+     "300ms",
+     4
+    ],
+    [
+     "0.2s",
+     2
+    ],
+    [
+     "0.25s",
+     2
+    ],
+    [
+     "400ms",
+     1
+    ],
+    [
+     "0.4s",
+     1
+    ]
+   ],
+   "reducedMotionRules": 0,
+   "fonts": [
+    "urwdin-regular",
+    "urwdin-condensed-black",
+    "urwdin-condensed-bold"
+   ],
+   "h1": "",
+   "h1Size": "36px",
+   "docH": 6174
+  },
+  "d_ms": 32277,
+  "m_status": 200,
+  "m_final": "https://www.marvel.com/",
+  "m_ms": 24394
+ }
+]

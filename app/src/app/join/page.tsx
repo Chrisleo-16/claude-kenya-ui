@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+import { JoinForm } from "@/components/forms/JoinForm";
+import { Container, Eyebrow, SectionHeader } from "@/components/ui/Primitives";
+import { ButtonLink } from "@/components/ui/Button";
+import { BeadRing, KangaPlate, KenyaMap } from "@/components/patterns/Patterns";
+import { Photo } from "@/components/ui/Photo";
+import { media } from "@/data/media";
+import { site } from "@/data/site";
+
+export const metadata: Metadata = { title: "Join", description: "Join Claude Community Kenya for free: WhatsApp, Discord and meetups in Nairobi, Mombasa and Kisumu." };
+
+const cities = [
+  { name: "Nairobi", note: "Monthly meetups, workshops and Impact Labs at Hackhouse Africa and friends.", href: site.links.lumaNairobi, cta: "Nairobi calendar" },
+  { name: "Mombasa", note: "Claude for Everyone and career talks with the Technical University of Mombasa.", href: site.links.lumaMombasa, cta: "Mombasa calendar" },
+  { name: "Kisumu", note: "Mini hackathons with Zone01 Kisumu. A city host role is open.", href: "/get-involved?role=volunteer", cta: "Host in Kisumu" },
+];
+
+export default function JoinPage() {
+  return (
+    <>
+      <section className="relative isolate overflow-hidden bg-clay text-paper-card">
+        <BeadRing size={760} className="pointer-events-none absolute -right-60 -top-52 -z-10 opacity-20 [&_circle]:fill-paper-card" />
+        <Container className="grid gap-12 pb-20 pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div>
+            <p data-hero style={{ ["--i" as string]: 0 }} className="font-mono text-xs uppercase tracking-[0.26em] text-on-band-soft">Join · free, always</p>
+            <h1 data-hero style={{ ["--i" as string]: 1 }} className="mt-6 font-display text-[5rem] italic leading-[0.85] text-paper-card sm:text-[9rem]">Karibu.</h1>
+            <p data-hero style={{ ["--i" as string]: 2 }} className="mt-6 max-w-xl text-xl text-paper-card">No fees, no application. Three ways in, and you can do all of them in the next five minutes.</p>
+            <ol data-hero style={{ ["--i" as string]: 3 }} className="mt-9 grid gap-3 sm:grid-cols-3">
+              {[["01", "WhatsApp", site.links.whatsapp], ["02", "Discord", site.links.discord], ["03", "Next event", "/events"]].map(([n, l, h]) => (
+                <li key={n}><a href={h} {...(h.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group flex h-full flex-col rounded-2xl bg-paper-card/10 p-4 ring-1 ring-paper-card/25 transition hover:bg-paper-card hover:text-clay-dark"><span className="font-mono text-xs opacity-80">{n}</span><span className="mt-6 text-lg font-semibold">{l} →</span></a></li>
+              ))}
+            </ol>
+          </div>
+          <div className="relative hidden lg:block">
+            <Photo photo={media.audience} priority className="aspect-[4/5] rounded-[2rem] shadow-[var(--shadow-lift)]" sizes="40vw" />
+            <Photo photo={media.micQuestion} className="absolute -bottom-10 -left-14 aspect-square w-52 rounded-[1.5rem] ring-8 ring-clay" sizes="210px" />
+          </div>
+        </Container>
+        <div aria-hidden="true" className="kanga-strip h-3" />
+      </section>
+
+      <section className="py-24">
+        <Container>
+          <SectionHeader eyebrow="Pick your city" title="Three cities, one community" />
+          <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_320px]">
+            <ul className="grid gap-5 md:grid-cols-3">
+              {cities.map((c, i) => (
+                <li key={c.name} className={`flex flex-col rounded-[1.75rem] p-7 ${i === 0 ? "bg-ink text-on-dark" : "border border-sand-2/80 bg-paper-card"}`}>
+                  <p className={`font-display text-5xl italic ${i === 0 ? "text-clay-light" : "text-clay"}`}>{c.name}</p>
+                  <p className={`mt-4 flex-1 ${i === 0 ? "text-on-dark-soft" : "text-ink-soft"}`}>{c.note}</p>
+                  <ButtonLink href={c.href} external={c.href.startsWith("http")} variant={i === 0 ? "light" : "secondary"} className="mt-6 self-start">{c.cta}</ButtonLink>
+                </li>
+              ))}
+            </ul>
+            <div className="rounded-[1.75rem] bg-paper-alt p-6"><KenyaMap className="mx-auto w-full max-w-[260px]" fill="var(--paper-card)" /></div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-paper-alt py-24">
+        <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <Eyebrow>Get on the list</Eyebrow>
+            <h2 className="mt-4 text-5xl text-ink">Tell us a little about you</h2>
+            <p className="mt-4 text-lg text-ink-soft">So we can invite you to the right events. Not in one of our cities? Choose &ldquo;Somewhere else&rdquo; to request a chapter.</p>
+            <KangaPlate className="mt-10" proverb="Asiyefunzwa na mamaye hufunzwa na ulimwengu." translation="Whoever is not taught at home is taught by the world. We would rather teach you here." />
+          </div>
+          <JoinForm />
+        </Container>
+      </section>
+    </>
+  );
+}

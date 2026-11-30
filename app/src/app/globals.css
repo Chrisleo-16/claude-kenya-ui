@@ -1,0 +1,371 @@
+@import "tailwindcss";
+
+/*
+ * Claude Community Kenya design tokens.
+ * Every colour below is copied from the computed CSS of www.claudekenya.org
+ * (audit, 30 November 2026). Do not add new hues. Kenyan identity comes from
+ * pattern, imagery, type and copy, drawn only in these colours.
+ */
+:root {
+  /* Public light theme */
+  --paper: #f4eee3;
+  --paper-card: #fbf7f0;
+  --paper-alt: #efe7d8;
+  --sand: #e4dac8;
+  --sand-2: #ddd3c2;
+  --ink: #23201b;
+  --ink-soft: #5c5349;
+  --ink-muted: #6a6155;
+  --ink-faint: #756a5c;
+  --clay: #a84e2d;
+  --clay-dark: #8f4023;
+  --clay-light: #e6906f;
+
+  /* On dark surfaces (footer, scrims) */
+  --on-dark: #fbf7f0;
+  --on-dark-soft: #e9e0d2;
+  --on-dark-muted: #c7beb0;
+  --on-dark-faint: #a79e90;
+  --dark-border: #3b352d;
+  --on-band-soft: #f1e6d8;
+
+  /* Claude brand (intro loader, utility chrome) */
+  --claude-orange: #d97757;
+  --claude-black: #141413;
+  --claude-ivory: #faf9f5;
+
+  --error: #a03024;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-card: var(--paper-card);
+  --color-paper-alt: var(--paper-alt);
+  --color-sand: var(--sand);
+  --color-sand-2: var(--sand-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-clay: var(--clay);
+  --color-clay-dark: var(--clay-dark);
+  --color-clay-light: var(--clay-light);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-soft: var(--on-dark-soft);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-on-dark-faint: var(--on-dark-faint);
+  --color-dark-border: var(--dark-border);
+  --color-on-band-soft: var(--on-band-soft);
+  --color-claude-orange: var(--claude-orange);
+  --color-claude-black: var(--claude-black);
+  --color-claude-ivory: var(--claude-ivory);
+  --color-error: var(--error);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 0 rgba(35, 32, 27, 0.04), 0 12px 32px -16px rgba(35, 32, 27, 0.18);
+  --shadow-lift: 0 2px 0 rgba(35, 32, 27, 0.05), 0 24px 48px -20px rgba(35, 32, 27, 0.28);
+}
+
+@layer base {
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--clay);
+  color: var(--paper-card);
+}
+
+:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+}
+
+@layer components {
+/* ---------------------------------------------------------------- */
+/* Kenyan patterns, drawn only in brand tokens                       */
+/* ---------------------------------------------------------------- */
+
+/* Kikoi: woven coastal stripes, used as a thin rule */
+.kikoi {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--clay) 0 28px,
+    var(--paper) 28px 31px,
+    var(--ink) 31px 37px,
+    var(--paper) 37px 40px,
+    var(--clay-light) 40px 58px,
+    var(--sand) 58px 64px,
+    var(--clay-dark) 64px 70px,
+    var(--paper) 70px 73px
+  );
+}
+
+/* Kikoi as horizontal bands, for card tops and vertical accents */
+.kikoi-v {
+  background: repeating-linear-gradient(
+    180deg,
+    var(--clay) 0 10px,
+    var(--paper) 10px 12px,
+    var(--ink) 12px 15px,
+    var(--paper) 15px 17px,
+    var(--clay-light) 17px 24px,
+    var(--sand) 24px 27px
+  );
+}
+
+/* Beadwork dots: a quiet field for section backgrounds */
+.beads-field {
+  background-image:
+    radial-gradient(circle at center, color-mix(in srgb, var(--clay) 22%, transparent) 1.6px, transparent 2px),
+    radial-gradient(circle at center, color-mix(in srgb, var(--ink) 10%, transparent) 1.2px, transparent 1.6px);
+  background-size: 22px 22px, 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+
+/* Kanga border: pindo-style diamonds around a proverb plate */
+.kanga-frame {
+  position: relative;
+  border: 14px solid transparent;
+  border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='42' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' fill='%23a84e2d'/%3E%3Cpath d='M7 0 14 7 7 14 0 7Z M21 0 28 7 21 14 14 7Z M35 0 42 7 35 14 28 7Z M7 28 14 35 7 42 0 35Z M21 28 28 35 21 42 14 35Z M35 28 42 35 35 42 28 35Z M7 14 14 21 7 28 0 21Z M35 14 42 21 35 28 28 21Z' fill='%23fbf7f0'/%3E%3Cpath d='M7 4 10 7 7 10 4 7Z M21 4 24 7 21 10 18 7Z M35 4 38 7 35 10 32 7Z M7 32 10 35 7 38 4 35Z M21 32 24 35 21 38 18 35Z M35 32 38 35 35 38 32 35Z M7 18 10 21 7 24 4 21Z M35 18 38 21 35 24 32 21Z' fill='%23a84e2d'/%3E%3C/svg%3E");
+  border-image-slice: 14;
+  border-image-repeat: round;
+}
+
+/* Beaded ring under avatars */
+.bead-ring {
+  background:
+    conic-gradient(
+      from 0deg,
+      var(--clay) 0 10%, var(--paper-card) 10% 12%,
+      var(--ink) 12% 20%, var(--paper-card) 20% 22%,
+      var(--clay-light) 22% 32%, var(--paper-card) 32% 34%,
+      var(--sand) 34% 44%, var(--paper-card) 44% 46%,
+      var(--clay-dark) 46% 56%, var(--paper-card) 56% 58%,
+      var(--clay) 58% 68%, var(--paper-card) 68% 70%,
+      var(--ink) 70% 78%, var(--paper-card) 78% 80%,
+      var(--clay-light) 80% 90%, var(--paper-card) 90% 92%,
+      var(--sand) 92% 100%
+    );
+}
+
+/* Grain for photo placeholders */
+.placeholder-weave {
+  background-color: var(--sand);
+  background-image:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--clay) 9%, transparent) 0 2px, transparent 2px 12px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--ink) 6%, transparent) 0 2px, transparent 2px 12px);
+}
+
+/* ---------------------------------------------------------------- */
+/* Loading states                                                    */
+/* ---------------------------------------------------------------- */
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--sand);
+  border-radius: 10px;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    color-mix(in srgb, var(--paper-card) 70%, transparent) 35%,
+    color-mix(in srgb, var(--clay-light) 28%, transparent) 50%,
+    color-mix(in srgb, var(--paper-card) 70%, transparent) 65%,
+    transparent 100%
+  );
+  animation: cck-shimmer 1.6s ease-in-out infinite;
+}
+.skeleton-kikoi {
+  height: 6px;
+  border-radius: 999px;
+  background-size: 146px 100%;
+  animation: cck-kikoi-run 2.4s linear infinite;
+}
+@keyframes cck-shimmer {
+  100% { transform: translateX(100%); }
+}
+@keyframes cck-kikoi-run {
+  from { background-position: 0 0; }
+  to { background-position: 146px 0; }
+}
+@keyframes cck-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes cck-bead-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.bead-spinner { animation: cck-spin 2.2s linear infinite; }
+.bead-spinner circle { animation: cck-bead-pulse 1.1s ease-in-out infinite; }
+
+@keyframes cck-rise {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cck-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-rise { animation: cck-rise 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.animate-fade { animation: cck-fade 0.2s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .skeleton::after { display: none; }
+  .bead-spinner, .bead-spinner circle { animation: none !important; }
+}
+
+/* ---------------------------------------------------------------- */
+/* Long-form content (blog posts, guides)                            */
+/* ---------------------------------------------------------------- */
+.prose-cck { color: var(--ink-soft); font-size: 1.0625rem; line-height: 1.75; }
+.prose-cck h2 { color: var(--ink); font-size: 1.75rem; line-height: 1.2; margin: 2.5rem 0 0.75rem; }
+.prose-cck h3 { color: var(--ink); font-size: 1.3rem; margin: 2rem 0 0.5rem; }
+.prose-cck p { margin: 0 0 1.15rem; }
+.prose-cck a { color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
+.prose-cck ul { list-style: disc; padding-left: 1.4rem; margin: 0 0 1.15rem; }
+.prose-cck ol { list-style: decimal; padding-left: 1.4rem; margin: 0 0 1.15rem; }
+.prose-cck li { margin: 0.35rem 0; }
+.prose-cck strong { color: var(--ink); font-weight: 600; }
+.prose-cck blockquote {
+  border-left: 4px solid var(--clay);
+  background: var(--paper-card);
+  padding: 1rem 1.25rem;
+  border-radius: 0 12px 12px 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--ink);
+  margin: 1.5rem 0;
+}
+.prose-cck pre {
+  background: var(--claude-black);
+  color: var(--claude-ivory);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 1.25rem 0 1.5rem;
+}
+.prose-cck code { font-family: var(--font-mono); font-size: 0.9em; }
+.prose-cck :not(pre) > code { background: var(--sand); color: var(--ink); padding: 0.1em 0.35em; border-radius: 6px; }
+
+}
+
+/* ---------------------------------------------------------------- */
+/* Intro splash (ported from /loader-prototype v2)                    */
+/* ---------------------------------------------------------------- */
+html.scroll-locked, html.scroll-locked body { overflow: hidden; }
+#cck-loader { display: none; position: fixed; inset: 0; z-index: 1000; overflow: hidden; }
+html[data-intro="play"] #cck-loader, html[data-intro="reduced"] #cck-loader { display: block; }
+#cck-veil {
+  position: absolute; inset: 0; background: var(--claude-orange); will-change: transform;
+  display: flex; align-items: center; justify-content: center;
+}
+#cck-wave { position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: 16vh; display: block; }
+#cck-stage { width: min(92vw, calc(88vh * 506 / 700)); height: auto; max-height: 88vh; overflow: visible; will-change: transform, opacity; }
+
+/* ---------------------------------------------------------------- */
+/* Hero entrance, started by startIntro() while the veil lifts.         */
+/* The hidden start state only applies when the splash plays.          */
+/* ---------------------------------------------------------------- */
+html[data-intro="play"]:not(.cck-hero-go) [data-hero] { opacity: 0; }
+html[data-intro="play"]:not(.cck-hero-go) .hw > span { transform: translateY(115%); }
+html[data-intro].cck-hero-go:not([data-intro="skip"]) [data-hero] {
+  animation: cck-hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.35s + var(--i, 0) * 80ms);
+}
+html[data-intro].cck-hero-go:not([data-intro="skip"]) .hw > span {
+  animation: cck-word-rise 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--w, 0) * 35ms);
+}
+.hw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.hw > span { display: inline-block; }
+@keyframes cck-hero-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes cck-word-rise { from { transform: translateY(115%); } to { transform: none; } }
+
+/* Marquee band */
+@keyframes cck-marquee { to { transform: translateX(-50%); } }
+.marquee-track { animation: cck-marquee 38s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+/* Soft floating for hero cards (disabled under reduced motion) */
+@keyframes cck-float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-8px) rotate(var(--r, 0deg)); } }
+.float-card { transform: rotate(var(--r, 0deg)); }
+@media (prefers-reduced-motion: no-preference) {
+  .float-card { animation: cck-float 7s ease-in-out infinite; animation-delay: var(--d, 0s); }
+}
+@keyframes cck-ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+.ping { animation: cck-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+@layer components {
+/* Kanga pindo strip: a single row of diamonds on clay */
+.kanga-strip {
+  height: 14px;
+  background-color: var(--clay);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M7 0 14 7 7 14 0 7Z M21 0 28 7 21 14 14 7Z' fill='%23fbf7f0'/%3E%3Cpath d='M7 4 10 7 7 10 4 7Z M21 4 24 7 21 10 18 7Z' fill='%23a84e2d'/%3E%3Cpath d='M14 5.5 15.5 7 14 8.5 12.5 7Z' fill='%2323201b'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 28px 14px;
+}
+}
+
+/* react-day-picker: event days get a clay bead, the selected day a clay fill. */
+@layer components {
+  .cck-cal table { width: 100%; border-collapse: collapse; }
+  .cck-has-event > button { color: var(--ink); font-weight: 700; }
+  .cck-has-event > button::after { content: ""; position: absolute; bottom: 3px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 9999px; background: var(--clay); }
+  .cck-cal [aria-selected="true"] > button, .cck-cal .rdp-selected > button { background: var(--clay); color: var(--paper-card); }
+  .cck-cal [aria-selected="true"] > button::after { background: var(--paper-card); }
+}
+
+/* Uiverse-style checkbox (MIT), recoloured to clay. */
+@layer components {
+  .cck-check { appearance: none; width: 1.25rem; height: 1.25rem; flex-shrink: 0; border: 1.5px solid var(--ink-faint); border-radius: 0.375rem; background: var(--paper); display: grid; place-items: center; cursor: pointer; transition: background-color 0.15s, border-color 0.15s, transform 0.15s; }
+  .cck-check::after { content: ""; width: 0.38rem; height: 0.7rem; border: solid var(--paper-card); border-width: 0 2.4px 2.4px 0; transform: rotate(45deg) scale(0); margin-top: -2px; transition: transform 0.18s cubic-bezier(.5,1.6,.5,1); }
+  .cck-check:checked { background: var(--clay); border-color: var(--clay); }
+  .cck-check:checked::after { transform: rotate(45deg) scale(1); }
+  .cck-check:active { transform: scale(0.92); }
+  .cck-check:focus-visible { outline: 3px solid color-mix(in srgb, var(--clay) 40%, transparent); outline-offset: 2px; }
+  .cck-check[aria-invalid="true"] { border-color: var(--error); }
+}

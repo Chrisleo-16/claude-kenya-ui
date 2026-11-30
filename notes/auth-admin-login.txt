@@ -1,0 +1,48 @@
+title=Claude Community Kenya
+url=https://www.claudekenya.org/admin/login
+status=200
+headings=[{'tag': 'h1', 'text': 'Sign In'}]
+fields=[
+  {
+    "tag": "input",
+    "type": "email",
+    "name": "email",
+    "id": "login-email",
+    "placeholder": "admin@claudekenya.org",
+    "required": true,
+    "autocomplete": "email",
+    "label": "Email Address"
+  },
+  {
+    "tag": "input",
+    "type": "password",
+    "name": "password",
+    "id": "login-password",
+    "placeholder": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
+    "required": true,
+    "autocomplete": "current-password",
+    "label": "Password"
+  }
+]
+buttons=[
+  {
+    "text": "Sign In",
+    "type": "submit",
+    "disabled": false
+  }
+]
+
+CCK Admin
+claude community kenya
+
+Authorized personnel only
+
+Sign In
+
+Enter your admin credentials
+
+Email Address
+Password
+Sign In
+
+Claude Community Kenya — Admin Dashboard

@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PageHero } from "@/components/sections/Shared";
+import { GetInvolvedForms } from "@/components/forms/GetInvolvedForms";
+import { Container } from "@/components/ui/Primitives";
+
+export const metadata: Metadata = { title: "Get involved", description: "Speak, volunteer or pitch an idea to Claude Community Kenya." };
+
+export default function GetInvolvedPage() {
+  return (
+    <>
+      <PageHero eyebrow="Get involved" title={<>Make the room <em className="font-display text-clay">better.</em></>} lead="Every event runs on members who speak, volunteer and bring ideas. Choose how you would like to help." />
+      <section className="pb-24">
+        <Container size="lg">
+          <GetInvolvedForms />
+          <Link href="/feedback" className="group mt-10 flex items-center justify-between gap-6 rounded-[1.5rem] border border-dashed border-sand-2 bg-paper-card p-6 hover:border-clay">
+            <span>
+              <span className="block font-serif text-2xl text-ink">Just want to tell us something?</span>
+              <span className="mt-1 block text-ink-soft">Feedback on an event or the website has its own short form.</span>
+            </span>
+            <span className="shrink-0 font-semibold text-clay group-hover:underline">Give feedback →</span>
+          </Link>
+        </Container>
+      </section>
+    </>
+  );
+}

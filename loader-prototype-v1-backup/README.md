@@ -1,0 +1,83 @@
+# Claude Community Kenya: intro loader prototype
+
+A standalone prototype of the "Mount Kenya summit" intro for claudekenya.org, built for Chrisben Evans Leo to review.
+Nothing here touches the real repository, and nothing has been deployed or posted.
+
+## What it does (about 3.4 seconds)
+
+| Time (s) | Beat |
+|---|---|
+| 0.05 to 1.25 | The outline of Kenya draws itself in Claude black on plain Claude orange, with a small pen dot leading the line. The Lamu island outline follows. |
+| 0.9 to 1.25 | A Mount Kenya marker draws in at the real position of the peak (0.15 S, 37.31 E). |
+| 1.2 to 2.2 | The community mascot pops in wearing a red checked Maasai shuka and a bead collar, carrying the Kenyan flag on a pole, and climbs the slope. The flag waves the whole time. |
+| 2.2 to 2.52 | The mascot lifts the pole overhead and drives it into the summit. |
+| 2.52 to 2.95 | Impact: burst lines, dust puffs, a small screen shake, and the mascot cheers with both arms up. |
+| 2.95 to 3.4 | The camera dives into the summit while a circle opens from the flag onto the landing page. |
+
+Behaviour:
+- **Skip intro** button (bottom right) and the Escape key end it at any time.
+- Plays fully **only on the first visit**: `localStorage["cck-intro-seen"] = "1"` is set when it ends or is skipped. A tiny inline script in `<head>` decides before first paint, so returning visitors never see a flash of orange.
+- `?replay=1` forces it to play again. The placeholder page footer has a "Replay the intro" link.
+- `?t=1.8` renders one frozen frame at that time (used for the keyframe screenshots).
+- **prefers-reduced-motion**: shows the static final frame (map, mountain, mascot, planted flag) for 1.4 seconds, then fades to the page. No drawing, movement or zoom.
+- With JavaScript off, the loader never shows.
+
+## Colours
+
+| Use | Hex | Where it came from |
+|---|---|---|
+| Loader background (Claude orange) | `#D97757` | Live claudekenya.org CSS (`/_next/static/chunks/7704d1efbb400969.css`), where it appears about 70 times as `bg-[#D97757]`, `text-[#d97757]`, gradients and borders. This is the Claude brand orange. |
+| Map outline, mascot lines (Claude black) | `#141413` | Same live CSS file, used as `bg-[#141413]` and `text-[#141413]`. This is the Claude near-black. |
+| Mascot body, snow cap | `#FAF9F5` | Same live CSS file, `text-[#FAF9F5]` (Claude ivory). |
+| Landing placeholder | `--paper #f4eee3`, `--ink #23201b`, `--clay #a84e2d` | The site's own light-theme tokens in the same CSS file. |
+| Shuka red and checks | `#C8102E`, `#1d1a3a`, `#7d0a1d` | Costume only. Not a brand colour. |
+| Flag | `#000`, `#b00`, `#060`, `#fff` | The public-domain Wikimedia Commons Flag_of_Kenya.svg. |
+
+Note: the site's button token `--clay` is `#a84e2d` in the light theme and `#d2704a` in the dark theme. The loader uses the literal brand orange `#D97757` because the brief asked for plain Claude orange. Swapping is one CSS variable (`--cck-orange`).
+
+## Data sources
+
+- **Kenya outline**: Natural Earth 1:50m Admin 0 Countries (public domain),
+  `github.com/nvkelso/natural-earth-vector/geojson/ne_50m_admin_0_countries.geojson`, feature `ISO_A3 = KEN`.
+  216 points for the mainland, 9 for the Lamu archipelago island. Projection is plate carree at 60 SVG units per degree
+  (`x = (lon - 33.8) * 60`, `y = (5.6 - lat) * 60`). Kenya sits on the equator, so the stretch error is under 0.4 percent.
+  Rebuild with `python3 tools/build-map.py <geojson>`.
+- **Mount Kenya**: 0.15 S, 37.31 E, projected the same way (210.6, 345). The summit of the marker, and the foot of the flag pole, sit exactly on that point. The mountain marker itself is a stylised symbol, drawn larger than true scale so it reads on a phone.
+- **Flag**: geometry of the public-domain `Flag_of_Kenya.svg` from Wikimedia Commons (3:2, bands 6:1:6:1:6, red Maasai shield with black side panels and white markings, two crossed white spears). Copied to `assets/flag-kenya-wikimedia.svg`. In the loader the bands are redrawn as wavy paths each frame so the flag ripples without seams, and the shield rides the wave at the centre.
+
+## Mascot (original, swappable)
+
+The character is an **original** community mascot (an ivory rounded figure with a shuka, bead collar, blush and dot eyes). It is not Anthropic's logo or mascot artwork. Before using any official Claude mascot or logo, the organisers should confirm Anthropic's brand guidelines allow it to be dressed and animated.
+
+To swap in another drawing, replace the children of `<g id="mascot-art">` in `index.html`. Contract: feet centred on (0, 0), about 60 units tall, facing right. Arms, hands and legs are separate lines driven by the script so they can grip the pole and follow the slope; delete them or set their stroke to none if the new art has its own limbs, and adjust `SH_F`, `SH_B` (shoulders) and `GRIP_X` (pole distance) in the script. A static copy of the art is in `assets/mascot.svg` (the bead collar is generated by the script, so it is not in that file).
+
+## Size
+
+- `index.html`: about 30 KB uncompressed, about 10 KB gzipped. This is everything the visitor downloads: no images, no web fonts, no libraries, zero extra requests.
+- The `assets/` folder holds reference copies only (about 6 KB) and is not loaded by the page.
+
+## Porting to Next.js and TypeScript
+
+The animation is written as a single pure function `render(t, waveTime)` that sets SVG attributes for a given time. That makes the port mechanical:
+
+1. Create `components/IntroLoader.tsx` as a client component (`"use client"`). Move the SVG markup into JSX (rename `stroke-width` to `strokeWidth` and so on), and keep element references with `useRef` instead of `getElementById`.
+2. Move the script body into a `useEffect` that builds the flag stops and bead collar, then runs `requestAnimationFrame(tick)` and cancels it on unmount. Keep the timeline object `T` as a typed constant.
+3. Keep the first-paint decision outside React: put the small `<head>` script in `app/layout.tsx` with `next/script` and `strategy="beforeInteractive"` (or an inline `<script dangerouslySetInnerHTML>`), so it adds the `cck-intro` class before hydration and returning visitors never see the loader.
+4. Move the CSS into a CSS module or into Tailwind, and point the colour variables at the existing tokens (`--cck-orange` to the brand orange, `--cck-black` to the brand black).
+5. Render `<IntroLoader />` once in `app/layout.tsx` above `{children}`, so the real page renders underneath and is ready when the circle opens. When the run finishes, set state to unmount the component.
+6. Optional: swap the hand-written easing for GSAP or Framer Motion. Not needed; the current version has no dependencies.
+
+## Files
+
+- `index.html`: the prototype (open it through any static server, for example `python3 -m http.server`).
+- `tools/index.template.html` and `tools/build.py`: source and build step that injects the map paths. Edit the template, then run `python3 tools/build.py <geojson>`.
+- `tools/keyframes.py`, `tools/record.py`: Playwright scripts for screenshots, videos and behaviour checks.
+- `keyframes/`: five frames each at 1440x900 and 390x844.
+- `videos/`: `intro-desktop-1440x900.{webm,mp4}`, `intro-mobile-390x844.{webm,mp4}`, and `reduced-motion-static-frame.png`.
+
+## Open issues
+
+- The loader text uses Georgia and the system sans because the prototype loads no web fonts. In the real site it should use the site's existing Fraunces or Newsreader display font, which is already loaded.
+- The mountain marker is stylised and oversized for legibility; the flag point itself is geographically exact.
+- Headless recordings run at 25 frames per second, so the videos look slightly less smooth than a real browser.
+- Brand permission for any official Claude mascot or logo is still to be confirmed with Anthropic by the organisers.

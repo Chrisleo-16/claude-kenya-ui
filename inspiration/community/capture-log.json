@@ -1,0 +1,1928 @@
+[
+  {
+    "slug": "claude-community-australia",
+    "url": "https://claudecommunity.com.au/",
+    "ok": true,
+    "status": 200,
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/claude-community-australia-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/claude-community-australia-mobile.png"
+    }
+  },
+  {
+    "slug": "claude-community-nyc",
+    "url": "https://claudecommunitynyc.com/",
+    "ok": true,
+    "status": 200,
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/claude-community-nyc-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/claude-community-nyc-mobile.png"
+    }
+  },
+  {
+    "slug": "claude-community-india",
+    "url": "https://claudecommunity.in/",
+    "ok": true,
+    "status": 200,
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/claude-community-india-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/claude-community-india-mobile.png"
+    }
+  },
+  {
+    "slug": "claude-meetup-berlin",
+    "url": "https://claudemeetup.com/",
+    "ok": true,
+    "status": 200,
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/claude-meetup-berlin-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/claude-meetup-berlin-mobile.png"
+    }
+  },
+  {
+    "slug": "claude-community-uk",
+    "url": "https://claudecommunity.zarahunter.com/uk",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://claudecommunity.zarahunter.com/uk",
+    "title": "Claude meetups in the UK \u00b7 Claude Community",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Claude meetups in the UK \u00b7 Claude Community",
+        "bg": "rgb(250, 249, 245)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(20, 20, 19)",
+        "font": "\"Lora Variable\", Georgia, serif",
+        "h1": "Claude meetups across the UK",
+        "h1Font": "Poppins, Arial, sans-serif",
+        "h1Size": "60.8px",
+        "h1Weight": "600",
+        "h1Color": "rgb(20, 20, 19)"
+      },
+      "mobile": {
+        "title": "Claude meetups in the UK \u00b7 Claude Community",
+        "bg": "rgb(250, 249, 245)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(20, 20, 19)",
+        "font": "\"Lora Variable\", Georgia, serif",
+        "h1": "Claude meetups across the UK",
+        "h1Font": "Poppins, Arial, sans-serif",
+        "h1Size": "35.2px",
+        "h1Weight": "600",
+        "h1Color": "rgb(20, 20, 19)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/claude-community-uk-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/claude-community-uk-mobile.png"
+    }
+  },
+  {
+    "slug": "claude-builder-club-unilag",
+    "url": "https://claude-bc-unilag.vercel.app/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://claude-bc-unilag.vercel.app/",
+    "title": "Claude Builder Club UNILAG",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Claude Builder Club UNILAG",
+        "bg": "rgb(250, 249, 245)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(20, 20, 19)",
+        "font": "Geist, \"Geist Fallback\", ui-sans-serif, system-ui, sans-serif",
+        "h1": "Don't just learn about AI.\nBuild with it.",
+        "h1Font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", Georgia, \"Times New Roman\", serif",
+        "h1Size": "56px",
+        "h1Weight": "400",
+        "h1Color": "rgb(20, 20, 19)"
+      },
+      "mobile": {
+        "title": "Claude Builder Club UNILAG",
+        "bg": "rgb(250, 249, 245)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(20, 20, 19)",
+        "font": "Geist, \"Geist Fallback\", ui-sans-serif, system-ui, sans-serif",
+        "h1": "Don't just learn about AI.\nBuild with it.",
+        "h1Font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", Georgia, \"Times New Roman\", serif",
+        "h1Size": "36px",
+        "h1Weight": "400",
+        "h1Color": "rgb(20, 20, 19)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/claude-builder-club-unilag-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/claude-builder-club-unilag-mobile.png"
+    }
+  },
+  {
+    "slug": "cccl",
+    "url": "https://cccl.ai/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://cccl.ai/london?auto=1",
+    "title": "CCCL \u2014 Claude Code meetups, in your city.",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "CCCL \u2014 Claude Code meetups, in your city.",
+        "bg": "rgb(250, 248, 245)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(26, 23, 20)",
+        "font": "\"DM Sans\", \"DM Sans Fallback\"",
+        "h1": "Build with Claude Code\nTogether",
+        "h1Font": "\"Instrument Serif\", \"Instrument Serif Fallback\"",
+        "h1Size": "72px",
+        "h1Weight": "400",
+        "h1Color": "rgb(26, 23, 20)"
+      },
+      "mobile": {
+        "title": "CCCL \u2014 Claude Code meetups, in your city.",
+        "bg": "rgb(250, 248, 245)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(26, 23, 20)",
+        "font": "\"DM Sans\", \"DM Sans Fallback\"",
+        "h1": "Build with Claude Code\nTogether",
+        "h1Font": "\"Instrument Serif\", \"Instrument Serif Fallback\"",
+        "h1Size": "48px",
+        "h1Weight": "400",
+        "h1Color": "rgb(26, 23, 20)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/cccl-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/cccl-mobile.png"
+    }
+  },
+  {
+    "slug": "claude-official-community",
+    "url": "https://claude.com/community",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://claude.com/community",
+    "title": "Community | Claude by Anthropic",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Community | Claude by Anthropic",
+        "bg": "rgb(250, 249, 245)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(20, 20, 19)",
+        "font": "anthropicSans, \"anthropicSans Fallback\", system-ui, sans-serif",
+        "h1": "Where problem solvers\nthink together",
+        "h1Font": "anthropicSerif, \"anthropicSerif Fallback\", Georgia, serif",
+        "h1Size": "112px",
+        "h1Weight": "400",
+        "h1Color": "rgb(20, 20, 19)"
+      },
+      "mobile": {
+        "title": "Community | Claude by Anthropic",
+        "bg": "rgb(250, 249, 245)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(20, 20, 19)",
+        "font": "anthropicSans, \"anthropicSans Fallback\", system-ui, sans-serif",
+        "h1": "Where problem solvers think together",
+        "h1Font": "anthropicSerif, \"anthropicSerif Fallback\", Georgia, serif",
+        "h1Size": "35.125px",
+        "h1Weight": "500",
+        "h1Color": "rgb(20, 20, 19)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/claude-official-community-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/claude-official-community-mobile.png"
+    }
+  },
+  {
+    "slug": "clauders",
+    "url": "https://clauders.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://clauders.com/",
+    "title": "Clauders \u2014 Official Claude Ambassadors hosting Claude Code meetups",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Clauders \u2014 Official Claude Ambassadors hosting Claude Code meetups",
+        "bg": "rgb(25, 22, 32)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(236, 230, 220)",
+        "font": "\"Space Grotesk\", system-ui, sans-serif",
+        "h1": "Where Claude\nmeets IRL",
+        "h1Font": "Fraunces, Georgia, serif",
+        "h1Size": "100.8px",
+        "h1Weight": "600",
+        "h1Color": "rgb(236, 230, 220)"
+      },
+      "mobile": {
+        "title": "Clauders \u2014 Official Claude Ambassadors hosting Claude Code meetups",
+        "bg": "rgb(25, 22, 32)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(236, 230, 220)",
+        "font": "\"Space Grotesk\", system-ui, sans-serif",
+        "h1": "Where Claude\nmeets IRL",
+        "h1Font": "Fraunces, Georgia, serif",
+        "h1Size": "40px",
+        "h1Weight": "600",
+        "h1Color": "rgb(236, 230, 220)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/clauders-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/clauders-mobile.png"
+    }
+  },
+  {
+    "slug": "friends-of-figma",
+    "url": "https://friends.figma.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://friends.figma.com/",
+    "title": "Friends of Figma",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Friends of Figma",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgb(255, 255, 255)",
+        "color": "rgb(77, 84, 106)",
+        "font": "\"Noto Sans\", \"Noto Sans Fallback\", Tahoma, Geneva, Verdana, sans-serif",
+        "h1": "Connect and create with Friends of Figma",
+        "h1Font": "custom_font_heading",
+        "h1Size": "60px",
+        "h1Weight": "400",
+        "h1Color": "rgb(30, 30, 30)"
+      },
+      "mobile": {
+        "title": "Friends of Figma",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgb(255, 255, 255)",
+        "color": "rgb(77, 84, 106)",
+        "font": "\"Noto Sans\", \"Noto Sans Fallback\", Tahoma, Geneva, Verdana, sans-serif",
+        "h1": "Connect and create with Friends of Figma",
+        "h1Font": "custom_font_heading",
+        "h1Size": "36px",
+        "h1Weight": "400",
+        "h1Color": "rgb(30, 30, 30)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/friends-of-figma-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/friends-of-figma-mobile.png"
+    }
+  },
+  {
+    "slug": "cursor-community",
+    "url": "https://cursor.com/community",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://cursor.com/community",
+    "title": "Cursor \u00b7 Community",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Cursor \u00b7 Community",
+        "bg": "rgb(247, 247, 244)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(38, 37, 30)",
+        "font": "CursorGothic, \"CursorGothic Fallback\", system-ui, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1": "Join the global Cursor community.",
+        "h1Font": "CursorGothic, \"CursorGothic Fallback\", system-ui, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1Size": "36px",
+        "h1Weight": "400",
+        "h1Color": "rgb(38, 37, 30)"
+      },
+      "mobile": {
+        "title": "Cursor \u00b7 Community",
+        "bg": "rgb(247, 247, 244)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(38, 37, 30)",
+        "font": "CursorGothic, \"CursorGothic Fallback\", system-ui, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1": "Join the global Cursor community.",
+        "h1Font": "CursorGothic, \"CursorGothic Fallback\", system-ui, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1Size": "33.75px",
+        "h1Weight": "400",
+        "h1Color": "rgb(38, 37, 30)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/cursor-community-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/cursor-community-mobile.png"
+    }
+  },
+  {
+    "slug": "replit-community",
+    "url": "https://replit.com/community",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://replit.com/community",
+    "title": "Replit Community",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Replit Community",
+        "bg": "rgb(250, 246, 241)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(15, 23, 41)",
+        "font": "Diatype, system-ui, sans-serif",
+        "h1": "Everything you need to know about the Replit Community",
+        "h1Font": "Diatype, system-ui, sans-serif",
+        "h1Size": "51.2px",
+        "h1Weight": "400",
+        "h1Color": "rgb(25, 24, 24)"
+      },
+      "mobile": {
+        "title": "Replit Community",
+        "bg": "rgb(250, 246, 241)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(15, 23, 41)",
+        "font": "Diatype, system-ui, sans-serif",
+        "h1": "Everything you need to know about the Replit Community",
+        "h1Font": "Diatype, system-ui, sans-serif",
+        "h1Size": "38.4px",
+        "h1Weight": "400",
+        "h1Color": "rgb(25, 24, 24)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/replit-community-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/replit-community-mobile.png"
+    }
+  },
+  {
+    "slug": "ai-tinkerers",
+    "url": "https://aitinkerers.org/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://aitinkerers.org/",
+    "title": "AI Tinkerers: The Global Community for Hands-On AI Builders | AI Demos & Meetups",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "AI Tinkerers: The Global Community for Hands-On AI Builders | AI Demos & Meetups",
+        "bg": "rgb(248, 250, 252)",
+        "htmlBg": "rgb(244, 243, 241)",
+        "color": "rgb(15, 23, 42)",
+        "font": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "h1": "The global community for hands\u2011on AI builders.",
+        "h1Font": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "h1Size": "60px",
+        "h1Weight": "800",
+        "h1Color": "rgb(15, 23, 42)"
+      },
+      "mobile": {
+        "title": "AI Tinkerers: The Global Community for Hands-On AI Builders | AI Demos & Meetups",
+        "bg": "rgb(248, 250, 252)",
+        "htmlBg": "rgb(244, 243, 241)",
+        "color": "rgb(15, 23, 42)",
+        "font": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "h1": "The global community for hands\u2011on AI builders.",
+        "h1Font": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+        "h1Size": "48px",
+        "h1Weight": "800",
+        "h1Color": "rgb(15, 23, 42)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/ai-tinkerers-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/ai-tinkerers-mobile.png"
+    }
+  },
+  {
+    "slug": "datatalks-club",
+    "url": "https://datatalks.club/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://datatalks.club/",
+    "title": "Welcome to DataTalks.Club",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Welcome to DataTalks.Club",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgb(255, 255, 255)",
+        "color": "rgb(44, 87, 62)",
+        "font": "\"Alegreya Sans\", sans-serif",
+        "h1": "The place to talk about data",
+        "h1Font": "Raleway, sans-serif",
+        "h1Size": "45px",
+        "h1Weight": "500",
+        "h1Color": "rgb(44, 87, 62)"
+      },
+      "mobile": {
+        "title": "Welcome to DataTalks.Club",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgb(255, 255, 255)",
+        "color": "rgb(44, 87, 62)",
+        "font": "\"Alegreya Sans\", sans-serif",
+        "h1": "The place to talk about data",
+        "h1Font": "Raleway, sans-serif",
+        "h1Size": "36px",
+        "h1Weight": "500",
+        "h1Color": "rgb(44, 87, 62)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/datatalks-club-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/datatalks-club-mobile.png"
+    }
+  },
+  {
+    "slug": "type-thursday",
+    "url": "https://www.typethursday.org/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://www.typethursday.org/",
+    "title": "Type Thursday | The Hub for Font Lovers and Design Enthusiasts",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Type Thursday | The Hub for Font Lovers and Design Enthusiasts",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "Arial, Helvetica, sans-serif",
+        "h1": "Type Thursday is a global meetup for type lovers.",
+        "h1Font": "wfont_4da84e_7033911cda1b493c94bb647a6f83ce01, wf_7033911cda1b493c94bb647a6, orig_degular_regular, notosans",
+        "h1Size": "51px",
+        "h1Weight": "400",
+        "h1Color": "rgb(255, 255, 255)"
+      },
+      "mobile": {
+        "title": "Type Thursday | The Hub for Font Lovers and Design Enthusiasts",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "Arial, Helvetica, sans-serif",
+        "h1": "Type Thursday is a global meetup for type lovers.",
+        "h1Font": "wfont_4da84e_7033911cda1b493c94bb647a6f83ce01, wf_7033911cda1b493c94bb647a6, orig_degular_regular, notosans",
+        "h1Size": "24px",
+        "h1Weight": "400",
+        "h1Color": "rgb(255, 255, 255)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/type-thursday-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/type-thursday-mobile.png"
+    }
+  },
+  {
+    "slug": "type-and-faces",
+    "url": "https://www.typeandfaces.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://www.typeandfaces.com/",
+    "title": "Type&Faces",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Type&Faces",
+        "bg": "rgb(255, 255, 230)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(8, 8, 8)",
+        "font": "Satoshi",
+        "h1": null,
+        "h1Font": null,
+        "h1Size": null,
+        "h1Weight": null,
+        "h1Color": null
+      },
+      "mobile": {
+        "title": "Type&Faces",
+        "bg": "rgb(255, 255, 230)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(8, 8, 8)",
+        "font": "Satoshi",
+        "h1": null,
+        "h1Font": null,
+        "h1Size": null,
+        "h1Weight": null,
+        "h1Color": null
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/type-and-faces-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/type-and-faces-mobile.png"
+    }
+  },
+  {
+    "slug": "typographic-circle",
+    "url": "https://www.typocircle.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://www.typocircle.com/",
+    "title": "The Typographic Circle \u2013 we\u2019re a very sociable organisation with a reputation for staging enjoyable events.",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "The Typographic Circle \u2013 we\u2019re a very sociable organisation with a reputation for staging enjoyable events.",
+        "bg": "rgb(241, 241, 241)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(10, 10, 10)",
+        "font": "\"Open Sans\", Helvetica, sans-serif",
+        "h1": null,
+        "h1Font": null,
+        "h1Size": null,
+        "h1Weight": null,
+        "h1Color": null
+      },
+      "mobile": {
+        "title": "The Typographic Circle \u2013 we\u2019re a very sociable organisation with a reputation for staging enjoyable events.",
+        "bg": "rgb(241, 241, 241)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(10, 10, 10)",
+        "font": "\"Open Sans\", Helvetica, sans-serif",
+        "h1": null,
+        "h1Font": null,
+        "h1Size": null,
+        "h1Weight": null,
+        "h1Color": null
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/typographic-circle-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/typographic-circle-mobile.png"
+    }
+  },
+  {
+    "slug": "type-brigade",
+    "url": "https://typebrigade.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://typebrigade.com/",
+    "title": "Type Brigade",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Type Brigade",
+        "bg": "rgb(0, 0, 0)",
+        "htmlBg": "rgb(0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "font": "\"TB Centra\", \"TB Numero Only\", GillSans, sans-serif",
+        "h1": "Type Brigade,\nVancouver\u2019s typography\nspeaker series, returns\nSeptember 24, 2026",
+        "h1Font": "\"TB Centra\", \"TB Numero Only\", GillSans, sans-serif",
+        "h1Size": "101.75px",
+        "h1Weight": "700",
+        "h1Color": "rgb(255, 255, 255)"
+      },
+      "mobile": {
+        "title": "Type Brigade",
+        "bg": "rgb(0, 0, 0)",
+        "htmlBg": "rgb(0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "font": "\"TB Centra\", \"TB Numero Only\", GillSans, sans-serif",
+        "h1": "Type Brigade,\nVancouver\u2019s typography\nspeaker series, returns\nSeptember 24, 2026",
+        "h1Font": "\"TB Centra\", \"TB Numero Only\", GillSans, sans-serif",
+        "h1Size": "30.03px",
+        "h1Weight": "700",
+        "h1Color": "rgb(255, 255, 255)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/type-brigade-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/type-brigade-mobile.png"
+    }
+  },
+  {
+    "slug": "pixel-pushers",
+    "url": "https://www.pixelpushers.fyi/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://www.pixelpushers.fyi/",
+    "title": "Pixel Pushers | Greenville\u2019s Creative Meetup for Designers, Developers & Makers",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Pixel Pushers | Greenville\u2019s Creative Meetup for Designers, Developers & Makers",
+        "bg": "rgb(26, 28, 27)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(26, 28, 27)",
+        "font": "Inter, Arial, sans-serif",
+        "h1": "GREENVILLE\u2019S PREMIER CREATIVE MEETUP",
+        "h1Font": "\"PP Right Grotesk\", Arial, sans-serif",
+        "h1Size": "127.999px",
+        "h1Weight": "900",
+        "h1Color": "rgb(217, 251, 6)"
+      },
+      "mobile": {
+        "title": "Pixel Pushers | Greenville\u2019s Creative Meetup for Designers, Developers & Makers",
+        "bg": "rgb(26, 28, 27)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(26, 28, 27)",
+        "font": "Inter, Arial, sans-serif",
+        "h1": "GREENVILLE\u2019S PREMIER CREATIVE MEETUP",
+        "h1Font": "\"PP Right Grotesk\", Arial, sans-serif",
+        "h1Size": "96px",
+        "h1Weight": "900",
+        "h1Color": "rgb(217, 251, 6)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/pixel-pushers-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/pixel-pushers-mobile.png"
+    }
+  },
+  {
+    "slug": "superlocal-design",
+    "url": "https://www.superlocaldesign.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://www.superlocaldesign.com/en",
+    "title": "Superlocal",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Superlocal",
+        "bg": "rgb(188, 188, 188)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(26, 19, 2)",
+        "font": "fontSans, \"fontSans Fallback\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1": "Superlocal 2026",
+        "h1Font": "fontSans, \"fontSans Fallback\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1Size": "16px",
+        "h1Weight": "700",
+        "h1Color": "rgb(26, 19, 2)"
+      },
+      "mobile": {
+        "title": "Superlocal",
+        "bg": "rgb(188, 188, 188)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(26, 19, 2)",
+        "font": "fontSans, \"fontSans Fallback\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1": "Superlocal 2026",
+        "h1Font": "fontSans, \"fontSans Fallback\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1Size": "16px",
+        "h1Weight": "700",
+        "h1Color": "rgb(26, 19, 2)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/superlocal-design-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/superlocal-design-mobile.png"
+    }
+  },
+  {
+    "slug": "pydelhi",
+    "url": "https://pydelhi.org/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://pydelhi.org/",
+    "title": "PyDelhi | Delhi NCR's Python community",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "PyDelhi | Delhi NCR's Python community",
+        "bg": "rgb(247, 246, 243)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(17, 17, 17)",
+        "font": "Outfit, sans-serif",
+        "h1": "Where Delhi's\nPythonistas\ncome together.",
+        "h1Font": "Outfit, sans-serif",
+        "h1Size": "72px",
+        "h1Weight": "800",
+        "h1Color": "rgb(0, 41, 107)"
+      },
+      "mobile": {
+        "title": "PyDelhi | Delhi NCR's Python community",
+        "bg": "rgb(247, 246, 243)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(17, 17, 17)",
+        "font": "Outfit, sans-serif",
+        "h1": "Where Delhi's\nPythonistas\ncome together.",
+        "h1Font": "Outfit, sans-serif",
+        "h1Size": "44px",
+        "h1Weight": "800",
+        "h1Color": "rgb(0, 41, 107)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/pydelhi-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/pydelhi-mobile.png"
+    }
+  },
+  {
+    "slug": "uiug-india",
+    "url": "https://uiug.in/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://uiug.in/",
+    "title": "UIUG - Umbraco India User Group",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "UIUG - Umbraco India User Group",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)",
+        "font": "\"Space Mono\", monospace",
+        "h1": "UMBRACO\nINDIA\nUSER GROUP.",
+        "h1Font": "\"Archivo Black\", sans-serif",
+        "h1Size": "140px",
+        "h1Weight": "400",
+        "h1Color": "rgb(0, 0, 0)"
+      },
+      "mobile": {
+        "title": "UIUG - Umbraco India User Group",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)",
+        "font": "\"Space Mono\", monospace",
+        "h1": "UMBRACO\nINDIA\nUSER GROUP.",
+        "h1Font": "\"Archivo Black\", sans-serif",
+        "h1Size": "52.5px",
+        "h1Weight": "400",
+        "h1Color": "rgb(0, 0, 0)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/uiug-india-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/uiug-india-mobile.png"
+    }
+  },
+  {
+    "slug": "supabase-meetups",
+    "url": "https://meetups.supabase.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://meetups.supabase.com/",
+    "title": "Supabase Community",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Supabase Community",
+        "bg": "oklch(0.98 0.002 34)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0.16 0.0022 34)",
+        "font": "Inter, \"Inter Fallback\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1": "Fostering a great community around Supabase.",
+        "h1Font": "Manrope, \"Manrope Fallback\", Inter, \"Inter Fallback\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1Size": "48px",
+        "h1Weight": "500",
+        "h1Color": "oklch(0.16 0.0022 34)"
+      },
+      "mobile": {
+        "title": "Supabase Community",
+        "bg": "oklch(0.98 0.002 34)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0.16 0.0022 34)",
+        "font": "Inter, \"Inter Fallback\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1": "Fostering a great community around Supabase.",
+        "h1Font": "Manrope, \"Manrope Fallback\", Inter, \"Inter Fallback\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1Size": "36px",
+        "h1Weight": "500",
+        "h1Color": "oklch(0.16 0.0022 34)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/supabase-meetups-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/supabase-meetups-mobile.png"
+    }
+  },
+  {
+    "slug": "vercel-community-events",
+    "url": "https://community.vercel.com/events",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://community.vercel.com/events",
+    "title": "Community Events | Vercel Community",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Community Events | Vercel Community",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgb(255, 255, 255)",
+        "color": "rgb(23, 23, 23)",
+        "font": "GeistSans, \"GeistSans Fallback\"",
+        "h1": "Community Events",
+        "h1Font": "GeistSans, \"GeistSans Fallback\"",
+        "h1Size": "48px",
+        "h1Weight": "600",
+        "h1Color": "rgb(23, 23, 23)"
+      },
+      "mobile": {
+        "title": "Community Events | Vercel Community",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgb(255, 255, 255)",
+        "color": "rgb(23, 23, 23)",
+        "font": "GeistSans, \"GeistSans Fallback\"",
+        "h1": "Community Events",
+        "h1Font": "GeistSans, \"GeistSans Fallback\"",
+        "h1Size": "24px",
+        "h1Weight": "500",
+        "h1Color": "rgb(23, 23, 23)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/vercel-community-events-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/vercel-community-events-mobile.png"
+    }
+  },
+  {
+    "slug": "vercel-irl",
+    "url": "https://vercel.com/irl",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://vercel.com/irl",
+    "title": "Vercel IRL: Community events around the world",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Vercel IRL: Community events around the world",
+        "bg": "rgb(250, 250, 250)",
+        "htmlBg": "rgb(250, 250, 250)",
+        "color": "rgb(23, 23, 23)",
+        "font": "GeistSans, \"GeistSans Fallback\"",
+        "h1": "From localhost\nto hosting IRL",
+        "h1Font": "GeistSans, \"GeistSans Fallback\"",
+        "h1Size": "72px",
+        "h1Weight": "450",
+        "h1Color": "rgb(23, 23, 23)"
+      },
+      "mobile": {
+        "title": "Vercel IRL: Community events around the world",
+        "bg": "rgb(250, 250, 250)",
+        "htmlBg": "rgb(250, 250, 250)",
+        "color": "rgb(23, 23, 23)",
+        "font": "GeistSans, \"GeistSans Fallback\"",
+        "h1": "From localhost\nto hosting IRL",
+        "h1Font": "GeistSans, \"GeistSans Fallback\"",
+        "h1Size": "40px",
+        "h1Weight": "450",
+        "h1Color": "rgb(23, 23, 23)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/vercel-irl-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/vercel-irl-mobile.png"
+    }
+  },
+  {
+    "slug": "devfest-nairobi",
+    "url": "https://devfest.gdgnairobi.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://devfest.gdgnairobi.com/",
+    "title": "DevFest Nairobi 2025 - East Africa's Biggest Developer Festival",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "DevFest Nairobi 2025 - East Africa's Biggest Developer Festival",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(28, 27, 31)",
+        "font": "\"Space Grotesk\", \"Space Grotesk Fallback\", \"JetBrains Mono\", Roboto, monospace, system-ui, -apple-system, sans-serif",
+        "h1": "DevFest Nairobi 2025",
+        "h1Font": "\"Space Grotesk\", \"JetBrains Mono\", monospace",
+        "h1Size": "96px",
+        "h1Weight": "600",
+        "h1Color": "oklch(0.21 0.034 264.665)"
+      },
+      "mobile": {
+        "title": "DevFest Nairobi 2025 - East Africa's Biggest Developer Festival",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(28, 27, 31)",
+        "font": "\"Space Grotesk\", \"Space Grotesk Fallback\", \"JetBrains Mono\", Roboto, monospace, system-ui, -apple-system, sans-serif",
+        "h1": "DevFest Nairobi 2025",
+        "h1Font": "\"Space Grotesk\", \"JetBrains Mono\", monospace",
+        "h1Size": "36px",
+        "h1Weight": "600",
+        "h1Color": "oklch(0.21 0.034 264.665)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/devfest-nairobi-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/devfest-nairobi-mobile.png"
+    }
+  },
+  {
+    "slug": "gdg-nairobi",
+    "url": "https://gdgnairobi.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://gdgnairobi.com/",
+    "title": "GDG Nairobi \u2014 Learn, connect and build",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "GDG Nairobi \u2014 Learn, connect and build",
+        "bg": "rgb(248, 249, 250)",
+        "htmlBg": "rgb(248, 249, 250)",
+        "color": "rgb(32, 33, 36)",
+        "font": "\"Manrope Variable\", \"Segoe UI\", sans-serif",
+        "h1": "A developer community\nfor Nairobi.",
+        "h1Font": "\"Manrope Variable\", \"Segoe UI\", sans-serif",
+        "h1Size": "74.88px",
+        "h1Weight": "700",
+        "h1Color": "rgb(32, 33, 36)"
+      },
+      "mobile": {
+        "title": "GDG Nairobi \u2014 Learn, connect and build",
+        "bg": "rgb(248, 249, 250)",
+        "htmlBg": "rgb(248, 249, 250)",
+        "color": "rgb(32, 33, 36)",
+        "font": "\"Manrope Variable\", \"Segoe UI\", sans-serif",
+        "h1": "A developer community\nfor Nairobi.",
+        "h1Font": "\"Manrope Variable\", \"Segoe UI\", sans-serif",
+        "h1Size": "42.4px",
+        "h1Weight": "700",
+        "h1Color": "rgb(32, 33, 36)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/gdg-nairobi-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/gdg-nairobi-mobile.png"
+    }
+  },
+  {
+    "slug": "gdg-nairobi-community-dev",
+    "url": "https://gdg.community.dev/gdg-nairobi/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://gdg.community.dev/gdg-nairobi/",
+    "title": "Google Developer Groups GDG Nairobi",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Google Developer Groups GDG Nairobi",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(95, 99, 104)",
+        "font": "\"Google Sans\", \"Open Sans\"",
+        "h1": "GDG Nairobi",
+        "h1Font": "\"Google Sans\", \"Open Sans\"",
+        "h1Size": "32px",
+        "h1Weight": "400",
+        "h1Color": "rgb(0, 0, 0)"
+      },
+      "mobile": {
+        "title": "Google Developer Groups GDG Nairobi",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(95, 99, 104)",
+        "font": "\"Google Sans\", \"Open Sans\"",
+        "h1": "GDG Nairobi",
+        "h1Font": "\"Google Sans\", \"Open Sans\"",
+        "h1Size": "32px",
+        "h1Weight": "400",
+        "h1Color": "rgb(0, 0, 0)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/gdg-nairobi-community-dev-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/gdg-nairobi-community-dev-mobile.png"
+    }
+  },
+  {
+    "slug": "pyladies",
+    "url": "https://pyladies.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://pyladies.com/",
+    "title": "PyLadies \u2013 Women Who Love Coding in Python",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "PyLadies \u2013 Women Who Love Coding in Python",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(116, 116, 116)",
+        "font": "Bitter, serif",
+        "h1": "Welcome!",
+        "h1Font": "Glegoo, serif",
+        "h1Size": "28px",
+        "h1Weight": "600",
+        "h1Color": "rgb(68, 68, 68)"
+      },
+      "mobile": {
+        "title": "PyLadies \u2013 Women Who Love Coding in Python",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(116, 116, 116)",
+        "font": "Bitter, serif",
+        "h1": "Welcome!",
+        "h1Font": "Glegoo, serif",
+        "h1Size": "28px",
+        "h1Weight": "600",
+        "h1Color": "rgb(68, 68, 68)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/pyladies-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/pyladies-mobile.png"
+    }
+  },
+  {
+    "slug": "creativemornings",
+    "url": "https://www.creativemornings.com/",
+    "ok": false,
+    "status": 405,
+    "final_url": "https://www.creativemornings.com/",
+    "title": "Let's confirm you are human",
+    "error": "status=405 bytes=20741",
+    "styles": {
+      "desktop": {
+        "title": "Let's confirm you are human",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "Arial",
+        "h1": "Let's confirm you are human",
+        "h1Font": "\"Amazon Ember\", Helvetica, Arial, sans-serif",
+        "h1Size": "32px",
+        "h1Weight": "400",
+        "h1Color": "rgb(221, 107, 16)"
+      },
+      "mobile": {
+        "title": "Let's confirm you are human",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "Arial",
+        "h1": "Let's confirm you are human",
+        "h1Font": "\"Amazon Ember\", Helvetica, Arial, sans-serif",
+        "h1Size": "32px",
+        "h1Weight": "400",
+        "h1Color": "rgb(221, 107, 16)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/creativemornings-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/creativemornings-mobile.png"
+    }
+  },
+  {
+    "slug": "recurse-center",
+    "url": "https://www.recurse.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://www.recurse.com/",
+    "title": "The Recurse Center",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "The Recurse Center",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(42, 45, 45)",
+        "font": "InterVariable, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1": "The Recurse Center\nis a retreat for curious programmers.",
+        "h1Font": "InterVariable, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1Size": "54.4px",
+        "h1Weight": "700",
+        "h1Color": "rgb(42, 45, 45)"
+      },
+      "mobile": {
+        "title": "The Recurse Center",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(42, 45, 45)",
+        "font": "InterVariable, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1": "The Recurse Center\nis a retreat for curious programmers.",
+        "h1Font": "InterVariable, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1Size": "36px",
+        "h1Weight": "700",
+        "h1Color": "rgb(42, 45, 45)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/recurse-center-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/recurse-center-mobile.png"
+    }
+  },
+  {
+    "slug": "mlops-community",
+    "url": "https://mlops.community/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://aaif.io/",
+    "title": "Agentic AI Foundation (AAIF) - Open Standards for Agentic AI",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Agentic AI Foundation (AAIF) - Open Standards for Agentic AI",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 41, 55)",
+        "font": "\"Instrument Sans\", \"Instrument Sans Fallback\", \"Instrument Sans\", ui-sans-serif, system-ui, sans-serif",
+        "h1": "The internet runs on open protocols and open source. So will agentic AI.Help us build them.\nHelp us build them.",
+        "h1Font": "\"Instrument Sans\", \"Instrument Sans Fallback\", \"Instrument Sans\", ui-sans-serif, system-ui, sans-serif",
+        "h1Size": "64px",
+        "h1Weight": "400",
+        "h1Color": "rgb(0, 0, 0)"
+      },
+      "mobile": {
+        "title": "Agentic AI Foundation (AAIF) - Open Standards for Agentic AI",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(31, 41, 55)",
+        "font": "\"Instrument Sans\", \"Instrument Sans Fallback\", \"Instrument Sans\", ui-sans-serif, system-ui, sans-serif",
+        "h1": "The internet runs on open protocols and open source. So will agentic AI.\nHelp us build\nHelp us build\nthem\nthem",
+        "h1Font": "\"Instrument Sans\", \"Instrument Sans Fallback\", \"Instrument Sans\", ui-sans-serif, system-ui, sans-serif",
+        "h1Size": "56px",
+        "h1Weight": "400",
+        "h1Color": "rgb(0, 0, 0)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/mlops-community-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/mlops-community-mobile.png"
+    }
+  },
+  {
+    "slug": "huggingface-events",
+    "url": "https://huggingface.co/Events",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://huggingface.co/Events",
+    "title": "Events (Events)",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Events (Events)",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "\"Source Sans Pro\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "h1": "Events",
+        "h1Font": "\"Source Sans Pro\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "h1Size": "24px",
+        "h1Weight": "700",
+        "h1Color": "rgb(0, 0, 0)"
+      },
+      "mobile": {
+        "title": "Events (Events)",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "\"Source Sans Pro\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "h1": "Events",
+        "h1Font": "\"Source Sans Pro\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "h1Size": "24px",
+        "h1Weight": "700",
+        "h1Color": "rgb(0, 0, 0)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/huggingface-events-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/huggingface-events-mobile.png"
+    }
+  },
+  {
+    "slug": "meetup-sdk-vercel",
+    "url": "https://meetup-sdk.vercel.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://meetup-sdk.vercel.com/",
+    "title": "Meetup SDK | Vercel",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Meetup SDK | Vercel",
+        "bg": "oklch(0.97 0 0)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0.145 0 0)",
+        "font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "h1": "Meetup SDK",
+        "h1Font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "h1Size": "72px",
+        "h1Weight": "600",
+        "h1Color": "oklch(0.985 0 0)"
+      },
+      "mobile": {
+        "title": "Meetup SDK | Vercel",
+        "bg": "oklch(0.97 0 0)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0.145 0 0)",
+        "font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "h1": "Meetup SDK",
+        "h1Font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "h1Size": "36px",
+        "h1Weight": "600",
+        "h1Color": "oklch(0.985 0 0)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/meetup-sdk-vercel-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/meetup-sdk-vercel-mobile.png"
+    }
+  },
+  {
+    "slug": "hack-club",
+    "url": "https://hackclub.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://hackclub.com/",
+    "title": "Hack Club \u2014 Where teens make cool stuff.",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Hack Club \u2014 Where teens make cool stuff.",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(23, 23, 29)",
+        "font": "phantomSans, \"phantomSans Fallback\", system-ui, sans-serif, system-ui, sans-serif",
+        "h1": "Where teens\nmake cool stuff.",
+        "h1Font": "zarathustra, \"zarathustra Fallback\", Georgia, serif, Georgia, serif",
+        "h1Size": "90px",
+        "h1Weight": "400",
+        "h1Color": "rgb(23, 23, 29)"
+      },
+      "mobile": {
+        "title": "Hack Club \u2014 Where teens make cool stuff.",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(23, 23, 29)",
+        "font": "phantomSans, \"phantomSans Fallback\", system-ui, sans-serif, system-ui, sans-serif",
+        "h1": "Where teens\nmake cool stuff.",
+        "h1Font": "zarathustra, \"zarathustra Fallback\", Georgia, serif, Georgia, serif",
+        "h1Size": "52px",
+        "h1Weight": "400",
+        "h1Color": "rgb(23, 23, 29)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/hack-club-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/hack-club-mobile.png"
+    }
+  },
+  {
+    "slug": "socratica",
+    "url": "https://socratica.info/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://socratica.info/",
+    "title": "Socratica",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Socratica",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "h1": "Socratica",
+        "h1Font": "\"Tiempos Headline\", serif",
+        "h1Size": "24px",
+        "h1Weight": "300",
+        "h1Color": "rgb(0, 0, 0)"
+      },
+      "mobile": {
+        "title": "Socratica",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "h1": "Socratica",
+        "h1Font": "\"Tiempos Headline\", serif",
+        "h1Size": "24px",
+        "h1Weight": "300",
+        "h1Color": "rgb(0, 0, 0)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/socratica-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/socratica-mobile.png"
+    }
+  },
+  {
+    "slug": "sfpc",
+    "url": "https://sfpc.io/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://sfpc.io/",
+    "title": "SFPC | School for Poetic Computation",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "SFPC | School for Poetic Computation",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "\"Source Sans Pro\", sans-serif",
+        "h1": null,
+        "h1Font": null,
+        "h1Size": null,
+        "h1Weight": null,
+        "h1Color": null
+      },
+      "mobile": {
+        "title": "SFPC | School for Poetic Computation",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "\"Source Sans Pro\", sans-serif",
+        "h1": null,
+        "h1Font": null,
+        "h1Size": null,
+        "h1Weight": null,
+        "h1Color": null
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/sfpc-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/sfpc-mobile.png"
+    }
+  },
+  {
+    "slug": "oscafrica",
+    "url": "https://oscafrica.org/",
+    "ok": false,
+    "status": 402,
+    "final_url": "https://oscafrica.org/",
+    "title": "Deployment Paused",
+    "error": "status=402 bytes=11702",
+    "styles": {
+      "desktop": {
+        "title": "Deployment Paused",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)",
+        "font": "\"sf pro text\", \"sf pro icons\", \"helvetica neue\", helvetica, arial, sans-serif",
+        "h1": null,
+        "h1Font": null,
+        "h1Size": null,
+        "h1Weight": null,
+        "h1Color": null
+      },
+      "mobile": {
+        "title": "Deployment Paused",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)",
+        "font": "\"sf pro text\", \"sf pro icons\", \"helvetica neue\", helvetica, arial, sans-serif",
+        "h1": null,
+        "h1Font": null,
+        "h1Size": null,
+        "h1Weight": null,
+        "h1Color": null
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/oscafrica-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/oscafrica-mobile.png"
+    }
+  },
+  {
+    "slug": "reactdevske",
+    "url": "https://reactdevske.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://reactdevske.com/",
+    "title": "Reactjs Developer Community in Kenya",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Reactjs Developer Community in Kenya",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(10, 10, 10)",
+        "font": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+        "h1": "React Developer Community Kenya",
+        "h1Font": "Montserrat, sans-serif",
+        "h1Size": "40px",
+        "h1Weight": "700",
+        "h1Color": "rgb(255, 255, 255)"
+      },
+      "mobile": {
+        "title": "Reactjs Developer Community in Kenya",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(10, 10, 10)",
+        "font": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+        "h1": "React Developer Community Kenya",
+        "h1Font": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+        "h1Size": "24px",
+        "h1Weight": "500",
+        "h1Color": "rgb(255, 255, 255)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/reactdevske-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/reactdevske-mobile.png"
+    }
+  },
+  {
+    "slug": "frontend-mu",
+    "url": "https://frontend.mu/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://coders.mu/",
+    "title": "Home \u00b7 coders.mu",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Home \u00b7 coders.mu",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "h1": "Frontend|\nCoders\nMauritius",
+        "h1Font": "Fraunces, \"Instrument Serif\", Georgia, \"Times New Roman\", serif",
+        "h1Size": "97px",
+        "h1Weight": "400",
+        "h1Color": "rgb(0, 0, 0)"
+      },
+      "mobile": {
+        "title": "Home \u00b7 coders.mu",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "Inter, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+        "h1": "Frontend|\nCoders\nMauritius",
+        "h1Font": "Fraunces, \"Instrument Serif\", Georgia, \"Times New Roman\", serif",
+        "h1Size": "52px",
+        "h1Weight": "400",
+        "h1Color": "rgb(0, 0, 0)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/frontend-mu-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/frontend-mu-mobile.png"
+    }
+  },
+  {
+    "slug": "write-the-docs",
+    "url": "https://www.writethedocs.org/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://www.writethedocs.org/",
+    "title": "A global community of people who care about documentation \u2014 Write the Docs",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "A global community of people who care about documentation \u2014 Write the Docs",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgb(255, 255, 255)",
+        "color": "rgb(74, 74, 74)",
+        "font": "\"Nunito Sans\", sans-serif",
+        "h1": "A global community of people who care about documentation",
+        "h1Font": "\"Nunito Sans\", sans-serif",
+        "h1Size": "38px",
+        "h1Weight": "700",
+        "h1Color": "rgb(255, 255, 255)"
+      },
+      "mobile": {
+        "title": "A global community of people who care about documentation \u2014 Write the Docs",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgb(255, 255, 255)",
+        "color": "rgb(74, 74, 74)",
+        "font": "\"Nunito Sans\", sans-serif",
+        "h1": "A global community of people who care about documentation",
+        "h1Font": "\"Nunito Sans\", sans-serif",
+        "h1Size": "28px",
+        "h1Weight": "700",
+        "h1Color": "rgb(255, 255, 255)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/write-the-docs-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/write-the-docs-mobile.png"
+    }
+  },
+  {
+    "slug": "django-girls",
+    "url": "https://djangogirls.org/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://djangogirls.org/en/",
+    "title": "Django Girls - start your journey with programming",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Django Girls - start your journey with programming",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "Ergonomique",
+        "h1": "We inspire women to fall in love with programming.",
+        "h1Font": "KGDropsofJupiter",
+        "h1Size": "48px",
+        "h1Weight": "300",
+        "h1Color": "rgb(255, 255, 255)"
+      },
+      "mobile": {
+        "title": "Django Girls - start your journey with programming",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "Ergonomique",
+        "h1": "We inspire women to fall in love with programming.",
+        "h1Font": "KGDropsofJupiter",
+        "h1Size": "30px",
+        "h1Weight": "300",
+        "h1Color": "rgb(255, 255, 255)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/django-girls-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/django-girls-mobile.png"
+    }
+  },
+  {
+    "slug": "processing-foundation",
+    "url": "https://processingfoundation.org/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://processingfoundation.org/",
+    "title": "Processing Foundation",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Processing Foundation",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "Executive, sans-serif",
+        "h1": null,
+        "h1Font": null,
+        "h1Size": null,
+        "h1Weight": null,
+        "h1Color": null
+      },
+      "mobile": {
+        "title": "Processing Foundation",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "Executive, sans-serif",
+        "h1": null,
+        "h1Font": null,
+        "h1Size": null,
+        "h1Weight": null,
+        "h1Color": null
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/processing-foundation-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/processing-foundation-mobile.png"
+    }
+  },
+  {
+    "slug": "luma-claude-community",
+    "url": "https://lu.ma/claudecommunity",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://luma.com/claudecommunity",
+    "title": "Claude Community Events \u00b7 Events Calendar",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Claude Community Events \u00b7 Events Calendar",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgb(239, 227, 223)",
+        "color": "rgb(21, 21, 21)",
+        "font": "-apple-system, BlinkMacSystemFont, Inter, Roboto, \"Segoe UI\", \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Noto Color Emoji\"",
+        "h1": "Claude Community Events",
+        "h1Font": "-apple-system, BlinkMacSystemFont, Inter, Roboto, \"Segoe UI\", \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Noto Color Emoji\"",
+        "h1Size": "36px",
+        "h1Weight": "600",
+        "h1Color": "rgb(21, 21, 21)"
+      },
+      "mobile": {
+        "title": "Claude Community Events \u00b7 Events Calendar",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgb(248, 248, 248)",
+        "color": "rgb(21, 21, 21)",
+        "font": "-apple-system, BlinkMacSystemFont, Inter, Roboto, \"Segoe UI\", \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Noto Color Emoji\"",
+        "h1": "Claude Community Events",
+        "h1Font": "-apple-system, BlinkMacSystemFont, Inter, Roboto, \"Segoe UI\", \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Noto Color Emoji\"",
+        "h1Size": "24px",
+        "h1Weight": "600",
+        "h1Color": "rgb(21, 21, 21)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/luma-claude-community-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/luma-claude-community-mobile.png"
+    }
+  },
+  {
+    "slug": "nairobi-js",
+    "url": "https://nairobijs.github.io/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://nairobijs.github.io/",
+    "title": "Nairobi JavaScript Community | Homepage",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Nairobi JavaScript Community | Homepage",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(127, 140, 141)",
+        "font": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1": null,
+        "h1Font": null,
+        "h1Size": null,
+        "h1Weight": null,
+        "h1Color": null
+      },
+      "mobile": {
+        "title": "Nairobi JavaScript Community | Homepage",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(127, 140, 141)",
+        "font": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1": null,
+        "h1Font": null,
+        "h1Size": null,
+        "h1Weight": null,
+        "h1Color": null
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/nairobi-js-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/nairobi-js-mobile.png"
+    }
+  },
+  {
+    "slug": "ixda",
+    "url": "https://www.ixda.org/",
+    "ok": false,
+    "status": 403,
+    "final_url": "https://ixda.org/",
+    "title": null,
+    "error": "Error: Page.evaluate: Execution context was destroyed, most likely because of a navigation",
+    "styles": {},
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/ixda-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/ixda-mobile.png"
+    }
+  },
+  {
+    "slug": "ladies-that-ux",
+    "url": "https://ladiesthatux.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://ladiesthatux.com/",
+    "title": "Ladies that UX",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Ladies that UX",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgb(0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "Barlow, sans-serif",
+        "h1": "Global Channels",
+        "h1Font": "\"Barlow Semi Condensed\", sans-serif",
+        "h1Size": "38.4px",
+        "h1Weight": "700",
+        "h1Color": "rgb(0, 0, 0)"
+      },
+      "mobile": {
+        "title": "Ladies that UX",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgb(0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "Barlow, sans-serif",
+        "h1": "Global Channels",
+        "h1Font": "\"Barlow Semi Condensed\", sans-serif",
+        "h1Size": "38.4px",
+        "h1Weight": "700",
+        "h1Color": "rgb(0, 0, 0)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/ladies-that-ux-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/ladies-that-ux-mobile.png"
+    }
+  },
+  {
+    "slug": "r-ladies",
+    "url": "https://rladies.org/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://rladies.org/",
+    "title": "- RLadies+ Global",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "- RLadies+ Global",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgb(237, 237, 244)",
+        "color": "rgb(47, 47, 48)",
+        "font": "Poppins, sans-serif",
+        "h1": "Promoting Gender Diversity in the R Community",
+        "h1Font": "Poppins, sans-serif",
+        "h1Size": "60px",
+        "h1Weight": "500",
+        "h1Color": "rgb(47, 47, 48)"
+      },
+      "mobile": {
+        "title": "- RLadies+ Global",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgb(237, 237, 244)",
+        "color": "rgb(47, 47, 48)",
+        "font": "Poppins, sans-serif",
+        "h1": "Promoting Gender Diversity in the R Community",
+        "h1Font": "Poppins, sans-serif",
+        "h1Size": "36px",
+        "h1Weight": "500",
+        "h1Color": "rgb(47, 47, 48)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/r-ladies-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/r-ladies-mobile.png"
+    }
+  },
+  {
+    "slug": "dataviz-society",
+    "url": "https://www.datavisualizationsociety.org/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://datavisualizationsociety.org/",
+    "title": "Data Visualization Society \u2013 Where Data Meets Creativity",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Data Visualization Society \u2013 Where Data Meets Creativity",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgba(17, 33, 13, 0.698)",
+        "font": "\"Proxima Nova\", system-ui, sans-serif",
+        "h1": "Where Data Meets Creativity",
+        "h1Font": "\"Proxima Nova\", system-ui, sans-serif",
+        "h1Size": "44px",
+        "h1Weight": "700",
+        "h1Color": "rgb(255, 255, 255)"
+      },
+      "mobile": {
+        "title": "Data Visualization Society \u2013 Where Data Meets Creativity",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgba(17, 33, 13, 0.698)",
+        "font": "\"Proxima Nova\", system-ui, sans-serif",
+        "h1": "Where Data Meets Creativity",
+        "h1Font": "\"Proxima Nova\", system-ui, sans-serif",
+        "h1Size": "31.6px",
+        "h1Weight": "700",
+        "h1Color": "rgb(255, 255, 255)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/dataviz-society-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/dataviz-society-mobile.png"
+    }
+  },
+  {
+    "slug": "typographics",
+    "url": "https://typographics.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://2027.typographics.com/",
+    "title": "Typographics 2027 \u2013 A design festival for people who use type",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Typographics 2027 \u2013 A design festival for people who use type",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "\"Times New Roman\"",
+        "h1": "Typographics 2027",
+        "h1Font": "\"Times New Roman\"",
+        "h1Size": "32px",
+        "h1Weight": "700",
+        "h1Color": "rgb(0, 0, 0)"
+      },
+      "mobile": {
+        "title": "Typographics 2027 \u2013 A design festival for people who use type",
+        "bg": "rgba(0, 0, 0, 0)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "\"Times New Roman\"",
+        "h1": "Typographics 2027",
+        "h1Font": "\"Times New Roman\"",
+        "h1Size": "32px",
+        "h1Weight": "700",
+        "h1Color": "rgb(0, 0, 0)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/typographics-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/typographics-mobile.png"
+    }
+  },
+  {
+    "slug": "south-park-commons",
+    "url": "https://www.southparkcommons.com/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://www.southparkcommons.com/",
+    "title": "South Park Commons",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "South Park Commons",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(41, 53, 50)",
+        "font": "Atlasgrotesk, sans-serif",
+        "h1": "South Park Commons\nhelps you go from -1 to 0",
+        "h1Font": "\"Hb Hue Beta\", Georgia, sans-serif",
+        "h1Size": "70px",
+        "h1Weight": "300",
+        "h1Color": "rgb(41, 53, 50)"
+      },
+      "mobile": {
+        "title": "South Park Commons",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(41, 53, 50)",
+        "font": "Atlasgrotesk, sans-serif",
+        "h1": "South Park Commons helps you go from -1 to 0",
+        "h1Font": "\"Hb Hue Beta\", Georgia, sans-serif",
+        "h1Size": "36px",
+        "h1Weight": "300",
+        "h1Color": "rgb(41, 53, 50)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/south-park-commons-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/south-park-commons-mobile.png"
+    }
+  },
+  {
+    "slug": "buildspace",
+    "url": "https://www.buildspace.so/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://buildspace.so/",
+    "title": "buildspace",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "buildspace",
+        "bg": "rgb(0, 0, 0)",
+        "htmlBg": "rgb(0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "sans-serif",
+        "h1": "hi. this was buildspace.",
+        "h1Font": "Manrope, \"Manrope Placeholder\", sans-serif",
+        "h1Size": "64px",
+        "h1Weight": "800",
+        "h1Color": "rgb(255, 255, 255)"
+      },
+      "mobile": {
+        "title": "buildspace",
+        "bg": "rgb(0, 0, 0)",
+        "htmlBg": "rgb(0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "sans-serif",
+        "h1": "hi. this was buildspace.",
+        "h1Font": "Manrope, \"Manrope Placeholder\", sans-serif",
+        "h1Size": "40px",
+        "h1Weight": "800",
+        "h1Color": "rgb(255, 255, 255)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/buildspace-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/buildspace-mobile.png"
+    }
+  },
+  {
+    "slug": "p5js-community",
+    "url": "https://p5js.org/community/",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://p5js.org/community/",
+    "title": "Community",
+    "error": null,
+    "styles": {
+      "desktop": {
+        "title": "Community",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "\"National Park\", sans-serif",
+        "h1": "Community",
+        "h1Font": "\"National Park\", sans-serif",
+        "h1Size": "56px",
+        "h1Weight": "400",
+        "h1Color": "rgb(0, 0, 0)"
+      },
+      "mobile": {
+        "title": "Community",
+        "bg": "rgb(255, 255, 255)",
+        "htmlBg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "font": "\"National Park\", sans-serif",
+        "h1": "Community",
+        "h1Font": "\"National Park\", sans-serif",
+        "h1Size": "40px",
+        "h1Weight": "400",
+        "h1Color": "rgb(0, 0, 0)"
+      }
+    },
+    "files": {
+      "desktop": "/workspace/claude-kenya-ui/inspiration/community/p5js-community-desktop.png",
+      "mobile": "/workspace/claude-kenya-ui/inspiration/community/p5js-community-mobile.png"
+    }
+  }
+]
