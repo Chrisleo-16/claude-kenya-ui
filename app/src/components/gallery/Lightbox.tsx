@@ -37,13 +37,13 @@ export function PhotoWall({ photos }: { photos: Photo[] }) {
           </li>
         ))}
       </ul>
-      <dialog ref={ref} onClose={() => setIndex(null)} aria-label="Photo viewer" className="m-auto max-h-[92vh] w-[min(1100px,94vw)] overflow-visible bg-transparent p-0 backdrop:bg-ink/85 backdrop:backdrop-blur-sm">
+      <dialog ref={ref} onClose={() => setIndex(null)} aria-label="Photo viewer" className="m-auto max-h-[92vh] w-[min(1100px,94vw)] overflow-visible bg-transparent p-0 backdrop:bg-night/85 backdrop:backdrop-blur-sm">
         {current && (
           <figure className="relative">
-            <div className="kanga-frame overflow-hidden rounded-sm bg-ink p-0">
+            <div className="kanga-frame overflow-hidden rounded-sm bg-night p-0">
               <Image src={current.src!} alt={current.alt} width={current.width} height={current.height} sizes="94vw" className="max-h-[78vh] w-full object-contain" />
             </div>
-            <figcaption className="mt-3 flex items-center justify-between gap-4 text-paper-card">
+            <figcaption className="mt-3 flex items-center justify-between gap-4 text-on-dark">
               <span className="text-sm">{current.alt}</span>
               <span className="font-mono text-xs text-on-dark-muted">{(index ?? 0) + 1} / {photos.length}</span>
             </figcaption>

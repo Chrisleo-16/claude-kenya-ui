@@ -64,7 +64,7 @@ export function SeasonPoster() {
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-10">
         <Link href="/" aria-label="Claude Community Kenya, home" className="rounded-full"><LogoMark size={40} /></Link>
         <p className="hidden text-[12px] font-medium uppercase text-ink sm:block">The 2026 season</p>
-        <button type="button" onClick={openMenu} aria-label="Open the site menu" className="grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-ink/5">
+        <button type="button" onClick={openMenu} aria-label="Open the site menu" className="grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-night/5">
           <svg viewBox="0 0 28 14" className="w-7" aria-hidden="true"><path d="M2 3h24M8 11h18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
         </button>
       </div>
@@ -76,7 +76,7 @@ export function SeasonPoster() {
       <div className="mt-10 overflow-x-auto max-md:snap-x max-md:snap-mandatory sm:mt-14 md:overflow-hidden cck-rail" tabIndex={0} aria-label="Photos from the season">
         <ul data-strip className="flex gap-1.5 max-md:w-max md:w-[106%]">
           {strip.map(({ photo, wide }) => (
-            <li key={photo.id} className={`relative shrink-0 overflow-hidden bg-ink max-md:snap-center ${wide ? "h-[clamp(300px,36vw,540px)] max-md:w-[86vw] md:flex-[3.1]" : "h-[clamp(300px,36vw,540px)] max-md:w-[46vw] md:flex-1"}`}>
+            <li key={photo.id} className={`relative shrink-0 overflow-hidden bg-night max-md:snap-center ${wide ? "h-[clamp(300px,36vw,540px)] max-md:w-[86vw] md:flex-[3.1]" : "h-[clamp(300px,36vw,540px)] max-md:w-[46vw] md:flex-1"}`}>
               <Image data-strip-img src={photo.src as string} alt={photo.alt} fill sizes={wide ? "(min-width: 768px) 40vw, 86vw" : "(min-width: 768px) 14vw, 46vw"} className={`object-cover ${wide ? "" : "grayscale contrast-[1.08]"}`} />
               <span className="absolute bottom-3 left-3 bg-paper-card/90 px-2 py-1 text-[11px] font-medium uppercase text-ink">{photo.caption}</span>
             </li>

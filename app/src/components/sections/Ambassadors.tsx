@@ -36,15 +36,15 @@ export function Ambassadors({ team }: { team: TeamMember[] }) {
 }
 
 function PortraitPlaceholder({ city }: { city: City }) {
-  const bg = city === "Mombasa" ? "bg-ink" : "bg-clay";
+  const bg = city === "Mombasa" ? "bg-night" : "bg-clay";
   return (
     <div role="img" aria-label={`Portrait of the ${city} host, coming soon`} className={`absolute inset-0 ${bg}`}>
       <div aria-hidden="true" className="beads-field absolute inset-0 opacity-30" />
-      <svg aria-hidden="true" viewBox="0 0 100 125" className="absolute inset-x-0 bottom-0 w-full text-paper-card/25">
+      <svg aria-hidden="true" viewBox="0 0 100 125" className="absolute inset-x-0 bottom-0 w-full text-on-dark/25">
         <circle cx="50" cy="52" r="20" fill="currentColor" />
         <path d="M10 125c4-28 20-40 40-40s36 12 40 40z" fill="currentColor" />
       </svg>
-      <span className="absolute left-4 top-4 font-display text-4xl text-paper-card">{city}</span>
+      <span className="absolute left-4 top-4 font-display text-4xl text-on-dark">{city}</span>
       <div aria-hidden="true" className="kanga-strip absolute inset-x-0 bottom-0 h-2" />
     </div>
   );

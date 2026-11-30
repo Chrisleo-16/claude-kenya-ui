@@ -14,20 +14,20 @@ const cols = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative isolate overflow-hidden bg-ink text-on-dark-soft">
+    <footer className="relative isolate overflow-hidden bg-claude-black text-on-dark-soft">
       <BeadBand tone="dark" />
-      <ContourField className="absolute inset-0 -z-10 h-full w-full" stroke="var(--clay-light)" strokeOpacity={0.12} rings={22} />
+      <ContourField className="absolute inset-0 -z-10 h-full w-full" stroke="var(--clay-light)" strokeOpacity={0.08} rings={22} />
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-20 sm:px-8">
-        <div className="grid gap-12 border-b border-dark-border pb-16 lg:grid-cols-[1.2fr_1fr]">
+        <div className="grid gap-12 border-b border-white/12 pb-16 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <div className="flex items-end gap-4">
-              <p className="font-display text-6xl leading-none text-on-dark sm:text-8xl">See you soon.</p>
+              <p className="cck-poster text-[clamp(64px,9vw,150px)] text-on-dark">See you<br />soon.</p>
               <ClawdFigure kind="flag" onDark className="mb-1 w-20 shrink-0 sm:w-28" />
             </div>
             <p className="mt-5 max-w-md text-lg text-on-dark-muted">The room is always open, and the next meetup is never far away.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={site.links.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full bg-clay-light px-6 font-semibold text-ink hover:bg-paper-card">Join on WhatsApp<span className="sr-only"> (opens in a new tab)</span></a>
-              <a href={site.links.discord} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full border border-on-dark-faint px-6 font-semibold text-on-dark hover:bg-white/10">Join Discord<span className="sr-only"> (opens in a new tab)</span></a>
+              <a href={site.links.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-1.5 rounded-full bg-claude-orange px-6 font-medium text-claude-black transition-colors hover:bg-paper-card">Join on WhatsApp <span aria-hidden="true" className="cck-arrow">›</span><span className="sr-only"> (opens in a new tab)</span></a>
+              <a href={site.links.discord} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center rounded-full border border-on-dark-faint/60 px-6 font-medium text-on-dark transition-colors hover:border-on-dark hover:bg-white/10">Join Discord<span className="sr-only"> (opens in a new tab)</span></a>
             </div>
           </div>
           <div className="relative hidden lg:block">
@@ -42,10 +42,10 @@ export function SiteFooter() {
           </div>
           {cols.map((c) => (
             <nav key={c.title} aria-label={c.title}>
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.22em] text-clay-light">{c.title}</h2>
+              <h2 className="border-b border-white/12 pb-3 text-[12px] font-medium uppercase text-on-dark">{c.title}</h2>
               <ul className="mt-4 space-y-2.5 text-[15px]">
                 {c.links.map((l) => (
-                  <li key={l.href}><Link href={l.href} className="text-on-dark-soft hover:text-on-dark hover:underline hover:underline-offset-4">{l.label}</Link></li>
+                  <li key={l.href}><Link href={l.href} className="group inline-flex items-center gap-1 text-on-dark-muted transition-colors hover:text-claude-orange">{l.label}</Link></li>
                 ))}
               </ul>
             </nav>
@@ -53,11 +53,11 @@ export function SiteFooter() {
           <Newsletter />
         </div>
 
-        <div className="flex flex-col gap-6 border-t border-dark-border pt-8 lg:flex-row lg:items-start lg:justify-between">
+        <div className="flex flex-col gap-6 border-t border-white/12 pt-8 lg:flex-row lg:items-start lg:justify-between">
           <p className="max-w-3xl text-xs leading-relaxed text-on-dark-faint">{site.disclaimer}</p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <ul className="flex flex-wrap gap-2 text-sm">
             {[["WhatsApp", site.links.whatsapp], ["Discord", site.links.discord], ["X", site.links.twitter], ["LinkedIn", site.links.linkedin], ["Instagram", site.links.instagram]].map(([l, h]) => (
-              <li key={l}><a href={h} target="_blank" rel="noopener noreferrer" className="text-on-dark-muted hover:text-on-dark">{l}<span className="sr-only"> (opens in a new tab)</span></a></li>
+              <li key={l}><a href={h} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center rounded-full border border-white/15 px-3.5 text-[13px] text-on-dark-muted transition-colors hover:border-claude-orange hover:text-claude-orange">{l}<span className="sr-only"> (opens in a new tab)</span></a></li>
             ))}
           </ul>
         </div>

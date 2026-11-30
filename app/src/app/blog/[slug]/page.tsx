@@ -45,8 +45,8 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           <div className="prose-cck">
             {body.map((b, i) => {
               if (b.type === "h2") return <h2 key={i}>{b.text}</h2>;
-              if (b.type === "quote") return <KangaPlate key={i} proverb={b.text ?? ""} translation={post.author.name} className="my-10" />;
-              if (b.type === "code") return <pre key={i} className="my-6 overflow-x-auto rounded-2xl bg-ink p-5 font-mono text-sm leading-relaxed text-on-dark"><code>{b.text}</code></pre>;
+              if (b.type === "quote") return <KangaPlate key={i} quote={b.text ?? ""} attribution={post.author.name} className="my-10" />;
+              if (b.type === "code") return <pre key={i} className="my-6 overflow-x-auto rounded-2xl bg-night p-5 font-mono text-sm leading-relaxed text-on-dark"><code>{b.text}</code></pre>;
               if (b.type === "list") return <ul key={i}>{b.items?.map((it) => <li key={it}>{it}</li>)}</ul>;
               return <p key={i}>{b.text}</p>;
             })}

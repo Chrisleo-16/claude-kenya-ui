@@ -19,7 +19,7 @@ function Card({ m }: { m: Moment }) {
   return (
     <li className="w-[16.5rem] shrink-0 snap-center sm:w-[18.5rem]">
       <Link href={m.href} className="cck-tilt group block rounded-[1.4rem] border border-sand-2 bg-paper-card p-2.5 shadow-[var(--shadow-card)]">
-        <div className="relative aspect-[3/4] overflow-hidden rounded-[1rem] bg-ink">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-[1rem] bg-night">
           {m.photo?.src ? (
             <Image src={m.photo.src} alt={m.photo.alt} fill sizes="300px" className="object-cover transition-transform duration-700 [transition-timing-function:var(--ease-reveal)] group-hover:scale-105" />
           ) : (

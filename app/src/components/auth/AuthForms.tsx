@@ -15,6 +15,7 @@ import { isEmail, useFormSubmit } from "@/components/forms/useFormSubmit";
 import { signIn, submitForm } from "@/lib/api";
 import { toast } from "@/components/states/Toast";
 import { cn } from "@/lib/format";
+import { ClaudeThinking } from "@/components/ui/ClaudeThinking";
 
 const inputClass = {
   label: "text-[13px] font-medium text-ink",
@@ -79,10 +80,24 @@ function PasswordField({ label, name, value, onChange, error, autoComplete, mete
   );
 }
 
-function Submit({ pending, children }: { pending: boolean; children: ReactNode }) {
+/**
+ * HeroUI submit button. While submitting it swaps the default spinner for ClaudeThinking and
+ * shows a plain-English progress label. Both labels share one grid cell, so the width never moves.
+ */
+function Submit({ pending, children, loadingLabel }: { pending: boolean; children: ReactNode; loadingLabel: string }) {
   return (
-    <Button type="submit" isLoading={pending} radius="full" className="h-12 w-full bg-ink text-[13px] font-medium uppercase text-paper-card data-[hover=true]:bg-clay-dark data-[hover=true]:opacity-100">
-      {children}
+    <Button
+      type="submit"
+      isLoading={pending}
+      spinner={<ClaudeThinking label={loadingLabel} showLabel={false} />}
+      radius="full"
+      aria-busy={pending || undefined}
+      className="h-12 w-full bg-ink text-[13px] font-medium text-paper-card data-[hover=true]:bg-clay-dark data-[hover=true]:opacity-100 data-[loading=true]:opacity-100 data-[disabled=true]:opacity-100"
+    >
+      <span className="grid">
+        <span className={cn("col-start-1 row-start-1 uppercase", pending && "invisible")}>{children}</span>
+        <span aria-hidden="true" className={cn("cck-think-label col-start-1 row-start-1 text-[14px] font-normal normal-case text-paper-card", !pending && "invisible")}>{loadingLabel}</span>
+      </span>
     </Button>
   );
 }
@@ -122,7 +137,7 @@ export function LoginForm() {
         <Checkbox isSelected={v.remember} onValueChange={(c) => setV({ ...v, remember: c })} size="sm" classNames={{ label: "text-sm text-ink-soft", wrapper: "after:bg-clay before:border-sand-2" }}>Keep me signed in</Checkbox>
         <HeroLink as={Link} href="/forgot-password" className="text-sm font-medium text-clay" underline="hover">Forgot password?</HeroLink>
       </div>
-      <Submit pending={pending}>Sign in</Submit>
+      <Submit pending={pending} loadingLabel="Signing in...">Sign in</Submit>
     </form></FormCard>
   );
 }
@@ -156,7 +171,7 @@ export function SignupForm() {
         </Checkbox>
         {errors.agree && <p className="mt-1.5 text-[13px] font-medium text-error" role="alert">{errors.agree}</p>}
       </div>
-      <Submit pending={pending}>Create my account</Submit>
+      <Submit pending={pending} loadingLabel="Creating your account...">Create my account</Submit>
     </form></FormCard>
   );
 }
@@ -168,7 +183,7 @@ export function ForgotForm() {
   return (
     <FormCard><form noValidate onSubmit={(e) => { e.preventDefault(); run({ email }); }} className="space-y-5">
       <Field label="Email" name="email" type="email" autoComplete="email" value={email} onChange={(t) => setEmail(t)} error={errors.email} hint="We will send a link to reset your password." />
-      <Submit pending={pending}>Send reset link</Submit>
+      <Submit pending={pending} loadingLabel="Sending your link...">Send reset link</Submit>
     </form></FormCard>
   );
 }
@@ -187,7 +202,7 @@ export function ResetForm() {
     <FormCard><form noValidate onSubmit={(e) => { e.preventDefault(); run(v); }} className="space-y-5">
       <PasswordField meter label="New password" name="password" autoComplete="new-password" value={v.password} onChange={(p) => setV({ ...v, password: p })} error={errors.password} />
       <PasswordField label="Confirm new password" name="confirm" autoComplete="new-password" value={v.confirm} onChange={(p) => setV({ ...v, confirm: p })} error={errors.confirm} />
-      <Submit pending={pending}>Update password</Submit>
+      <Submit pending={pending} loadingLabel="Updating your password...">Update password</Submit>
     </form></FormCard>
   );
 }
@@ -229,7 +244,7 @@ export function VerifyForm() {
           classNames={{ segmentWrapper: "gap-2", segment: "h-14 w-12 rounded-xl border-[1.5px] border-sand-2 bg-paper text-2xl font-medium text-ink data-[active=true]:border-clay data-[active=true]:ring-4 data-[active=true]:ring-clay/15", errorMessage: "text-[13px] font-medium text-error" }}
         />
       </div>
-      <Submit pending={pending}>Confirm my email</Submit>
+      <Submit pending={pending} loadingLabel="Checking your code...">Confirm my email</Submit>
       <Divider className="bg-sand-2" />
       <p className="text-center text-sm text-ink-soft">
         {wait > 0 ? <>You can resend the code in {wait} seconds.</> : <button type="button" className="font-medium text-clay underline underline-offset-4" onClick={() => { setWait(30); toast({ tone: "info", title: "Code sent", text: "Check your inbox and spam folder." }); }}>Resend the code</button>}

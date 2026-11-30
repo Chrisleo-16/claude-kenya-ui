@@ -1,11 +1,12 @@
 /**
- * HeroUI (v2, MIT) theme in Claude Community Kenya brand tokens. Only the light theme is used,
- * and no HeroUI default blue survives: primary is clay, focus is clay, surfaces are paper.
+ * HeroUI (v2, MIT) theme in Claude Community Kenya brand tokens. Dark (Claude-style warm
+ * charcoal) is the default; light is available through the theme toggle. No HeroUI default
+ * blue survives: primary is clay, focus is clay, surfaces are paper or charcoal.
  */
 import { heroui } from "@heroui/theme";
 
 export default heroui({
-  defaultTheme: "light",
+  defaultTheme: "dark",
   layout: {
     radius: { small: "10px", medium: "14px", large: "24px" },
     borderWidth: { small: "1px", medium: "1.5px", large: "2px" },
@@ -37,6 +38,33 @@ export default heroui({
         success: { DEFAULT: "#3f6b3a", foreground: "#fbf7f0" },
         warning: { DEFAULT: "#d97757", foreground: "#141413" },
         danger: { DEFAULT: "#a03024", foreground: "#fbf7f0" },
+      },
+    },
+    dark: {
+      colors: {
+        background: "#262624",
+        foreground: "#faf9f5",
+        divider: "rgba(222,220,209,0.15)",
+        focus: "#d97757",
+        overlay: "#141413",
+        content1: { DEFAULT: "#30302e", foreground: "#faf9f5" },
+        content2: { DEFAULT: "#262624", foreground: "#faf9f5" },
+        content3: { DEFAULT: "#1f1e1d", foreground: "#faf9f5" },
+        content4: { DEFAULT: "#3d3d3a", foreground: "#faf9f5" },
+        default: {
+          50: "#1f1e1d", 100: "#262624", 200: "#30302e", 300: "#3d3d3a", 400: "#4a4a46",
+          500: "#9c9a92", 600: "#a9a79e", 700: "#c2c0b6", 800: "#e3e1d8", 900: "#faf9f5",
+          DEFAULT: "#3d3d3a", foreground: "#faf9f5",
+        },
+        primary: {
+          50: "#3b1a0e", 100: "#572615", 200: "#73331c", 300: "#8f4023", 400: "#c96442",
+          500: "#d97757", 600: "#e6906f", 700: "#efbca5", 800: "#f6dccf", 900: "#fbf1ec",
+          DEFAULT: "#d97757", foreground: "#141413",
+        },
+        secondary: { DEFAULT: "#faf9f5", foreground: "#141413" },
+        success: { DEFAULT: "#7fa776", foreground: "#141413" },
+        warning: { DEFAULT: "#d97757", foreground: "#141413" },
+        danger: { DEFAULT: "#e5877c", foreground: "#141413" },
       },
     },
   },

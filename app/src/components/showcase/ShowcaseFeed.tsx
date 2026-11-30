@@ -5,6 +5,7 @@ import type { ShowcaseCategory, ShowcasePost } from "@/data/types";
 import { fetchShowcase } from "@/lib/api";
 import { useErrorModal } from "@/components/states/ErrorModalProvider";
 import { SkeletonGrid } from "@/components/states/Loaders";
+import { ClaudeThinking } from "@/components/ui/ClaudeThinking";
 import { cn, formatDate } from "@/lib/format";
 
 const cats: ("All" | ShowcaseCategory)[] = ["All", "Projects", "Demos", "Tools", "Prompts", "Workflows", "MCP servers"];
@@ -60,7 +61,7 @@ export function ShowcaseFeed() {
           </div>
         ) : posts === null ? (
           <>
-            <p className="sr-only">Loading the showcase</p>
+            <ClaudeThinking label="Loading projects..." className="mb-6" />
             <SkeletonGrid count={6} media={false} />
           </>
         ) : list.length === 0 ? (

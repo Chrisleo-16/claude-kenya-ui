@@ -22,7 +22,7 @@ export default async function SeasonPage({ params }: PageProps<"/season/[slug]">
   const [first, ...restWords] = season.title.split(" ");
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-ink text-on-dark">
+      <section className="relative isolate overflow-hidden bg-night text-on-dark">
         <Contours className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[1100px]" stroke="rgba(230,144,111,0.22)" />
         <BeadRing size={520} className="pointer-events-none absolute -bottom-52 -left-40 -z-10 opacity-15" />
         <Container className="grid gap-12 pb-20 pt-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">

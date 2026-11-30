@@ -5,7 +5,7 @@
  * - BeadBand: a band of beaded triangles and diamonds
  * - Contours: Mount Kenya style contour lines for depth
  * - KenyaMap: the country outline with city pins
- * - KangaPlate: a kanga-bordered proverb plate
+ * - KangaPlate: a kanga-bordered quote plate (blog pull quotes only)
  */
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/format";
@@ -141,13 +141,13 @@ export function KenyaMap({
   );
 }
 
-export function KangaPlate({ proverb, translation, className }: { proverb: string; translation: string; className?: string }) {
+export function KangaPlate({ quote, attribution, className }: { quote: string; attribution: string; className?: string }) {
   return (
     <figure className={cn("kanga-frame rounded-sm bg-paper-card shadow-[var(--shadow-lift)]", className)}>
       <div className="px-8 py-10 text-center sm:px-14 sm:py-14">
-        <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-clay">Proverb</p>
-        <blockquote className="mt-5 font-display text-3xl leading-tight text-ink sm:text-[2.6rem]">{proverb}</blockquote>
-        <figcaption className="mt-4 text-base text-ink-soft">{translation}</figcaption>
+        <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-clay">From the post</p>
+        <blockquote className="mt-5 font-display text-3xl leading-tight text-ink sm:text-[2.6rem]">{quote}</blockquote>
+        <figcaption className="mt-4 text-base text-ink-soft">{attribution}</figcaption>
       </div>
     </figure>
   );

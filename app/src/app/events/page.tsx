@@ -22,7 +22,7 @@ export default async function EventsPage() {
 
       <section aria-labelledby="upcoming" className="pb-10">
         <Container>
-          <div className="relative isolate overflow-hidden rounded-[2rem] bg-ink px-7 py-10 text-on-dark sm:px-12">
+          <div className="relative isolate overflow-hidden rounded-[2rem] bg-night px-7 py-10 text-on-dark sm:px-12">
             <BeadRing size={420} className="pointer-events-none absolute -right-24 -top-24 -z-10 opacity-20" />
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-clay-light">Upcoming</p>
             {upcoming.length ? (

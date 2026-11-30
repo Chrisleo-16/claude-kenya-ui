@@ -43,16 +43,21 @@ export function StatsStrip({ stats }: { stats: StatItem[] }) {
   }, []);
 
   return (
-    <section aria-label="The community in numbers" className="border-y border-sand-2 bg-paper-card">
-      <div ref={root} className="mx-auto grid max-w-7xl grid-cols-2 divide-sand-2 px-5 sm:px-8 lg:grid-cols-4 lg:divide-x">
-        {stats.map((s) => (
-          <div key={s.label} className="py-9 lg:px-8 lg:first:pl-0">
-            <p className="cck-poster text-[clamp(64px,8vw,132px)] text-ink tabular-nums">
-              <span data-count={s.value}>{s.value}</span>
-              {s.suffix && <span className="text-clay">{s.suffix}</span>}
+    <section aria-label="The community in numbers" className="cck-grain-dark relative overflow-hidden bg-claude-black text-on-dark">
+      {/* Figma Config touch: halftone field, bracketed cells, big numbers, small mono-free labels. */}
+      <div aria-hidden="true" className="cck-halftone pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]" />
+      <div ref={root} className="relative mx-auto grid max-w-7xl grid-cols-2 gap-3 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-4">
+        {stats.map((s, i) => (
+          <div key={s.label} className="cck-brackets group p-5 text-on-dark transition-colors duration-300 hover:text-claude-orange sm:p-7">
+            <p className="flex items-center gap-2 text-[11px] font-medium uppercase text-on-dark-faint">
+              <span aria-hidden="true" className="size-1.5 bg-claude-orange" />0{i + 1}
             </p>
-            <p className="mt-3 text-[15px] font-medium text-ink-soft">{s.label}</p>
-            <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">{s.source}</p>
+            <p className="cck-poster mt-5 text-[clamp(72px,9vw,150px)] tabular-nums">
+              <span data-count={s.value}>{s.value}</span>
+              {s.suffix && <span className="text-claude-orange">{s.suffix}</span>}
+            </p>
+            <p className="mt-4 text-[15px] font-medium text-on-dark">{s.label}</p>
+            <p className="mt-1 text-[12px] text-on-dark-faint">{s.source}</p>
           </div>
         ))}
       </div>

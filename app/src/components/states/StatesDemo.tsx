@@ -2,12 +2,15 @@
 
 import { useState } from "react";
 import { useErrorModal } from "./ErrorModalProvider";
-import { BeadSpinner, KikoiProgress, PageSkeleton, SkeletonCard, SkeletonText } from "./Loaders";
+import { KikoiProgress, PageSkeleton, SkeletonCard, SkeletonText } from "./Loaders";
 import { ErrorScreen } from "./ErrorScreen";
 import { toast } from "./Toast";
 import { errorCopy, type ErrorKind } from "@/lib/errors";
 import { TimeBadge } from "@/components/member/TimeBadge";
 import { cn } from "@/lib/format";
+import { Button } from "@heroui/button";
+import { ClaudeStar, ClaudeThinking } from "@/components/ui/ClaudeThinking";
+import { SubmitButton } from "@/components/forms/Fields";
 
 const kinds = Object.keys(errorCopy) as ErrorKind[];
 const skeletons = ["grid", "article", "list", "form", "dashboard"] as const;
@@ -17,6 +20,7 @@ export function StatesDemo() {
   const { show } = useErrorModal();
   const [sk, setSk] = useState<(typeof skeletons)[number]>("grid");
   const [screen, setScreen] = useState<ErrorKind>("not-found");
+  const [busy, setBusy] = useState(true);
   return (
     <div className="space-y-16">
       <Block title="Splash intro" lead="Plays once per browser session. Reduced motion gets a short fade.">
@@ -29,12 +33,29 @@ export function StatesDemo() {
         </div>
       </Block>
 
-      <Block title="Spinners and progress">
-        <div className="flex flex-wrap items-center gap-10 rounded-[1.5rem] bg-paper-card p-8">
-          <BeadSpinner size={28} /><BeadSpinner size={44} /><BeadSpinner size={64} />
-          <div className="rounded-2xl bg-ink p-5"><BeadSpinner size={44} tone="dark" /></div>
-          <KikoiProgress className="w-64" />
+      <Block title="ClaudeThinking" lead="The one loader used everywhere: route loading screens, form submits, submission panels and HeroUI buttons. Reduced motion keeps only a gentle fade.">
+        <div data-loader-demo className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid min-h-36 place-items-center rounded-[1.25rem] border border-sand-2 bg-paper-card p-6"><ClaudeThinking /></div>
+          <div className="grid min-h-36 place-items-center rounded-[1.25rem] border border-sand-2 bg-paper-card p-6"><ClaudeThinking label="Loading the season..." /></div>
+          <div className="grid min-h-36 place-items-center rounded-[1.25rem] border border-sand-2 bg-paper-card p-6"><span role="status" aria-label="Loading" className="inline-flex"><ClaudeStar /></span></div>
+          <div className="grid min-h-36 place-items-center rounded-[1.25rem] bg-night p-6 text-on-dark-soft"><ClaudeThinking label="Thinking..." tone="inherit" /></div>
         </div>
+        <div data-loader-buttons className="mt-4 grid gap-4 rounded-[1.25rem] border border-sand-2 bg-paper-card p-6 md:grid-cols-[1fr_1fr_auto] md:items-center">
+          <Button
+            isLoading={busy}
+            spinner={<ClaudeThinking label="Signing in..." showLabel={false} />}
+            radius="full"
+            className="h-12 w-full bg-ink text-[13px] font-medium text-paper-card data-[loading=true]:opacity-100 data-[disabled=true]:opacity-100"
+          >
+            <span className="grid">
+              <span className={cn("col-start-1 row-start-1 uppercase", busy && "invisible")}>Sign in</span>
+              <span aria-hidden="true" className={cn("cck-think-label col-start-1 row-start-1 text-[14px] font-normal text-paper-card", !busy && "invisible")}>Signing in...</span>
+            </span>
+          </Button>
+          <form onSubmit={(e) => e.preventDefault()}><SubmitButton pending={busy} pendingLabel="Sending your idea...">Send my talk idea</SubmitButton></form>
+          <button type="button" onClick={() => setBusy((b) => !b)} className="h-10 rounded-full border border-ink/25 px-4 text-sm font-medium text-ink hover:bg-paper-alt">{busy ? "Stop loading" : "Start loading"}</button>
+        </div>
+        <div className="mt-4 rounded-[1.25rem] bg-paper-card p-6"><KikoiProgress className="w-full max-w-md" /></div>
       </Block>
 
       <Block title="Skeletons" lead="Every route has a loading.tsx built from these.">

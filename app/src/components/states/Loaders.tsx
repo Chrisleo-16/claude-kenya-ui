@@ -3,34 +3,8 @@
  * All motion stops under prefers-reduced-motion (see globals.css).
  */
 import { cn } from "@/lib/format";
+import { ClaudeThinking } from "@/components/ui/ClaudeThinking";
 
-const RING = ["var(--clay)", "var(--ink)", "var(--clay-light)", "var(--sand-2)", "var(--clay-dark)", "var(--ink-faint)"];
-
-/** Beadwork-ring spinner: twelve beads that pulse in turn while the ring turns. */
-export function BeadSpinner({ size = 40, label = "Loading", className, tone = "light" }: { size?: number; label?: string; className?: string; tone?: "light" | "dark" }) {
-  const beads = Array.from({ length: 12 }, (_, i) => i);
-  return (
-    <span role="status" className={cn("inline-flex items-center gap-3", className)}>
-      <svg viewBox="0 0 48 48" width={size} height={size} className="bead-spinner" aria-hidden="true">
-        {beads.map((i) => {
-          const a = (i / 12) * Math.PI * 2;
-          return (
-            <circle
-              key={i}
-              cx={(24 + Math.cos(a) * 18).toFixed(2)}
-              cy={(24 + Math.sin(a) * 18).toFixed(2)}
-              r={i % 3 === 0 ? 3.6 : 2.8}
-              fill={tone === "dark" && RING[i % RING.length] === "var(--ink)" ? "var(--paper-card)" : RING[i % RING.length]}
-              style={{ animationDelay: `${i * 90}ms` }}
-            />
-          );
-        })}
-        <circle cx="24" cy="24" r="5" fill="var(--clay)" />
-      </svg>
-      <span className="sr-only">{label}</span>
-    </span>
-  );
-}
 
 /** Kikoi-stripe progress bar for long waits. */
 export function KikoiProgress({ className, label = "Loading" }: { className?: string; label?: string }) {
@@ -86,10 +60,7 @@ export function PageSkeleton({ variant = "grid", title = "Loading" }: { variant?
     <div className="min-h-[70vh]" aria-busy="true">
       <div className="relative overflow-hidden border-b border-sand-2/60 bg-paper-alt">
         <div className="mx-auto max-w-7xl px-5 pb-14 pt-16 sm:px-8">
-          <div className="flex items-center gap-4">
-            <BeadSpinner size={34} label={title} />
-            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-ink-muted">Tafadhali subiri · One moment</span>
-          </div>
+          <ClaudeThinking label={title === "Loading" ? "Loading..." : title} />
           <Skeleton className="mt-8 h-12 w-full max-w-xl" />
           <Skeleton className="mt-4 h-5 w-full max-w-md" />
         </div>

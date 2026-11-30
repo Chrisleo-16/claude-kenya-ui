@@ -5,9 +5,14 @@ import { Container } from "@/components/ui/Primitives";
 
 export const metadata: Metadata = { title: "Loading and error states", robots: { index: false } };
 
-/** Dev-only gallery of every loader and modal. Hidden in production unless CCK_SHOW_STATES=1 at build time. */
+/**
+ * Dev-only gallery of every loader and modal. Hidden in production unless CCK_SHOW_STATES=1 at
+ * build time, or the build is the protected review project (claude-kenya-ui-preview on Vercel).
+ */
+const reviewBuild = (process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "").startsWith("claude-kenya-ui-preview");
+
 export default function StatesPage() {
-  if (process.env.NODE_ENV === "production" && process.env.CCK_SHOW_STATES !== "1") notFound();
+  if (process.env.NODE_ENV === "production" && process.env.CCK_SHOW_STATES !== "1" && !reviewBuild) notFound();
   return (
     <Container className="py-16">
       <p className="font-mono text-xs uppercase tracking-[0.22em] text-clay">Development only</p>

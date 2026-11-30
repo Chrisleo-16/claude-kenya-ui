@@ -2,7 +2,7 @@
 
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/format";
-import { BeadSpinner } from "@/components/states/Loaders";
+import { ClaudeThinking } from "@/components/ui/ClaudeThinking";
 
 const inputCls =
   "w-full rounded-xl border-[1.5px] border-sand-2 bg-paper px-4 text-[15.5px] text-ink placeholder:text-ink-faint transition-[border-color,box-shadow,background-color] hover:border-ink-faint focus:border-clay focus:bg-paper-card focus:outline-none focus:ring-4 focus:ring-clay/15 aria-[invalid=true]:border-error aria-[invalid=true]:ring-error/10";
@@ -135,29 +135,28 @@ export function ChoiceCards({
   );
 }
 
-/** Always looks enabled and inviting. While sending, it shows a bead spinner and is disabled. */
-export function SubmitButton({ children, pending, className }: { children: ReactNode; pending?: boolean; className?: string }) {
+/**
+ * Always looks enabled and inviting. While sending, it shows ClaudeThinking with a progress label
+ * and is disabled. The idle and pending contents share one grid cell, so the width stays steady.
+ */
+export function SubmitButton({ children, pending, pendingLabel = "Sending...", className }: { children: ReactNode; pending?: boolean; pendingLabel?: string; className?: string }) {
   return (
     <button
       type="submit"
       disabled={pending}
       aria-busy={pending || undefined}
       className={cn(
-        "group inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-clay px-7 text-base font-semibold text-paper-card shadow-[0_14px_30px_-14px_rgba(168,78,45,0.9)] transition-[background-color,transform,box-shadow] hover:-translate-y-0.5 hover:bg-clay-dark hover:shadow-[0_18px_36px_-14px_rgba(143,64,35,0.95)] active:translate-y-0 disabled:translate-y-0 disabled:cursor-wait disabled:bg-clay-dark",
+        "group inline-flex h-13 w-full items-center justify-center rounded-full bg-clay px-7 text-base font-semibold text-paper-card shadow-[0_14px_30px_-14px_rgba(168,78,45,0.9)] transition-[background-color,transform,box-shadow] hover:-translate-y-0.5 hover:bg-clay-dark hover:shadow-[0_18px_36px_-14px_rgba(143,64,35,0.95)] active:translate-y-0 disabled:translate-y-0 disabled:cursor-wait disabled:bg-ink",
         className,
       )}
     >
-      {pending ? (
-        <>
-          <BeadSpinner size={22} tone="dark" label="Sending" />
-          Sending
-        </>
-      ) : (
-        <>
+      <span className="grid place-items-center">
+        <span className={cn("col-start-1 row-start-1 inline-flex items-center gap-2.5", pending && "invisible")}>
           {children}
           <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
-        </>
-      )}
+        </span>
+        {pending && <ClaudeThinking label={pendingLabel} tone="inherit" className="col-start-1 row-start-1 text-paper-card" />}
+      </span>
     </button>
   );
 }

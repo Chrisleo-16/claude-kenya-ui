@@ -47,7 +47,7 @@ export function SearchPalette({ items }: { items: SearchItem[] }) {
       open={open}
       onOpenChange={setOpen}
       label="Search Claude Community Kenya"
-      overlayClassName="fixed inset-0 z-[300] bg-ink/45 backdrop-blur-[2px]"
+      overlayClassName="fixed inset-0 z-[300] bg-night/45 backdrop-blur-[2px]"
       contentClassName="fixed left-1/2 top-[12vh] z-[301] w-[min(94vw,40rem)] -translate-x-1/2 overflow-hidden rounded-[1.5rem] border border-sand-2 bg-paper-card shadow-[0_40px_80px_-30px_rgba(35,32,27,0.6)] animate-rise"
     >
       <div className="kikoi h-1.5" aria-hidden="true" />

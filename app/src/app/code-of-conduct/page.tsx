@@ -19,7 +19,7 @@ export default function CodeOfConductPage() {
               <h2 className="text-3xl text-ink">Expected behaviour</h2>
               <ul className="mt-5 space-y-3">{expected.map((e) => <li key={e} className="flex gap-3 text-ink-soft"><span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-clay" />{e}</li>)}</ul>
             </div>
-            <div className="rounded-[1.75rem] bg-ink p-8 text-on-dark">
+            <div className="rounded-[1.75rem] bg-night p-8 text-on-dark">
               <h2 className="text-3xl text-on-dark">Unacceptable behaviour</h2>
               <ul className="mt-5 space-y-3">{unacceptable.map((e) => <li key={e} className="flex gap-3 text-on-dark-soft"><span aria-hidden="true" className="mt-2 size-2 shrink-0 rotate-45 bg-clay-light" />{e}</li>)}</ul>
             </div>

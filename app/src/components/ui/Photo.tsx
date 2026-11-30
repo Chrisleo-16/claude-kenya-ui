@@ -26,7 +26,7 @@ export function Photo({
     tone === "clay"
       ? "bg-clay text-paper-card"
       : tone === "ink"
-        ? "bg-ink text-on-dark-soft"
+        ? "bg-night text-on-dark-soft"
         : "placeholder-weave text-ink-soft";
   return (
     <div role="img" aria-label={`${photo.alt} (photo coming soon)`} className={cn(className?.includes("absolute") ? "" : "relative", "isolate overflow-hidden", toneCls, className)}>

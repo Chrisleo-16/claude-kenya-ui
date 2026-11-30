@@ -10,6 +10,7 @@ import { site } from "@/data/site";
 import { SearchPalette } from "@/components/layout/SearchPalette";
 import { buildSearchIndex } from "@/lib/search-index";
 import { Toaster } from "@/components/states/Toast";
+import { THEME_PREPAINT_SCRIPT } from "@/lib/theme";
 
 
 export const metadata: Metadata = {
@@ -20,12 +21,13 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.name, locale: "en_KE", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#a84e2d" };
+export const viewport: Viewport = { themeColor: "#262624", colorScheme: "dark light" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-KE" suppressHydrationWarning className={fontVariables}>
+    <html lang="en-KE" suppressHydrationWarning className={`${fontVariables} dark`} style={{ colorScheme: "dark" }}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_PREPAINT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: SPLASH_PREPAINT_SCRIPT }} />
       </head>
       <body className="min-h-dvh">

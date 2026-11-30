@@ -24,10 +24,10 @@ export function AuthShell({ title, lead, children, photo, quote, footer }: { tit
             <p className="mt-8 text-center text-xs text-ink-muted">By continuing you agree to the <Link href="/code-of-conduct" className="underline underline-offset-2">Code of Conduct</Link> and <Link href="/privacy" className="underline underline-offset-2">Privacy notice</Link>.</p>
           </div>
         </div>
-        <div className="cck-grain relative order-1 h-56 overflow-hidden bg-ink sm:h-72 lg:order-2 lg:h-auto">
+        <div className="cck-grain relative order-1 h-56 overflow-hidden bg-night sm:h-72 lg:order-2 lg:h-auto">
           <Image src={photo.src as string} alt={photo.alt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink/85 to-transparent" />
-          <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-6 text-paper-card sm:inset-x-10 sm:bottom-10">
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-night/85 to-transparent" />
+          <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-6 text-on-dark sm:inset-x-10 sm:bottom-10">
             <p className="cck-poster max-w-md text-[clamp(30px,3.6vw,56px)]">{quote}</p>
             <div className="hidden shrink-0 items-center gap-3 bg-paper-card px-3 py-2 text-ink sm:flex">
               <span className="block w-12"><KenyaFlag /></span>

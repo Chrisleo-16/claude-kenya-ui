@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CtaBand, PageHero } from "@/components/sections/Shared";
 import { TeamGrid } from "@/components/sections/TeamGrid";
-import { BeadRing, KangaPlate } from "@/components/patterns/Patterns";
+import { BeadRing } from "@/components/patterns/Patterns";
 import { Photo } from "@/components/ui/Photo";
 import { Container, Eyebrow, SectionHeader } from "@/components/ui/Primitives";
 import { getEvents, getTeam } from "@/lib/repository";
@@ -52,7 +52,7 @@ export default async function AboutPage() {
         </Container>
       </section>
 
-      <section className="relative isolate overflow-hidden bg-ink py-24 text-on-dark">
+      <section className="relative isolate overflow-hidden bg-night py-24 text-on-dark">
         <BeadRing size={700} className="pointer-events-none absolute -left-60 -top-40 -z-10 opacity-[0.08]" />
         <Container>
           <SectionHeader tone="dark" eyebrow="Our values" title="What we stand for" />
@@ -104,7 +104,7 @@ export default async function AboutPage() {
             </ul>
             <p className="mt-4 text-sm text-ink-muted">Anthropic, via the Claude Community Ambassadors program, and the venues that open their doors to us.</p>
           </div>
-          <KangaPlate proverb="Kidole kimoja hakivunji chawa." translation="One finger cannot crush a louse. We build better together." />
+          <Photo photo={media.presenting} className="aspect-[4/3] rounded-[1.75rem]" sizes="(min-width: 1024px) 45vw, 100vw" />
         </Container>
       </section>
       <CtaBand />

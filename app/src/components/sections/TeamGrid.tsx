@@ -11,11 +11,11 @@ export function TeamGrid({ team }: { team: TeamMember[] }) {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {lead && (
-        <article className="relative overflow-hidden rounded-[1.75rem] bg-ink text-on-dark shadow-[var(--shadow-lift)] sm:col-span-2 sm:row-span-2">
+        <article className="relative overflow-hidden rounded-[1.75rem] bg-night text-on-dark shadow-[var(--shadow-lift)] sm:col-span-2 sm:row-span-2">
           <div className="grid h-full sm:grid-rows-[1fr_auto]">
             <div className="relative min-h-80">
               <Photo photo={peterPortrait} className="absolute inset-0" sizes="(min-width: 1024px) 50vw, 100vw" />
-              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent" />
+              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night to-transparent" />
             </div>
             <div className="relative p-7 sm:p-9">
               <Chip tone="clay">{lead.role}</Chip>

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumb, CtaBand } from "@/components/sections/Shared";
 import { Container, Eyebrow } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
-import { BeadRing, KangaPlate } from "@/components/patterns/Patterns";
+import { BeadRing } from "@/components/patterns/Patterns";
 import { Photo } from "@/components/ui/Photo";
 import { getImpactLab, getImpactLabs } from "@/lib/repository";
 import { media } from "@/data/media";
@@ -41,7 +41,7 @@ export default async function ImpactLabPage({ params }: PageProps<"/impact-lab/[
           </div>
         </Container>
       </section>
-      <section className="bg-ink py-16 text-on-dark">
+      <section className="bg-night py-16 text-on-dark">
         <Container>
           <dl className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
             {lab.stats.map((s) => (
@@ -71,8 +71,7 @@ export default async function ImpactLabPage({ params }: PageProps<"/impact-lab/[
           <div className="mt-16 grid gap-10 lg:grid-cols-2 lg:items-center">
             <Photo photo={media.laptops} className="aspect-[4/3] rounded-[1.75rem]" sizes="(min-width: 1024px) 45vw, 100vw" />
             <div>
-              <KangaPlate proverb="Hurry has no blessing." translation="A Kenyan proverb. Ship, then sleep." />
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-3">
                 <ButtonLink href={`/events/${lab.eventSlug}`} arrow>See the event</ButtonLink>
                 <ButtonLink href="/projects" variant="secondary">Browse projects</ButtonLink>
               </div>

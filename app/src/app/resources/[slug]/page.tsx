@@ -22,7 +22,7 @@ export default async function GuidePage({ params }: PageProps<"/resources/[slug]
   const next = guides[idx + 1];
   return (
     <>
-      <header className="relative isolate overflow-hidden bg-ink text-on-dark">
+      <header className="relative isolate overflow-hidden bg-night text-on-dark">
         <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-16 -z-10 font-display text-[18rem] leading-none text-clay opacity-25 sm:text-[26rem]">{guide.number}</span>
         <Container className="pb-16 pt-10">
           <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-[0.18em] text-on-dark-muted"><Link href="/resources" className="hover:text-clay-light">Learn</Link> / <span aria-current="page" className="text-on-dark">{guide.title}</span></nav>
@@ -44,7 +44,7 @@ export default async function GuidePage({ params }: PageProps<"/resources/[slug]
             <section key={s.heading} id={`s-${i}`} className="scroll-mt-24">
               <h2>{s.heading}</h2>
               {s.body.map((p, j) => <p key={j}>{p}</p>)}
-              {s.code && <pre className="my-6 overflow-x-auto rounded-2xl bg-ink p-5 font-mono text-sm leading-relaxed text-on-dark"><code>{s.code}</code></pre>}
+              {s.code && <pre className="my-6 overflow-x-auto rounded-2xl bg-night p-5 font-mono text-sm leading-relaxed text-on-dark"><code>{s.code}</code></pre>}
             </section>
           ))}
           {next && (

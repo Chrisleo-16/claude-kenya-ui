@@ -1,33 +1,25 @@
 "use client";
 
 /**
- * Manifesto: Fraunces lines rise one by one (0.07 s line stagger, reveal ease), three words
- * turn Claude orange as you scroll, and a "Welcome" signature draws itself.
- * Reduced motion: the finished state, in place, with no scrub.
+ * Manifesto, in the touch of the Lando Norris site: a dark, grainy field with faint contour
+ * lines, a small round badge, centred all-caps poster lines whose words light up one by one as
+ * you scroll (three of them turn Claude orange), small black and white photos that drift at the
+ * edges, and a "Welcome" signature that draws itself. Reduced motion: everything lit, in place.
  */
 import { useLayoutEffect, useRef } from "react";
-import { motion, EASE, DUR, STAGGER, SCRUB, MQ } from "@/lib/motion";
-import { Container, Eyebrow } from "@/components/ui/Primitives";
+import Image from "next/image";
+import { motion, EASE, DUR, SCRUB, MQ } from "@/lib/motion";
+import { media } from "@/data/media";
+import { ContourField } from "./ContourField";
 
-const LINES: { text: string; hot?: string }[] = [
-  { text: "We are not a fan club." },
-  { text: "We are the people in Kenya", },
-  { text: "who build with Claude,", hot: "build" },
-  { text: "ship it on a weeknight,", hot: "ship" },
-  { text: "and teach the person beside us.", hot: "teach" },
+const LINES = ["We are not a fan club.", "We are the people in Kenya", "who *build* with Claude,", "*ship* it on a weeknight,", "and *teach* the person beside us."];
+
+const floats = [
+  { p: media.micQuestion, cls: "left-[3%] top-[14%] w-[150px] rotate-[-3deg]", speed: -60 },
+  { p: media.presenting, cls: "right-[4%] top-[8%] w-[130px] rotate-[2deg]", speed: -110 },
+  { p: media.laptops, cls: "left-[6%] bottom-[10%] w-[170px] rotate-[2deg]", speed: -40 },
+  { p: media.founderTalk, cls: "right-[3%] bottom-[16%] w-[160px] rotate-[-2deg]", speed: -90 },
 ];
-
-function Line({ text, hot }: { text: string; hot?: string }) {
-  if (!hot) return <>{text}</>;
-  const [a, b] = text.split(hot);
-  return (
-    <>
-      {a}
-      <span data-hot className="text-claude-orange">{hot}</span>
-      {b}
-    </>
-  );
-}
 
 export function Manifesto() {
   const root = useRef<HTMLElement>(null);
@@ -38,64 +30,75 @@ export function Manifesto() {
     const { gsap } = motion();
     const mm = gsap.matchMedia();
     mm.add(MQ.full, () => {
-      gsap.from(el.querySelectorAll("[data-line] > span"), {
-        yPercent: 110,
-        duration: DUR.reveal,
-        ease: EASE.reveal,
-        stagger: STAGGER.line,
-        scrollTrigger: { trigger: el, start: SCRUB.start, once: true },
+      const words = el.querySelectorAll("[data-w]");
+      gsap.fromTo(words, { opacity: 0.16 }, {
+        opacity: 1, ease: "none", stagger: 0.12,
+        scrollTrigger: { trigger: el.querySelector("[data-lines]"), start: "top 75%", end: "bottom 45%", scrub: SCRUB.scrub },
       });
-      gsap.fromTo(
-        el.querySelectorAll("[data-hot]"),
-        { color: "#fbf7f0" },
-        { color: "#d97757", ease: "none", stagger: 0.5, scrollTrigger: { trigger: el, start: "top 60%", end: "bottom 70%", scrub: SCRUB.scrub } },
-      );
+      gsap.fromTo(el.querySelectorAll("[data-hot]"), { color: "#fbf7f0" }, {
+        color: "#d97757", ease: "none", stagger: 0.4,
+        scrollTrigger: { trigger: el.querySelector("[data-lines]"), start: "top 55%", end: "bottom 45%", scrub: SCRUB.scrub },
+      });
       const sig = el.querySelector<SVGTextElement>("[data-sig]");
       if (sig) {
-        gsap.fromTo(sig, { strokeDashoffset: 900, fillOpacity: 0 }, {
+        gsap.fromTo(sig, { strokeDashoffset: 1100, fillOpacity: 0 }, {
           strokeDashoffset: 0, fillOpacity: 1, duration: DUR.cover * 1.6, ease: EASE.editorial,
-          scrollTrigger: { trigger: sig, start: "top 85%", once: true },
+          scrollTrigger: { trigger: sig, start: "top 88%", once: true },
         });
       }
     });
-    mm.add(MQ.reduced, () => {
-      gsap.set(el.querySelectorAll("[data-hot]"), { color: "#d97757" });
+    mm.add(MQ.desktop, () => {
+      el.querySelectorAll<HTMLElement>("[data-float]").forEach((f) => {
+        gsap.fromTo(f, { y: 0 }, { y: Number(f.dataset.float), ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: SCRUB.scrub } });
+      });
     });
     return () => mm.revert();
   }, []);
 
   return (
-    <section ref={root} aria-labelledby="manifesto-title" className="relative isolate overflow-hidden bg-ink py-28 text-on-dark sm:py-40">
-      <Container>
-        <Eyebrow tone="light">Why we exist</Eyebrow>
+    <section ref={root} aria-labelledby="manifesto-title" className="cck-grain-dark relative isolate overflow-hidden bg-claude-black py-28 text-on-dark sm:py-40">
+      <ContourField className="pointer-events-none absolute inset-0 !z-0 h-full w-full" stroke="var(--on-dark)" strokeOpacity={0.07} rings={18} />
+
+      {floats.map(({ p, cls, speed }) => (
+        <figure key={p.id} data-float={speed} data-ticket-avoid aria-hidden="true" className={`pointer-events-none absolute !z-0 hidden xl:block ${cls}`}>
+          <div className="relative aspect-[4/5] overflow-hidden">
+            <Image src={p.src as string} alt="" fill sizes="170px" className="object-cover grayscale contrast-[1.1]" />
+          </div>
+          <figcaption className="mt-2 text-[10px] font-medium uppercase text-on-dark-faint">{p.caption}</figcaption>
+        </figure>
+      ))}
+
+      <div className="mx-auto max-w-6xl px-5 text-center sm:px-8">
+        <div className="mx-auto grid size-20 place-items-center rounded-full border border-on-dark-faint/60 text-[10px] font-medium uppercase leading-tight text-on-dark-muted">
+          <span>Since<br />Jan 2026</span>
+        </div>
+        <p className="mt-6 text-[11px] font-medium uppercase text-on-dark-muted">Why we exist</p>
         <h2 id="manifesto-title" className="sr-only">Our manifesto</h2>
-        <p className="mt-8 font-display text-[clamp(36px,6.2vw,104px)] leading-[0.98] tracking-[-0.03em]">
-          {LINES.map((l) => (
-            <span key={l.text} data-line className="block overflow-hidden pb-[0.08em]">
-              <span className="block">
-                <Line {...l} />
-              </span>
+        <p data-lines className="cck-poster mt-8 text-[clamp(38px,5.4vw,86px)] leading-[0.94]">
+          {LINES.map((line) => (
+            <span key={line} className="block">
+              {line.split(" ").map((w, i) => {
+                const hot = w.startsWith("*");
+                const word = w.replace(/\*/g, "");
+                return (
+                  <span key={i}>
+                    <span data-w className={hot ? "" : undefined}>{hot ? <span data-hot className="text-claude-orange">{word}</span> : word}</span>{" "}
+                  </span>
+                );
+              })}
             </span>
           ))}
         </p>
-        <div className="mt-14 flex flex-wrap items-end justify-between gap-6">
-          <svg viewBox="0 0 640 170" className="h-auto w-[min(70vw,420px)]" role="img" aria-label="Welcome, signed by the organisers">
-            <text
-              data-sig
-              x="6"
-              y="128"
-              fill="#d97757"
-              stroke="#d97757"
-              strokeWidth="1.4"
-              strokeDasharray="900"
-              style={{ fontFamily: "var(--font-family-base), system-ui, sans-serif", fontWeight: 500, fontSize: 150, letterSpacing: "-4px" }}
-            >
+        <div className="mt-16 flex flex-col items-center gap-4">
+          <svg viewBox="0 0 640 170" className="h-auto w-[min(76vw,380px)]" role="img" aria-label="Welcome, signed by the organisers">
+            <text data-sig x="320" y="126" textAnchor="middle" fill="#d97757" stroke="#d97757" strokeWidth="1.4" strokeDasharray="1100"
+              style={{ fontFamily: "var(--font-family-base), system-ui, sans-serif", fontWeight: 500, fontSize: 150, letterSpacing: "-4px" }}>
               Welcome
             </text>
           </svg>
           <p className="max-w-sm text-[15px] leading-relaxed text-on-dark-muted">It is the first word you will hear at every meetup, in every city.</p>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

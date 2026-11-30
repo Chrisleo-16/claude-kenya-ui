@@ -14,6 +14,7 @@ import { cn } from "@/lib/format";
 import { Wordmark } from "./Logo";
 import { KikoiRule } from "@/components/patterns/Patterns";
 import { openSearch } from "./SearchPalette";
+import { ThemeToggle } from "./ThemeToggle";
 
 const SearchIcon = ({ className }: { className: string }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
@@ -124,6 +125,9 @@ export function SiteHeader() {
               </button>
             </NavbarItem>
             <NavbarItem className="hidden sm:flex">
+              <ThemeToggle />
+            </NavbarItem>
+            <NavbarItem className="hidden sm:flex">
               {signedIn ? (
                 <Link href="/dashboard" className="inline-flex h-10 items-center gap-2 rounded-full border border-sand-2 bg-paper-card pl-1.5 pr-4 text-sm font-semibold text-ink hover:border-clay">
                   <span className="grid size-7 place-items-center rounded-full bg-clay text-xs text-paper-card">WM</span>
@@ -162,6 +166,9 @@ export function SiteHeader() {
               <a href={site.links.whatsapp} target="_blank" rel="noopener noreferrer" className="flex h-12 w-full items-center justify-center rounded-full bg-clay font-semibold text-paper-card">
                 Join on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
               </a>
+            </NavbarMenuItem>
+            <NavbarMenuItem className="mx-auto flex w-full max-w-7xl justify-center pt-3">
+              <ThemeToggle withLabel />
             </NavbarMenuItem>
           </NavbarMenu>
         </Navbar>

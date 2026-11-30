@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { JoinForm } from "@/components/forms/JoinForm";
 import { Container, Eyebrow, SectionHeader } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
-import { BeadRing, KangaPlate, KenyaMap } from "@/components/patterns/Patterns";
+import { BeadRing, KenyaMap } from "@/components/patterns/Patterns";
 import { Photo } from "@/components/ui/Photo";
 import { media } from "@/data/media";
 import { site } from "@/data/site";
@@ -45,7 +45,7 @@ export default function JoinPage() {
           <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_320px]">
             <ul className="grid gap-5 md:grid-cols-3">
               {cities.map((c, i) => (
-                <li key={c.name} className={`flex flex-col rounded-[1.75rem] p-7 ${i === 0 ? "bg-ink text-on-dark" : "border border-sand-2/80 bg-paper-card"}`}>
+                <li key={c.name} className={`flex flex-col rounded-[1.75rem] p-7 ${i === 0 ? "bg-night text-on-dark" : "border border-sand-2/80 bg-paper-card"}`}>
                   <p className={`font-display text-5xl ${i === 0 ? "text-clay-light" : "text-clay"}`}>{c.name}</p>
                   <p className={`mt-4 flex-1 ${i === 0 ? "text-on-dark-soft" : "text-ink-soft"}`}>{c.note}</p>
                   <ButtonLink href={c.href} external={c.href.startsWith("http")} variant={i === 0 ? "light" : "secondary"} className="mt-6 self-start">{c.cta}</ButtonLink>
@@ -63,7 +63,18 @@ export default function JoinPage() {
             <Eyebrow>Get on the list</Eyebrow>
             <h2 className="mt-4 text-5xl text-ink">Tell us a little about you</h2>
             <p className="mt-4 text-lg text-ink-soft">So we can invite you to the right events. Not in one of our cities? Choose &ldquo;Somewhere else&rdquo; to request a chapter.</p>
-            <KangaPlate className="mt-10" proverb="Asiyefunzwa na mamaye hufunzwa na ulimwengu." translation="Whoever is not taught at home is taught by the world. We would rather teach you here." />
+            <ol className="mt-10 divide-y divide-sand-2 border-y border-sand-2">
+              {[
+                ["01", "We add you to the invite list for your city."],
+                ["02", "Meetup invites go out on WhatsApp and Luma first."],
+                ["03", "Every event is free, and you can leave the list at any time."],
+              ].map(([n, t]) => (
+                <li key={n} className="flex gap-5 py-4 text-[15.5px] text-ink">
+                  <span className="text-[13px] font-medium text-clay">{n}</span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ol>
           </div>
           <JoinForm />
         </Container>

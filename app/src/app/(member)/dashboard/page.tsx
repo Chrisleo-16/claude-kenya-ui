@@ -55,7 +55,7 @@ export default async function DashboardPage() {
         </section>
 
         <div className="space-y-6">
-          <section aria-labelledby="lab-h" className="relative isolate overflow-hidden rounded-[1.75rem] bg-ink p-7 text-on-dark sm:p-9">
+          <section aria-labelledby="lab-h" className="relative isolate overflow-hidden rounded-[1.75rem] bg-night p-7 text-on-dark sm:p-9">
             <BeadRing size={420} className="pointer-events-none absolute -right-24 -top-28 -z-10 opacity-25" />
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-clay-light">Impact Lab</span>

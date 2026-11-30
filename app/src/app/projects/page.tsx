@@ -18,7 +18,7 @@ export default async function ProjectsPage() {
         <Container>
           <ul className="grid gap-5 md:grid-cols-2">
             {projects.map((p, i) => (
-              <li key={p.id} className={cn("group relative overflow-hidden rounded-[1.75rem] border p-7 shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] sm:p-9", i === 0 ? "border-ink bg-ink text-on-dark md:col-span-2 md:grid md:grid-cols-[1fr_auto] md:items-end md:gap-10" : "border-sand-2/80 bg-paper-card")}>
+              <li key={p.id} className={cn("group relative overflow-hidden rounded-[1.75rem] border p-7 shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] sm:p-9", i === 0 ? "border-night bg-night text-on-dark md:col-span-2 md:grid md:grid-cols-[1fr_auto] md:items-end md:gap-10" : "border-sand-2/80 bg-paper-card")}>
                 <div>
                   <div className="flex items-center gap-3">
                     <Chip tone={p.status === "Live" ? "clay" : i === 0 ? "ink" : "outline"}>{p.status}</Chip>

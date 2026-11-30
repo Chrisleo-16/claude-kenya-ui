@@ -37,7 +37,7 @@ export function ShowcaseSubmitForm() {
       </FormCard>
       <FormCard title="What you built" step="2">
         <ChoiceCards legend="Category" name="category" options={categories} value={v.category} onChange={(c) => setV({ ...v, category: c as string })} />
-        <TextField label="Title" name="title" value={v.title} onChange={set("title")} placeholder="For example: Shamba Shauri, crop advice over SMS" error={errors.title} />
+        <TextField label="Title" name="title" value={v.title} onChange={set("title")} placeholder="For example: Crop advice over SMS" error={errors.title} />
         <TextArea label="Summary" name="summary" rows={4} value={v.summary} onChange={set("summary")} placeholder="What does it do, who is it for, and how did Claude help?" error={errors.summary} />
         <TextField label="Link" name="link" type="url" optional value={v.link} onChange={set("link")} placeholder="https://github.com/..." error={errors.link} hint="A repository, demo video or live site." />
         {/* TODO(r2): screenshot upload with a presigned R2 PUT URL */}

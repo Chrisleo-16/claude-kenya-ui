@@ -86,14 +86,14 @@ Copy is plain English throughout. There is no Kiswahili copy; only proper place 
 
 UI components: the navbar and the events calendar use HeroUI v2 (MIT; `@heroui/navbar`, `@heroui/calendar`), themed with the brand tokens in `src/app/hero.ts` and loaded through `@plugin "./hero.ts"` in `globals.css`. HeroUI v3, the current major, has no Navbar component, so v2 is used for both pieces.
 
-Kenyan identity comes only from patterns drawn in the brand colours (beadwork rings, kikoi stripes, kanga borders), real community photos and light Swahili copy. Pattern classes: `.kikoi`, `.kikoi-v`, `.beads-field`, `.kanga-frame`, `.kanga-strip`, `.bead-ring`.
+Kenyan identity comes only from patterns drawn in the brand colours (beadwork rings, kikoi stripes, kanga borders), and real community photos. Copy is plain English; there are no proverbs or Kiswahili sayings anywhere on the site. Pattern classes: `.kikoi`, `.kikoi-v`, `.beads-field`, `.kanga-frame`, `.kanga-strip`, `.bead-ring`.
 
 Contrast was checked: clay on paper 4.8:1, ink-faint on paper 4.58:1, clay-light on ink 6.6:1, paper-card on clay 5.2:1. Claude orange is decorative only.
 
 ## Summit Season home (branch `summit-season`)
 The home page follows the "Summit Season" direction in `../world-class-references.md`. References guided layout and motion only; nothing was copied.
 
-Order: Clawd loader (unchanged apart from a calmer Kenyan flag wave, no skip button) → Mount Kenya contour hero with a mixed-size Fraunces headline and a fixed "Next meetup" ticket (bottom left on desktop, bottom bar on phones, hidden over the footer) → the +254 photo reveal → fixtures rail with date-stub tickets (past events greyed and marked "Recap") and a next-fixture block → manifesto with three words turning Claude orange and a self-drawing "Welcome" → stats that count up once → "Season moments" trading cards over a ghosted MSIMU → players (organisers and the build day podium) → "Pick your role" deck → talks and learning → partners, flowing straight into the footer with contours and Clawd holding the Kenyan flag (Wikimedia geometry, official colours).
+Order: Clawd loader (unchanged apart from a calmer Kenyan flag wave, no skip button) → Mount Kenya contour hero with a mixed-size Fraunces headline and a fixed "Next meetup" ticket (bottom left on desktop, bottom bar on phones, hidden over the footer) → the +254 photo reveal → fixtures rail with date-stub tickets (past events greyed and marked "Recap") and a next-fixture block → manifesto with three words turning Claude orange and a self-drawing "Welcome" → stats that count up once → "The 2026 season" poster with a photo strip → players (organisers and the build day podium) → "Pick your role" deck → talks and learning → partners, flowing straight into the footer with contours and Clawd holding the Kenyan flag (Wikimedia geometry, official colours).
 Components live in `src/components/summit/`.
 
 Motion tokens (`src/lib/motion.ts`, mirrored as CSS variables in `globals.css`):
@@ -147,3 +147,12 @@ Search the code for `TODO(` to see every integration point. The main ones:
 - cmdk (MIT), Radix UI (MIT), react-day-picker (MIT), GSAP (free licence).
 - Kenya outline: Natural Earth (public domain). Flag geometry: Wikimedia Commons (public domain).
 - Community photos are from the public Claude Community Kenya website.
+
+### Theme: Claude-style dark by default
+Dark mode is the default view. Values follow Claude's own published host tokens (claude.com docs, MCP Apps design guidelines): page #262624, deeper areas #1F1E1D, cards and inputs #30302E, text #FAF9F5 with muted #C2C0B6 and #A9A79E, borders rgba(222,220,209,0.15), accent #D97757 (terracotta fills carry near-black text for AA contrast). Light mode is opt-in through the sun and moon toggle in the navbar (and at the foot of the mobile menu); the choice is saved in localStorage under `cck-theme`. `THEME_PREPAINT_SCRIPT` in `src/lib/theme.ts` runs in `<head>` before the first paint and sets `html.dark` or `html.light`, so neither theme flashes. HeroUI has a matching `dark` theme in `src/app/hero.ts` and starts dark. Surfaces that must stay dark in both themes (hero bands, code blocks, scrims) use the `night` token.
+
+### Loading: ClaudeThinking
+`src/components/ui/ClaudeThinking.tsx` is the only loader: an eight-ray #D97757 starburst (22px in a 24px box, round caps, stroke 2.2) that turns, breathes and fades over 2.4s on cubic-bezier(0.4, 0, 0.2, 1), with an optional pulsing label (default "Thinking...", #78756E, #C2C0B6 in dark mode). It has role="status" and an aria-label. Under reduced motion it only fades. It is used in every route loading screen, the HeroUI auth buttons (through the Button `spinner` prop, with labels such as "Signing in..." and "Creating your account..." in a fixed-width grid cell), the shared SubmitButton, the newsletter, the data export and delete buttons, the Impact Lab submission panel, the showcase feed and the error modal retry. The /states page shows every variant.
+
+### Next meetup ticket
+On desktop the ticket checks what lies under its resting spot on every scroll frame (a 24px grid of `elementsFromPoint` probes plus a 10px margin, and the boxes of decorative photos marked `data-ticket-avoid`). If any text, link, button or image would be covered, it slides away until the spot is clear. `scripts/ticket-audit.py` scrolls the home page at 1440x900 and lists anything the visible ticket overlaps.

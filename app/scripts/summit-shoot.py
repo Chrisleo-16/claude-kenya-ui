@@ -27,7 +27,7 @@ with sync_playwright() as p:
         settle(page)
         total = page.evaluate("document.body.scrollHeight")
         stops = {"01-hero": 0}
-        for sel, key, off in [("#r254-title", "02-reveal-start", None), ("#fixtures", "04-fixtures", 0), ("#manifesto-title", "05-manifesto", None), ("#moments-title", "06-moments", None), ("#players-title", "07-players", None), ("#roles-title", "08-roles", None), ("#talks-title", "09-talks", None), ("#partners-title", "10-partners", None)]:
+        for sel, key, off in [("#r254-title", "02-reveal-start", None), ("#fixtures", "04-fixtures", 0), ("#manifesto-title", "05-manifesto", None), ('section[aria-label="The community in numbers"] p', "05b-stats", None), ("#season-title", "06-season", None), ("#players-title", "07-players", None), ("#roles-title", "08-roles", None), ("#talks-title", "09-talks", None), ("#partners-title", "10-partners", None)]:
             y = page.evaluate(f"(() => {{ const e = document.querySelector('{sel}'); const s = e.closest('section'); return s.getBoundingClientRect().top + scrollY; }})()")
             stops[key] = y
         r = page.evaluate("(() => { const s = document.querySelector('#r254-title').closest('section'); return [s.getBoundingClientRect().top + scrollY, s.offsetHeight]; })()")

@@ -4,7 +4,7 @@ import * as AlertDialog from "@radix-ui/react-alert-dialog";
 import { useState } from "react";
 import { submitForm } from "@/lib/api";
 import { useErrorModal } from "@/components/states/ErrorModalProvider";
-import { BeadSpinner } from "@/components/states/Loaders";
+import { ClaudeThinking } from "@/components/ui/ClaudeThinking";
 import { toast } from "@/components/states/Toast";
 
 /** Export and delete, UI only. TODO(api): POST /api/account/export (queue a zip to R2, email a signed link) and DELETE /api/account. */
@@ -51,7 +51,7 @@ export function DataActions({ email }: { email: string }) {
           <a href="data:application/json,%7B%22demo%22%3Atrue%7D" download="cck-my-data.json" className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-ink px-6 font-semibold text-paper-card hover:bg-claude-black">Download cck-my-data.zip</a>
         ) : (
           <button type="button" onClick={doExport} disabled={exporting} className="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-clay px-6 font-semibold text-paper-card hover:bg-clay-dark disabled:cursor-wait">
-            {exporting ? <><BeadSpinner size={20} tone="dark" label="Preparing" />Preparing your export</> : "Prepare my export"}
+            {exporting ? <ClaudeThinking label="Preparing your export..." tone="inherit" /> : "Prepare my export"}
           </button>
         )}
       </section>
@@ -63,7 +63,7 @@ export function DataActions({ email }: { email: string }) {
             <button type="button" className="mt-6 inline-flex h-12 items-center justify-center rounded-full border-[1.5px] border-error px-6 font-semibold text-error hover:bg-error hover:text-paper-card">Delete my account</button>
           </AlertDialog.Trigger>
           <AlertDialog.Portal>
-            <AlertDialog.Overlay className="animate-fade fixed inset-0 z-[90] bg-ink/60 backdrop-blur-sm" />
+            <AlertDialog.Overlay className="animate-fade fixed inset-0 z-[90] bg-night/60 backdrop-blur-sm" />
             <AlertDialog.Content className="animate-rise fixed left-1/2 top-1/2 z-[91] w-[min(480px,92vw)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[1.5rem] bg-paper-card shadow-[var(--shadow-lift)]">
               <div aria-hidden="true" className="kanga-strip h-2.5" />
               <div className="p-7">
@@ -74,7 +74,7 @@ export function DataActions({ email }: { email: string }) {
                 <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                   <AlertDialog.Cancel className="inline-flex h-12 items-center justify-center rounded-full border-[1.5px] border-ink/80 px-6 font-semibold text-ink hover:bg-ink hover:text-paper-card">Keep my account</AlertDialog.Cancel>
                   <button type="button" disabled={confirm !== "DELETE" || deleting} onClick={doDelete} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-error px-6 font-semibold text-paper-card disabled:cursor-not-allowed disabled:opacity-50">
-                    {deleting && <BeadSpinner size={20} tone="dark" label="Deleting" />}Delete forever
+                    {deleting ? <ClaudeThinking label="Deleting..." tone="inherit" /> : "Delete forever"}
                   </button>
                 </div>
               </div>

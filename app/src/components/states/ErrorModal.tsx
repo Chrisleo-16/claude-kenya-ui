@@ -7,6 +7,7 @@
  * - Focus starts on the primary action, so Enter retries.
  * - Copy comes from src/lib/errors.ts. Never pass raw technical text.
  */
+import { ClaudeThinking } from "@/components/ui/ClaudeThinking";
 import Link from "next/link";
 import { useRef } from "react";
 import * as AlertDialog from "@radix-ui/react-alert-dialog";
@@ -51,7 +52,7 @@ export function ErrorModal({ error: e, open, onClose, onPrimary, onSecondary, bu
   return (
     <AlertDialog.Root open={open && !!e} onOpenChange={(o) => { if (!o) onClose(); }}>
       <AlertDialog.Portal>
-        <AlertDialog.Overlay className="animate-fade fixed inset-0 z-[400] bg-ink/55 backdrop-blur-[3px]" />
+        <AlertDialog.Overlay className="animate-fade fixed inset-0 z-[400] bg-night/55 backdrop-blur-[3px]" />
         <AlertDialog.Content
           onOpenAutoFocus={(ev) => { ev.preventDefault(); primaryRef.current?.focus(); }}
           className="animate-rise fixed left-1/2 top-1/2 z-[401] max-h-[92dvh] w-[min(92vw,34rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[1.75rem] text-ink focus:outline-none"
@@ -98,7 +99,7 @@ export function ErrorModal({ error: e, open, onClose, onPrimary, onSecondary, bu
                     onClick={onPrimary ?? onClose}
                     className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-clay px-6 text-[15px] font-semibold text-paper-card shadow-[0_10px_24px_-12px_rgba(168,78,45,0.8)] hover:bg-clay-dark disabled:opacity-70"
                   >
-                    {busy ? "Trying again" : e.primary}
+                    {busy ? <ClaudeThinking label="Trying again..." tone="inherit" /> : e.primary}
                   </button>
                 </div>
               </div>

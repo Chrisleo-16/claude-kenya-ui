@@ -5,6 +5,7 @@ import type { Cohort, TeamMate } from "@/data/session";
 import { fetchSubmission, type Submission } from "@/lib/api";
 import { useErrorModal } from "@/components/states/ErrorModalProvider";
 import { Skeleton } from "@/components/states/Loaders";
+import { ClaudeThinking } from "@/components/ui/ClaudeThinking";
 import { toast } from "@/components/states/Toast";
 import { cn, formatDate } from "@/lib/format";
 import { TimeBadge, useTimeStatus } from "./TimeBadge";
@@ -62,7 +63,7 @@ function CohortHeader({ cohort }: { cohort: Cohort }) {
   const st = useTimeStatus(cohort.startsAt, cohort.endsAt);
   const t = (iso: string) => new Date(iso).toLocaleTimeString("en-KE", { hour: "numeric", minute: "2-digit", timeZone: "Africa/Nairobi" });
   return (
-    <section className="relative isolate overflow-hidden rounded-[1.75rem] bg-ink p-7 text-on-dark sm:p-9">
+    <section className="relative isolate overflow-hidden rounded-[1.75rem] bg-night p-7 text-on-dark sm:p-9">
       <div aria-hidden="true" className="kanga-strip absolute inset-x-0 top-0 h-2" />
       <div className="flex flex-wrap items-center gap-3"><span className="font-mono text-[11px] uppercase tracking-[0.22em] text-clay-light">Impact Lab</span><TimeBadge startsAt={cohort.startsAt} endsAt={cohort.endsAt} /></div>
       <h1 className="mt-4 text-4xl leading-tight text-on-dark sm:text-5xl">{cohort.title}</h1>
@@ -167,7 +168,7 @@ function SubmissionPanel({ cohort }: { cohort: Cohort }) {
     <section aria-labelledby="sub-h" aria-busy={state.s === "loading"} className="rounded-[1.75rem] border border-sand-2/80 bg-paper-card p-7">
       <div className="flex items-center justify-between"><h2 id="sub-h" className="text-2xl text-ink">Your submission</h2>{state.s === "ok" && <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", state.data?.status === "submitted" ? "bg-clay text-paper-card" : "bg-paper-alt text-ink-muted")}>{state.data?.status === "submitted" ? "Submitted" : "Not submitted yet"}</span>}</div>
       {state.s === "loading" && (
-        <div className="mt-5 space-y-3"><p className="sr-only">Loading your submission</p><Skeleton className="h-12 rounded-xl" /><Skeleton className="h-12 rounded-xl" /><Skeleton className="h-4 w-40" /></div>
+        <div className="mt-5 space-y-3"><ClaudeThinking label="Loading your submission..." /><Skeleton className="h-12 rounded-xl" /><Skeleton className="h-12 rounded-xl" /><Skeleton className="h-4 w-40" /></div>
       )}
       {state.s === "error" && (
         <div className="mt-5 rounded-2xl border border-dashed border-sand-2 p-6 text-center">

@@ -18,7 +18,7 @@ export function TicketCard({ next, last, serial }: { next: Event | null; last: E
       {/* Clawd sits behind the card, so the card edge hides his legs: he peeks over the top. */}
       <Clawd className="absolute right-10 top-0 z-0 w-[78px] drop-shadow-[0_6px_0_rgba(35,32,27,0.12)] transition-transform duration-500 hover:-translate-y-1 sm:right-12 sm:w-[86px]" />
       <article aria-labelledby="ticket-title" className="relative z-10 rounded-[1.25rem] bg-paper-card shadow-[0_30px_60px_-30px_rgba(35,32,27,0.45),0_0_0_1px_rgba(35,32,27,0.06)]">
-        <header className="flex items-center justify-between rounded-t-[1.25rem] bg-ink px-5 py-3 font-mono text-[11px] uppercase tracking-[0.22em] text-on-dark">
+        <header className="flex items-center justify-between rounded-t-[1.25rem] bg-night px-5 py-3 font-mono text-[11px] uppercase tracking-[0.22em] text-on-dark">
           <span className="flex items-center gap-2"><span aria-hidden="true" className="ping relative size-2 rounded-full bg-claude-orange" />Next event</span>
           <span className="text-on-dark-muted">Admit one</span>
         </header>
