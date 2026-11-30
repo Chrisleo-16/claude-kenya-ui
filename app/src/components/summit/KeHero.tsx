@@ -163,10 +163,10 @@ export function KeHero() {
         </div>
       </div>
 
-      {/* City panels: each sticks at 20vh and slides over the one before it. */}
-      <div className="relative pt-[20vh] after:block after:h-[25vh] after:content-[''] motion-reduce:pt-0 motion-reduce:after:hidden">
+      {/* City panels: each sticks at 20svh and slides over the one before it. Each is 12px shorter than the rest of the screen, with a 12px margin after it, so its bottom edge, label and credit stay in view with a little gap below. */}
+      <div className="relative pt-[20svh] after:block after:h-[25vh] after:content-[''] motion-reduce:pt-0 motion-reduce:after:hidden">
         {heroPanels.map((p, i) => (
-          <figure key={p.code} className="sticky top-[20vh] h-[80vh] overflow-hidden bg-night motion-reduce:static motion-reduce:h-[60vh]">
+          <figure key={p.code} className="sticky top-[20svh] mb-3 h-[calc(80svh-12px)] overflow-hidden bg-night motion-reduce:static motion-reduce:mb-0 motion-reduce:h-[60vh]">
             <Image src={p.src} alt={p.alt} fill sizes="100vw" priority={i === 0} className="object-cover" />
             <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 bg-gradient-to-t from-claude-black/70 via-claude-black/25 to-transparent px-5 pb-6 pt-20 text-on-dark sm:px-10 sm:pb-8">
               <span className="flex items-baseline gap-3">
