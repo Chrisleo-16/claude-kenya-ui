@@ -18,47 +18,18 @@ export const guides: Guide[] = [
     { heading: "Parallel work with git worktrees", body: ["Run several Claude sessions on separate branches without them stepping on each other."], code: "# Create worktrees for parallel development\ngit worktree add ../feature-a feature-a\ngit worktree add ../feature-b feature-b\n\n# Run Claude in each worktree\ncd ../feature-a && claude" },
     { heading: "Three terminals", body: ["Terminal 1 for architecture and planning, terminal 2 for feature development, terminal 3 for tests and debugging."] },
   ] },
-  { slug: "courses", number: "04", title: "Courses and Learning Paths", summary: "Free structured courses from Anthropic, from API basics to advanced tool use.", minutes: 6, sections: [
-    { heading: "The Anthropic courses", body: ["Course 1: Anthropic API Fundamentals. Course 2: Prompt Engineering Interactive Tutorial. Course 3: Real World Prompting. Course 4: Prompt Evaluations. Course 5: Tool Use.", "Work through them in order, ideally with a study buddy from the WhatsApp group."] },
-    { heading: "A suggested path", body: ["Prompt with confidence in an afternoon. Build a small app end to end with Claude Code. Then come to a workshop and go further with people who will help in person."] },
+  { slug: "courses", number: "04", title: "Courses and Learning Paths", summary: "Free official courses from Claude Academy, from Claude 101 to building with the API.", minutes: 6, sections: [
+    { heading: "Claude Academy", body: ["Claude Academy is Anthropic's own free home for courses and tutorials on Claude and AI. You will find it at academy.claude.com. It replaces the older list of separate Anthropic courses.", "Courses that are listed there today: Claude 101, Claude Code 101, Claude Platform 101, Building with the Claude API, Introduction to Model Context Protocol, Introduction to agent skills, Introduction to evals, and AI Fluency: Framework and foundations. The catalogue changes, so check the site for the current list."] },
+    { heading: "A suggested path", body: ["Start with Claude 101 to learn the everyday basics. If you write software, add Claude Code 101 and then Building with the Claude API. Come back to our guides for local examples, then come to a workshop and go further with people who will help in person.", "Work through the courses with a study buddy from the WhatsApp group. It is easier to finish them together."] },
   ] },
   { slug: "api-guide", number: "05", title: "Claude API Guide", summary: "Authentication, models, streaming, tool use, and code examples.", minutes: 15, sections: [
     { heading: "Claude API overview", body: ["The Messages API takes a list of messages and returns Claude's reply. Everything else, including tools, vision and streaming, builds on that."] },
     { heading: "Keep your key safe", body: ["Store your key in an environment file and never commit it."], code: "# Store your key securely\necho 'ANTHROPIC_API_KEY=sk-ant-...' >> .env.local\n\n# Never commit this file to git\necho '.env.local' >> .gitignore" },
-    { heading: "Your first request", body: ["Using the TypeScript SDK:"], code: "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst client = new Anthropic();\nconst msg = await client.messages.create({\n  model: \"claude-sonnet-latest\",\n  max_tokens: 512,\n  messages: [{ role: \"user\", content: \"Hello! Explain prompt caching in two lines.\" }],\n});" },
+    { heading: "Your first request", body: ["Using the TypeScript SDK. The model ID below was current in December 2026. Check the models overview for the latest IDs before you ship."], code: "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst client = new Anthropic();\nconst msg = await client.messages.create({\n  model: \"claude-sonnet-5-5\",\n  max_tokens: 512,\n  messages: [{ role: \"user\", content: \"Hello! Explain prompt caching in two lines.\" }],\n});" },
   ] },
   { slug: "production-guide", number: "06", title: "Production Guide", summary: "Error handling, rate limits, cost optimisation, and security.", minutes: 16, sections: [
     { heading: "Request flow", body: ["Validate input, call Claude with a timeout, retry on 429 and 529 with backoff, then log usage and cost per request."] },
     { heading: "Rate limits and retries", body: ["Respect the retry-after header. Back off exponentially with jitter. Show people a friendly message, not a stack trace."] },
     { heading: "Cost", body: ["Cache long system prompts, keep sessions on one model, and trim context you do not need. Measure before you optimise."] },
-  ] },
-];
-
-export const curatedLinks: { group: string; links: { label: string; href: string }[] }[] = [
-  { group: "From Anthropic", links: [
-    { label: "Claude.ai", href: "https://claude.ai" },
-    { label: "Anthropic API Documentation", href: "https://docs.anthropic.com" },
-    { label: "Claude Code Documentation", href: "https://docs.anthropic.com/en/docs/claude-code" },
-    { label: "Claude Models Overview", href: "https://docs.anthropic.com/en/docs/about-claude/models" },
-    { label: "Anthropic Cookbook", href: "https://github.com/anthropics/anthropic-cookbook" },
-    { label: "Anthropic Agent Skills", href: "https://github.com/anthropics/skills" },
-  ] },
-  { group: "Developer tools", links: [
-    { label: "Anthropic Python SDK", href: "https://github.com/anthropics/anthropic-sdk-python" },
-    { label: "Anthropic TypeScript SDK", href: "https://github.com/anthropics/anthropic-sdk-typescript" },
-    { label: "Model Context Protocol (MCP)", href: "https://modelcontextprotocol.io" },
-    { label: "Vercel", href: "https://vercel.com" },
-  ] },
-  { group: "Learning and tutorials", links: [
-    { label: "Prompt Engineering Guide", href: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering" },
-    { label: "Tool Use", href: "https://docs.anthropic.com/en/docs/build-with-claude/tool-use" },
-    { label: "Extended Thinking", href: "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking" },
-    { label: "Prompt Caching", href: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching" },
-  ] },
-  { group: "Community and Kenya tech", links: [
-    { label: "CCK Discord Server", href: "https://discord.gg/CkD9QWjsHm" },
-    { label: "CCK Nairobi Events (Luma)", href: "https://luma.com/sbsa789m" },
-    { label: "CCK Mombasa Events (Luma)", href: "https://luma.com/vsf5re14" },
-    { label: "Swahilipot Hub Foundation", href: "https://swahilipothub.co.ke" },
   ] },
 ];

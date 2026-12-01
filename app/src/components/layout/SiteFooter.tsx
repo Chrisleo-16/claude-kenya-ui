@@ -56,7 +56,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-6 border-t border-white/12 pt-8 lg:flex-row lg:items-start lg:justify-between">
           <p className="max-w-3xl text-xs leading-relaxed text-on-dark-faint">{site.disclaimer}</p>
           <ul className="flex flex-wrap gap-2 text-sm">
-            {[["WhatsApp", site.links.whatsapp], ["Discord", site.links.discord], ["X", site.links.twitter], ["LinkedIn", site.links.linkedin], ["Instagram", site.links.instagram]].map(([l, h]) => (
+            {[["WhatsApp", site.links.whatsapp], ["Discord", site.links.discord], ["LinkedIn", site.links.linkedin], ["Instagram", site.links.instagram]].map(([l, h]) => (
               <li key={l}><a href={h} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center rounded-full border border-white/15 px-3.5 text-[13px] text-on-dark-muted transition-colors hover:border-claude-orange hover:text-claude-orange">{l}<span className="sr-only"> (opens in a new tab)</span></a></li>
             ))}
           </ul>

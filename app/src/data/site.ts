@@ -13,7 +13,7 @@ export const site = {
     lumaNairobi: "https://luma.com/sbsa789m",
     lumaMombasa: "https://luma.com/vsf5re14",
     lumaGlobal: "https://luma.com/claudecommunity",
-    twitter: "https://twitter.com/ClaudeCommunityKE",
+    // twitter: removed 2 December 2026. https://x.com/ClaudeCommunityKE returns 404 and no community handle could be verified.
     linkedin: "https://linkedin.com/company/claude-community-kenya",
     instagram: "https://instagram.com/claudecommunitykenya",
   },

@@ -671,3 +671,11 @@ html.dark {
 }
 @keyframes cck-speech-in { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cck-speech { animation: none !important; } }
+
+/* ───────── Resources library (round 12): cards that read in dark mode ─────────
+ * Edge colours are chosen for 3:1 non-text contrast against both the page and the card:
+ * dark #7b7a73 on #262624 / #30302e (3.5 / 3.1), light #8c8579 on #f4eee3 / #fbf7f0 (3.2 / 3.4). */
+:root { --lib-card: #fbf7f0; --lib-edge: #8c8579; --lib-hover: #efe7d8; }
+html.dark { --lib-card: #30302e; --lib-edge: #7b7a73; --lib-hover: #383836; }
+/* Inter Tight 500 for library titles. Scoped on purpose: the global --font-display token is used by about 30 pages. */
+.cck-lib-title { font-family: var(--font-family-poster), var(--font-family-base), ui-sans-serif, system-ui, sans-serif; font-weight: 500; }
