@@ -39,7 +39,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
           <Breadcrumb items={[{ href: "/events", label: "Events" }, { label: event.title }]} />
           <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-14">
             <article className="min-w-0">
-              <div className="overflow-hidden rounded-[2rem] shadow-[var(--shadow-lift)]">
+              <div className="overflow-hidden rounded-[var(--card-radius)]">
                 {event.cover.src ? <Photo photo={event.cover} priority className="aspect-[16/9]" sizes="(min-width: 1024px) 60vw, 100vw" /> : <EventPoster event={event} size="lg" className="aspect-[16/9] p-8 sm:p-10" />}
               </div>
               <div className="mt-10 flex flex-wrap gap-2">
@@ -60,14 +60,14 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
                   <div className="flex items-end justify-between"><Eyebrow>Photos</Eyebrow><Link href="/gallery" className="text-sm font-semibold text-clay hover:underline">Open the gallery →</Link></div>
                   {/* TODO(r2): event photos from R2 under events/<slug>/ */}
                   <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    {event.photos.filter((p) => p.src).slice(0, 6).map((p) => <Photo key={p.id} photo={p} className="aspect-[4/3] rounded-2xl" sizes="(min-width: 640px) 20vw, 50vw" />)}
+                    {event.photos.filter((p) => p.src).slice(0, 6).map((p) => <Photo key={p.id} photo={p} className="aspect-[4/3] rounded-[var(--card-radius)]" sizes="(min-width: 640px) 20vw, 50vw" />)}
                   </div>
                 </div>
               )}
             </article>
 
             <aside className="lg:sticky lg:top-24 lg:self-start">
-              <div className="overflow-hidden rounded-[1.75rem] border border-sand-2/80 bg-paper-card shadow-[var(--shadow-card)]">
+              <div className="overflow-hidden cck-card tone-paper cck-card-flush">
                 <div className="kikoi h-2" aria-hidden="true" />
                 <dl className="divide-y divide-sand-2/70 px-6">
                   <div className="flex gap-4 py-5">
@@ -91,7 +91,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
                   {event.reportSlug && <ButtonLink href="/reports" variant="secondary" className="mt-3 w-full">Read the report</ButtonLink>}
                 </div>
               </div>
-              <div className="mt-6 rounded-[1.75rem] bg-paper-alt p-6">
+              <div className="mt-6 cck-card tone-oat">
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-clay">{event.city} on the map</p>
                 <KenyaMap className="mx-auto mt-2 w-full max-w-[240px]" fill="var(--paper-card)" />
               </div>

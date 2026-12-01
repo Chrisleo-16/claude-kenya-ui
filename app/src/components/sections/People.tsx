@@ -46,7 +46,7 @@ export function People({
             const linkedIn = m.links.find((l) => l.label === "LinkedIn");
             return (
               <li key={m.id} data-reveal className="group flex flex-col gap-3.5">
-                <div className="relative aspect-square w-full overflow-hidden rounded-[24px] bg-paper-alt">
+                <div className="relative aspect-square w-full overflow-hidden rounded-[var(--card-radius)] bg-paper-alt">
                   {m.photo.src && (
                     <Image src={m.photo.src} alt={m.photo.alt} fill sizes="(min-width: 768px) 340px, 50vw" className="object-cover object-[center_20%] grayscale transition-transform duration-700 [transition-timing-function:var(--ease-reveal)] group-hover:scale-[1.03]" />
                   )}
@@ -69,7 +69,7 @@ export function People({
           <li data-reveal className="col-span-2 md:col-span-1">
             <Link
               href="/get-involved?role=host"
-              className="flex aspect-[2/1] w-full flex-col items-center justify-center gap-2 rounded-[24px] border border-dashed border-ink/35 p-6 text-center text-ink transition-colors hover:border-clay hover:bg-ink/[.03] md:aspect-square"
+              className="flex aspect-[2/1] w-full flex-col items-center justify-center gap-2 rounded-[var(--card-radius)] border border-dashed border-ink/35 p-6 text-center text-ink transition-colors hover:border-clay hover:bg-ink/[.03] md:aspect-square"
             >
               <svg viewBox="-20 -10 540 650" aria-hidden="true" className="h-14 w-auto shrink-0 sm:h-16">
                 <path d={KENYA_MAINLAND} fill="none" stroke="currentColor" strokeWidth="1.3" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />

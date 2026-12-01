@@ -105,8 +105,9 @@ html.dark {
 
 /* One family everywhere (see src/app/fonts.ts). Every role token points at Inter. */
   --font-sans: var(--font-family-base), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-family-base), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-family-base), ui-sans-serif, system-ui, sans-serif;
+  /* Round 13: display and serif roles use Inter Tight 500 site-wide (headings, big numbers, accent words). */
+  --font-serif: var(--font-family-poster), var(--font-family-base), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-family-poster), var(--font-family-base), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-family-base), ui-sans-serif, system-ui, sans-serif;
   --font-poster: var(--font-family-poster), var(--font-family-base), ui-sans-serif, system-ui, sans-serif;
   /* Two weights only: 400 and 500. Every weight utility resolves to one of them. */
@@ -679,3 +680,97 @@ html.dark {
 html.dark { --lib-card: #30302e; --lib-edge: #7b7a73; --lib-hover: #383836; }
 /* Inter Tight 500 for library titles. Scoped on purpose: the global --font-display token is used by about 30 pages. */
 .cck-lib-title { font-family: var(--font-family-poster), var(--font-family-base), ui-sans-serif, system-ui, sans-serif; font-weight: 500; }
+
+/*
+ * Round 13: one card system for the whole site (home to dashboard).
+ * Colour-block cards: solid tone fill, 20px radius, label top-left, Inter Tight 500 title, body anchored at the bottom.
+ * Light tones in light mode, deeper tones in dark mode. Every tone has a same-hue edge at 3:1 or more against the page,
+ * so the card boundary is visible without a grey border. Text pairs inside each tone are 4.5:1 or more.
+ * Inside a card the ink, sand and clay tokens are re-pointed at the tone, so existing text-ink / bg-sand utilities follow it.
+ */
+:root {
+  --card-radius: 1.5rem;
+  --card-radius-media: 1rem;
+  --card-pad: 1.5rem;
+  --card-pad-dense: 1.25rem;
+  --card-gap: 0.75rem;
+  /* tone: background, text, secondary text, edge, accent */
+  --tone-paper-bg: #fbf7f0; --tone-paper-fg: #23201b; --tone-paper-soft: #5c5349; --tone-paper-edge: #8c8579; --tone-paper-accent: #8f4023;
+  --tone-oat-bg: #e6dccb; --tone-oat-fg: #141413; --tone-oat-soft: #4a443b; --tone-oat-edge: #a08048; --tone-oat-accent: #8f4023;
+  --tone-lavender-bg: #d6d3ea; --tone-lavender-fg: #141413; --tone-lavender-soft: #46415a; --tone-lavender-edge: #8f7cc9; --tone-lavender-accent: #7a3a20;
+  --tone-sage-bg: #cddbd1; --tone-sage-fg: #141413; --tone-sage-soft: #3b4a40; --tone-sage-edge: #6b9070; --tone-sage-accent: #7a3a20;
+  --tone-blush-bg: #f0d5ca; --tone-blush-fg: #141413; --tone-blush-soft: #55403a; --tone-blush-edge: #cd6d46; --tone-blush-accent: #7a3a20;
+  --tone-clay-bg: #d97757; --tone-clay-fg: #141413; --tone-clay-soft: #2b1a12; --tone-clay-edge: #d56844; --tone-clay-accent: #141413;
+  --tone-ink-bg: #1f1e1d; --tone-ink-fg: #faf9f5; --tone-ink-soft: #c2c0b6; --tone-ink-edge: #1f1e1d; --tone-ink-accent: #e6906f;
+}
+html.dark {
+  --tone-paper-bg: #30302e; --tone-paper-fg: #faf9f5; --tone-paper-soft: #c2c0b6; --tone-paper-edge: #7b7a73; --tone-paper-accent: #e6906f;
+  --tone-oat-bg: #3a362f; --tone-oat-fg: #faf9f5; --tone-oat-soft: #d3cec3; --tone-oat-edge: #787061; --tone-oat-accent: #efa587;
+  --tone-lavender-bg: #36334d; --tone-lavender-fg: #faf9f5; --tone-lavender-soft: #d2cde6; --tone-lavender-edge: #706b9d; --tone-lavender-accent: #f0ac90;
+  --tone-sage-bg: #2e3b31; --tone-sage-fg: #faf9f5; --tone-sage-soft: #c9d6c6; --tone-sage-edge: #5d7763; --tone-sage-accent: #efa587;
+  --tone-blush-bg: #4a332d; --tone-blush-fg: #faf9f5; --tone-blush-soft: #e6d0c8; --tone-blush-edge: #936559; --tone-blush-accent: #f3b49b;
+  --tone-clay-bg: #9c4a30; --tone-clay-fg: #faf9f5; --tone-clay-soft: #f6ddd2; --tone-clay-edge: #b35537; --tone-clay-accent: #faf9f5;
+  --tone-ink-bg: #141413; --tone-ink-fg: #faf9f5; --tone-ink-soft: #c2c0b6; --tone-ink-edge: #71716b; --tone-ink-accent: #e6906f;
+}
+
+@layer components {
+  .cck-card {
+    --t-bg: var(--tone-paper-bg); --t-fg: var(--tone-paper-fg); --t-soft: var(--tone-paper-soft); --t-edge: var(--tone-paper-edge); --t-accent: var(--tone-paper-accent);
+    position: relative;
+    border-radius: var(--card-radius);
+    border: 1px solid var(--t-edge);
+    background: var(--t-bg);
+    color: var(--t-fg);
+    padding: var(--card-pad);
+    box-shadow: none;
+    transition: transform 0.25s ease, background-color 0.2s ease;
+  }
+  /* Re-point the page tokens at the tone so nested utilities follow it. */
+  .cck-card, .cck-card-tone {
+    --ink: var(--t-fg);
+    --ink-soft: var(--t-soft);
+    --ink-muted: var(--t-soft);
+    --ink-faint: var(--t-soft);
+    --on-dark: var(--t-fg);
+    --on-dark-soft: var(--t-soft);
+    --on-dark-muted: var(--t-soft);
+    --on-dark-faint: var(--t-soft);
+    --on-band-soft: var(--t-soft);
+    --sand: color-mix(in srgb, var(--t-fg) 9%, var(--t-bg));
+    --paper-alt: color-mix(in srgb, var(--t-fg) 9%, var(--t-bg));
+    --sand-2: color-mix(in srgb, var(--t-fg) 22%, transparent);
+    --dark-border: color-mix(in srgb, var(--t-fg) 22%, transparent);
+    --clay: var(--t-accent);
+    --clay-dark: var(--t-accent);
+    --clay-light: var(--t-accent);
+    --dash-line: color-mix(in srgb, var(--t-fg) 13%, transparent);
+    --dash-hover: color-mix(in srgb, var(--t-fg) 6%, transparent);
+    --dash-bar: color-mix(in srgb, var(--t-fg) 28%, transparent);
+  }
+  /* Tone classes come after .cck-card so they win over its defaults. */
+  .tone-paper { --t-bg: var(--tone-paper-bg); --t-fg: var(--tone-paper-fg); --t-soft: var(--tone-paper-soft); --t-edge: var(--tone-paper-edge); --t-accent: var(--tone-paper-accent); }
+  .tone-oat { --t-bg: var(--tone-oat-bg); --t-fg: var(--tone-oat-fg); --t-soft: var(--tone-oat-soft); --t-edge: var(--tone-oat-edge); --t-accent: var(--tone-oat-accent); }
+  .tone-lavender { --t-bg: var(--tone-lavender-bg); --t-fg: var(--tone-lavender-fg); --t-soft: var(--tone-lavender-soft); --t-edge: var(--tone-lavender-edge); --t-accent: var(--tone-lavender-accent); }
+  .tone-sage { --t-bg: var(--tone-sage-bg); --t-fg: var(--tone-sage-fg); --t-soft: var(--tone-sage-soft); --t-edge: var(--tone-sage-edge); --t-accent: var(--tone-sage-accent); }
+  .tone-blush { --t-bg: var(--tone-blush-bg); --t-fg: var(--tone-blush-fg); --t-soft: var(--tone-blush-soft); --t-edge: var(--tone-blush-edge); --t-accent: var(--tone-blush-accent); }
+  .tone-clay { --t-bg: var(--tone-clay-bg); --t-fg: var(--tone-clay-fg); --t-soft: var(--tone-clay-soft); --t-edge: var(--tone-clay-edge); --t-accent: var(--tone-clay-accent); }
+  .tone-ink { --t-bg: var(--tone-ink-bg); --t-fg: var(--tone-ink-fg); --t-soft: var(--tone-ink-soft); --t-edge: var(--tone-ink-edge); --t-accent: var(--tone-ink-accent); }
+
+  .cck-card-dense { padding: var(--card-pad-dense); }
+  .cck-card-flush { padding: 0; overflow: hidden; }
+  .cck-card-hover:hover, a.cck-card:hover { background: color-mix(in srgb, var(--t-fg) 5%, var(--t-bg)); }
+  .cck-card-hover:focus-within, a.cck-card:focus-visible { outline: 2px solid var(--clay-light, #e6906f); outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cck-card-hover:hover, a.cck-card:hover { transform: translateY(-2px); }
+  }
+  .cck-card-label { font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--t-soft); }
+  .cck-card-title { font-family: var(--font-family-poster), var(--font-family-base), ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 1.5rem; line-height: 1.12; color: var(--t-fg); text-wrap: balance; }
+  .cck-card-body { font-size: 15px; line-height: 1.55; color: var(--t-soft); }
+  .cck-card-next { font-size: 14px; font-weight: 500; color: var(--t-fg); }
+  .cck-card-foot { margin-top: auto; }
+  .cck-card-media { overflow: hidden; border-radius: var(--card-radius-media); background: color-mix(in srgb, var(--t-fg) 9%, var(--t-bg)); }
+  .cck-pill { display: inline-flex; align-items: center; gap: 0.375rem; border-radius: 9999px; padding: 0.25rem 0.625rem; font-size: 12px; font-weight: 500; line-height: 1.3; background: color-mix(in srgb, var(--t-fg, var(--ink)) 9%, transparent); color: var(--t-fg, var(--ink)); }
+}
+
+/* One heading face across the site: Inter Tight 500 (the dashboard included). Body copy stays Inter. */
+h1, h2, h3, h4, .cck-dash :where(h1, h2, h3, h4) { font-family: var(--font-family-poster), var(--font-family-base), ui-sans-serif, system-ui, sans-serif; font-weight: 500; }

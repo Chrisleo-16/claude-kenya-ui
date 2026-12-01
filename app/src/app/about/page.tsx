@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { toneClass, toneCycle } from "@/lib/tones";
 import { CtaBand, PageHero } from "@/components/sections/Shared";
 import { People } from "@/components/sections/People";
 import { BeadRing } from "@/components/patterns/Patterns";
@@ -29,7 +30,7 @@ export default async function AboutPage() {
         lead="Anyone in Kenya learning and building with Claude, and we mean anyone."
         aside={
           <div className="relative">
-            <Photo photo={media.founderTalk} className="aspect-[4/5] rounded-[1.75rem] shadow-[var(--shadow-lift)]" priority sizes="(min-width: 1024px) 30vw, 100vw" />
+            <Photo photo={media.founderTalk} className="aspect-[4/5] rounded-[var(--card-radius)] shadow-[var(--shadow-lift)]" priority sizes="(min-width: 1024px) 30vw, 100vw" />
             <div className="float-card absolute -bottom-6 -left-6 rounded-2xl bg-paper-card px-5 py-4 shadow-[var(--shadow-lift)]" style={{ ["--r" as string]: "-2deg" }}>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-clay">First meetup</p>
               <p className="font-serif text-2xl text-ink">24 January 2026</p>
@@ -40,7 +41,7 @@ export default async function AboutPage() {
 
       <section className="py-24">
         <Container className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <Photo photo={media.firstMeetup} className="aspect-[16/10] rounded-[1.75rem]" sizes="(min-width: 1024px) 45vw, 100vw" />
+          <Photo photo={media.firstMeetup} className="aspect-[16/10] rounded-[var(--card-radius)]" sizes="(min-width: 1024px) 45vw, 100vw" />
           <div>
             <Eyebrow>Our story</Eyebrow>
             <h2 className="mt-4 text-5xl leading-tight text-ink">How CCK started</h2>
@@ -58,11 +59,11 @@ export default async function AboutPage() {
           <SectionHeader tone="dark" eyebrow="Our values" title="What we stand for" />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {values.map((v, i) => (
-              <div key={v.title} className="rounded-[1.5rem] border border-dark-border bg-white/[0.04] p-8">
-                <p className="font-display text-6xl text-clay-light">{v.sw}</p>
-                <h3 className="mt-6 text-3xl text-on-dark">{v.title}</h3>
-                <p className="mt-3 text-on-dark-soft">{v.body}</p>
-                <span className="mt-6 block font-mono text-xs text-on-dark-faint">0{i + 1}</span>
+              <div key={v.title} className={`cck-card flex min-h-[300px] flex-col ${toneClass(toneCycle(i))}`}>
+                <p className="cck-card-label">0{i + 1}</p>
+                <p className="mt-6 font-display text-6xl text-clay">{v.sw}</p>
+                <h3 className="cck-card-title cck-card-foot pt-6 text-3xl">{v.title}</h3>
+                <p className="cck-card-body mt-3">{v.body}</p>
               </div>
             ))}
           </div>
@@ -101,7 +102,7 @@ export default async function AboutPage() {
             </ul>
             <p className="mt-4 text-sm text-ink-muted">Anthropic, via the Claude Community Ambassadors program, and the venues that open their doors to us.</p>
           </div>
-          <Photo photo={media.presenting} className="aspect-[4/3] rounded-[1.75rem]" sizes="(min-width: 1024px) 45vw, 100vw" />
+          <Photo photo={media.presenting} className="aspect-[4/3] rounded-[var(--card-radius)]" sizes="(min-width: 1024px) 45vw, 100vw" />
         </Container>
       </section>
       <CtaBand />

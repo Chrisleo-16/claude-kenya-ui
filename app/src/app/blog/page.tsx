@@ -15,7 +15,7 @@ export default async function BlogPage() {
       <section className="pb-24">
         <Container>
           {lead && (
-            <div className="relative isolate overflow-hidden rounded-[2rem]">
+            <div className="relative isolate overflow-hidden rounded-[var(--card-radius)]">
               <BeadRing size={460} className="pointer-events-none absolute -right-24 -top-24 -z-10 opacity-20" />
               <PostCard post={lead} large />
             </div>

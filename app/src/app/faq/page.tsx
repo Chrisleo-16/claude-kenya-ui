@@ -26,7 +26,7 @@ export default async function FaqPage() {
                 <FaqList items={g.items} />
               </section>
             ))}
-            <p className="rounded-[1.5rem] bg-paper-alt p-6 text-ink-soft">Still stuck? Email <a className="font-semibold text-clay underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a> or ask in the WhatsApp group.</p>
+            <p className="cck-card tone-oat text-ink-soft">Still stuck? Email <a className="font-semibold text-clay underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a> or ask in the WhatsApp group.</p>
           </div>
         </Container>
       </section>

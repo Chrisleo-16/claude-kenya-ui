@@ -7,6 +7,7 @@ import { useErrorModal } from "@/components/states/ErrorModalProvider";
 import { SkeletonGrid } from "@/components/states/Loaders";
 import { ClaudeThinking } from "@/components/ui/ClaudeThinking";
 import { cn, formatDate } from "@/lib/format";
+import { toneClass, toneFor } from "@/lib/tones";
 
 const cats: ("All" | ShowcaseCategory)[] = ["All", "Projects", "Demos", "Tools", "Prompts", "Workflows", "MCP servers"];
 
@@ -54,7 +55,7 @@ export function ShowcaseFeed() {
       </div>
       <div className="mt-8" aria-live="polite" aria-busy={posts === null && !failed}>
         {failed ? (
-          <div className="rounded-[1.5rem] border border-dashed border-sand-2 bg-paper-card p-10 text-center">
+          <div className="rounded-[var(--card-radius)] border border-dashed border-[var(--tone-paper-edge)] bg-paper-card p-10 text-center">
             <p className="font-display text-3xl text-ink">Sorry, the feed did not load.</p>
             <p className="mt-2 text-ink-soft">Nothing is wrong with your device. Try again in a moment.</p>
             <button type="button" onClick={retry} className="mt-6 inline-flex h-12 items-center rounded-full bg-clay px-6 font-semibold text-paper-card hover:bg-clay-dark">Try again</button>
@@ -65,18 +66,18 @@ export function ShowcaseFeed() {
             <SkeletonGrid count={6} media={false} />
           </>
         ) : list.length === 0 ? (
-          <p className="rounded-[1.5rem] border border-dashed border-sand-2 p-10 text-center text-ink-soft">Nothing in {cat} yet. Be the first to share one.</p>
+          <p className="rounded-[var(--card-radius)] border border-dashed border-[var(--tone-paper-edge)] p-10 text-center text-ink-soft">Nothing in {cat} yet. Be the first to share one.</p>
         ) : (
           <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {list.map((p) => (
-              <li key={p.id} className="group flex flex-col rounded-[1.5rem] border border-sand-2/80 bg-paper-card p-6 shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
+              <li key={p.id} className={cn("group flex flex-col cck-card cck-card-hover", toneClass(toneFor(p.category)))}>
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-clay/10 px-3 py-1 text-xs font-semibold text-clay-dark">{p.category}</span>
-                  <span className="font-mono text-[11px] text-ink-muted">{formatDate(p.createdAt, { day: "numeric", month: "short" })}</span>
+                  <span className="cck-card-label">{p.category}</span>
+                  <span className="cck-card-label">{formatDate(p.createdAt, { day: "numeric", month: "short" })}</span>
                 </div>
-                <h3 className="mt-5 text-2xl leading-snug text-ink">{p.title}</h3>
-                <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-soft">{p.summary}</p>
-                <div className="mt-5 flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className="rounded-full bg-paper-alt px-2.5 py-1 text-xs text-ink-soft">{t}</span>)}</div>
+                <h3 className="cck-card-title mt-10">{p.title}</h3>
+                <p className="cck-card-body mt-2 flex-1">{p.summary}</p>
+                <div className="mt-5 flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className="cck-pill">{t}</span>)}</div>
                 <div className="mt-5 flex items-center justify-between border-t border-sand-2 pt-4 text-sm text-ink-muted">
                   <span>{p.author.name} · {p.author.city}</span>
                   <span className="flex gap-3"><span aria-label={`${p.reactions} reactions`}>♥ {p.reactions}</span><span aria-label={`${p.comments} comments`}>💬 {p.comments}</span></span>

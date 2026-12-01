@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { toneClass, toneCycle } from "@/lib/tones";
 import { CtaBand, PageHero } from "@/components/sections/Shared";
 import { Chip, Container } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
@@ -18,15 +19,15 @@ export default async function ProjectsPage() {
         <Container>
           <ul className="grid gap-5 md:grid-cols-2">
             {projects.map((p, i) => (
-              <li key={p.id} className={cn("group relative overflow-hidden rounded-[1.75rem] border p-7 shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] sm:p-9", i === 0 ? "border-night bg-night text-on-dark md:col-span-2 md:grid md:grid-cols-[1fr_auto] md:items-end md:gap-10" : "border-sand-2/80 bg-paper-card")}>
+              <li key={p.id} className={cn("cck-card cck-card-hover group relative overflow-hidden sm:p-8", i === 0 ? "tone-ink md:col-span-2 md:grid md:grid-cols-[1fr_auto] md:items-end md:gap-10" : toneClass(toneCycle(i - 1)))}>
                 <div>
                   <div className="flex items-center gap-3">
                     <Chip tone={p.status === "Live" ? "clay" : i === 0 ? "ink" : "outline"}>{p.status}</Chip>
                     <span className={cn("font-mono text-xs", i === 0 ? "text-on-dark-muted" : "text-ink-muted")}>{p.owner}</span>
                   </div>
-                  <h2 className={cn("mt-5 text-4xl", i === 0 ? "text-on-dark sm:text-5xl" : "text-ink")}>{p.name}</h2>
+                  <h2 className={cn("cck-card-title mt-8 text-4xl", i === 0 && "sm:text-5xl")}>{p.name}</h2>
                   <p className={cn("mt-3 max-w-2xl leading-relaxed", i === 0 ? "text-on-dark-soft" : "text-ink-soft")}>{p.description}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">{p.stack.map((s) => <li key={s} className={cn("rounded-full px-3 py-1 font-mono text-xs", i === 0 ? "bg-white/10 text-on-dark" : "bg-paper-alt text-ink-soft")}>{s}</li>)}</ul>
+                  <ul className="mt-5 flex flex-wrap gap-2">{p.stack.map((s) => <li key={s} className={cn("rounded-full px-3 py-1 font-mono text-xs", "bg-paper-alt text-ink-soft")}>{s}</li>)}</ul>
                 </div>
                 <div className="mt-6 flex gap-4 text-sm font-semibold">
                   {p.demoUrl && <a href={p.demoUrl} className={i === 0 ? "text-clay-light hover:underline" : "text-clay hover:underline"}>See it live →</a>}

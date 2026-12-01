@@ -80,7 +80,7 @@ function TeamCard({ team }: { team: Team }) {
   const pct = team.score / team.scoreOutOf;
   const here = team.members.filter((m) => m.checkedIn).length;
   return (
-    <section aria-labelledby="team-h" className="rounded-[10px] border border-[var(--dash-line)] bg-[var(--dash-surface)] p-5">
+    <section aria-labelledby="team-h" className="cck-card tone-paper p-5">
       <div className="flex flex-wrap items-start justify-between gap-6">
         <div>
           <p className="text-[12px] text-ink-muted">Your team · {team.table}</p>
@@ -124,7 +124,7 @@ function TrackSelector({ cohort, initial }: { cohort: Cohort; initial: string })
   const [id, setId] = useState(initial);
   const t = cohort.tracks.find((x) => x.id === id) ?? cohort.tracks[0];
   return (
-    <section aria-labelledby="track-h" className="rounded-[10px] border border-[var(--dash-line)] bg-[var(--dash-surface)] p-5">
+    <section aria-labelledby="track-h" className="cck-card tone-paper p-5">
       <h2 id="track-h" className="text-[15px] font-medium text-ink">Your track</h2>
       <div role="radiogroup" aria-label="Tracks" className="mt-3 grid gap-1.5 sm:grid-cols-3">
         {cohort.tracks.map((x) => (
@@ -164,7 +164,7 @@ function SubmissionPanel({ cohort }: { cohort: Cohort }) {
   }, [attempt, cohort.id, retry, showError]);
 
   return (
-    <section aria-labelledby="sub-h" aria-busy={state.s === "loading"} className="rounded-[10px] border border-[var(--dash-line)] bg-[var(--dash-surface)] p-5">
+    <section aria-labelledby="sub-h" aria-busy={state.s === "loading"} className="cck-card tone-paper p-5">
       <div className="flex items-center justify-between"><h2 id="sub-h" className="text-[15px] font-medium text-ink">Your submission</h2>{state.s === "ok" && <span className={cn("inline-flex h-6 items-center rounded-[6px] px-2 text-[12px] font-medium", state.data?.status === "submitted" ? "bg-ink text-paper" : "bg-[var(--dash-hover)] text-ink-muted")}>{state.data?.status === "submitted" ? "Submitted" : "Not submitted yet"}</span>}</div>
       {state.s === "loading" && (
         <div className="mt-4 space-y-3"><ClaudeThinking label="Loading your submission..." /><Skeleton className="h-9 rounded-[6px]" /><Skeleton className="h-9 rounded-[6px]" /><Skeleton className="h-4 w-40" /></div>
@@ -207,7 +207,7 @@ function Checklist({ storageKey }: { storageKey: string }) {
     listeners.forEach((l) => l());
   };
   return (
-    <section aria-labelledby="chk-h" className="rounded-[10px] border border-[var(--dash-line)] bg-[var(--dash-surface)] p-5">
+    <section aria-labelledby="chk-h" className="cck-card tone-paper p-5">
       <div className="flex items-center justify-between"><h2 id="chk-h" className="text-[15px] font-medium text-ink">First 30 minutes</h2><span className="text-[12px] text-ink-muted">{done.length}/{checklist.length}</span></div>
       <div className="mt-3 h-1 overflow-hidden rounded-full bg-[var(--dash-hover)]"><div className="h-full rounded-full bg-ink-soft transition-[width]" style={{ width: `${(done.length / checklist.length) * 100}%` }} /></div>
       <ul className="mt-4 space-y-2.5">
@@ -226,7 +226,7 @@ function FixTeam() {
     { label: "I want to switch teams", text: "Talk to the organiser at the front desk first." },
   ];
   return (
-    <section aria-labelledby="fix-h" className="rounded-[10px] border border-[var(--dash-line)] bg-[var(--dash-surface)] p-5">
+    <section aria-labelledby="fix-h" className="cck-card tone-paper p-5">
       <h2 id="fix-h" className="text-[15px] font-medium text-ink">Fix your team</h2>
       <ul className="mt-3 space-y-1.5">
         {actions.map((a) => (
@@ -239,7 +239,7 @@ function FixTeam() {
 
 function Scoring({ cohort }: { cohort: Cohort }) {
   return (
-    <section aria-labelledby="score-h" className="rounded-[10px] border border-[var(--dash-line)] bg-[var(--dash-surface)] p-5">
+    <section aria-labelledby="score-h" className="cck-card tone-paper p-5">
       <h2 id="score-h" className="text-[15px] font-medium text-ink">How you are scored</h2>
       <ul className="mt-4 space-y-2.5">
         {cohort.scoring.map((s) => (
@@ -255,7 +255,7 @@ function Scoring({ cohort }: { cohort: Cohort }) {
 
 function Rules({ cohort }: { cohort: Cohort }) {
   return (
-    <section aria-labelledby="rules-h" className="rounded-[10px] border border-[var(--dash-line)] bg-[var(--dash-surface)] p-5">
+    <section aria-labelledby="rules-h" className="cck-card tone-paper p-5">
       <h2 id="rules-h" className="text-[15px] font-medium text-ink">House rules</h2>
       <ol className="mt-3 space-y-2.5">{cohort.rules.map((r, i) => <li key={r} className="flex gap-2.5 text-[13.5px] text-ink-soft"><span className="w-4 shrink-0 text-ink-muted">{i + 1}</span>{r}</li>)}</ol>
     </section>

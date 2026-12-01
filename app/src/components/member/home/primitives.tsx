@@ -3,7 +3,7 @@ import { cn } from "@/lib/format";
 
 /** Card surface: 10px radius, hairline border, no shadow. */
 export function Panel({ children, className, as: As = "section", ...rest }: { children: ReactNode; className?: string; as?: "section" | "div"; "aria-labelledby"?: string; id?: string }) {
-  return <As {...rest} className={cn("rounded-[10px] border border-[var(--dash-line)] bg-[var(--dash-surface)]", className)}>{children}</As>;
+  return <As {...rest} className={cn("cck-card tone-paper cck-card-flush", className)}>{children}</As>;
 }
 
 export function PanelHead({ id, title, children, className }: { id: string; title: string; children?: ReactNode; className?: string }) {

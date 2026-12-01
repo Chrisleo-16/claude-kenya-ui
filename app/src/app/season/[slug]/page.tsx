@@ -41,7 +41,7 @@ export default async function SeasonPage({ params }: PageProps<"/season/[slug]">
           <ol className="mt-8 space-y-4">
             {season.calendar.map((c, i) => (
               <li key={c.eventSlug}>
-                <Link href={`/events/${c.eventSlug}`} className="group grid grid-cols-[80px_1fr] items-center gap-6 rounded-[1.5rem] border border-sand-2/80 bg-paper-card p-5 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] sm:grid-cols-[110px_1fr_auto] sm:p-7">
+                <Link href={`/events/${c.eventSlug}`} className="group grid grid-cols-[80px_1fr] items-center gap-6 cck-card tone-paper p-5 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] sm:grid-cols-[110px_1fr_auto] sm:p-7">
                   <div className="text-center">
                     <p className="font-display text-6xl leading-none text-clay">{formatDate(c.date, { day: "numeric" })}</p>
                     <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">{formatDate(c.date, { month: "short" })}</p>

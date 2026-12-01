@@ -7,6 +7,7 @@ import { BeadRing, Contours, KikoiRule } from "@/components/patterns/Patterns";
 import { Photo } from "@/components/ui/Photo";
 import { EventPoster } from "@/components/ui/EventPoster";
 import { Chip, Container, Eyebrow } from "@/components/ui/Primitives";
+import { cityTone, toneClass, toneFor } from "@/lib/tones";
 
 /** Interior page hero: big type, layered pattern backdrop, optional aside. */
 export function PageHero({
@@ -57,7 +58,7 @@ export function CtaBand({ title = "Come build with us.", lead = "No fees, no app
 
 export function EventCard({ event, priority }: { event: Event; priority?: boolean }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-sand-2/70 bg-paper-card shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
+    <article className={cn("group relative flex flex-col overflow-hidden cck-card cck-card-flush cck-card-hover", toneClass(cityTone(event.city)))}>
       <div className="relative">
         {event.cover.src ? <Photo photo={event.cover} className="aspect-[4/3]" priority={priority} /> : <EventPoster event={event} className="aspect-[4/3]" showDate={false} />}
         <div className="absolute right-4 top-4 flex flex-col items-center rounded-2xl bg-paper-card px-3 py-2 text-center shadow-[var(--shadow-card)]">
@@ -71,13 +72,13 @@ export function EventCard({ event, priority }: { event: Event; priority?: boolea
           <Chip>{event.kind}</Chip>
           {event.attendees ? <span className="text-xs text-ink-muted">{event.attendees}+ came</span> : null}
         </div>
-        <h3 className="mt-4 text-2xl leading-tight text-ink">
+        <h3 className="cck-card-title mt-4">
           <Link href={`/events/${event.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
             {event.title}
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-ink-soft">{event.summary}</p>
-        <p className="mt-auto pt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">{monthYear(event.startsAt)} · {event.status === "past" ? "Recap" : "Register"} →</p>
+        <p className="cck-card-body mt-2 line-clamp-3">{event.summary}</p>
+        <p className="cck-card-next mt-auto pt-5">{monthYear(event.startsAt)} · {event.status === "past" ? "Recap" : "Register"} →</p>
       </div>
     </article>
   );
@@ -85,9 +86,9 @@ export function EventCard({ event, priority }: { event: Event; priority?: boolea
 
 export function PostCard({ post, large }: { post: Post; large?: boolean }) {
   return (
-    <article className={cn("group relative flex h-full flex-col rounded-[var(--radius-card)] border border-sand-2/70 bg-paper-card p-6 shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] sm:p-7", large && "sm:p-10")}>
-      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">{formatDate(post.publishedAt)} · {post.readingMinutes} min read</p>
-      <h3 className={cn("mt-4 leading-[1.1] text-ink", large ? "text-4xl sm:text-5xl" : "text-[1.6rem]")}>
+    <article className={cn("group relative flex h-full flex-col cck-card cck-card-hover", large ? "tone-ink sm:p-10" : toneClass(toneFor(post.tags[0] ?? post.slug)))}>
+      <p className="cck-card-label">{formatDate(post.publishedAt)} · {post.readingMinutes} min read</p>
+      <h3 className={cn("cck-card-title mt-4", large ? "text-4xl sm:text-5xl" : "text-[1.6rem]")}>
         <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-hover:text-clay-dark">{post.title}</Link>
       </h3>
       <p className={cn("mt-4 leading-relaxed text-ink-soft", large ? "text-lg" : "line-clamp-3 text-[15px]")}>{post.excerpt}</p>
@@ -100,7 +101,7 @@ export function PostCard({ post, large }: { post: Post; large?: boolean }) {
 
 export function FaqList({ items, className }: { items: FaqItem[]; className?: string }) {
   return (
-    <div className={cn("divide-y divide-sand-2 overflow-hidden rounded-[var(--radius-card)] border border-sand-2/80 bg-paper-card", className)}>
+    <div className={cn("divide-y divide-sand-2 overflow-hidden cck-card tone-paper cck-card-flush", className)}>
       {items.map((f, i) => (
         <details key={f.id} className="group" open={i === 0}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 text-left font-serif text-xl text-ink marker:hidden hover:bg-paper sm:px-8 [&::-webkit-details-marker]:hidden">

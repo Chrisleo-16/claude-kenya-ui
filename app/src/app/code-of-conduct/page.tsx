@@ -15,11 +15,11 @@ export default function CodeOfConductPage() {
       <section className="pb-24">
         <Container size="lg" className="space-y-6">
           <div className="grid gap-5 md:grid-cols-2">
-            <div className="rounded-[1.75rem] border border-sand-2/80 bg-paper-card p-8">
+            <div className="cck-card tone-paper p-8">
               <h2 className="text-3xl text-ink">Expected behaviour</h2>
               <ul className="mt-5 space-y-3">{expected.map((e) => <li key={e} className="flex gap-3 text-ink-soft"><span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-clay" />{e}</li>)}</ul>
             </div>
-            <div className="rounded-[1.75rem] bg-night p-8 text-on-dark">
+            <div className="cck-card tone-ink p-8">
               <h2 className="text-3xl text-on-dark">Unacceptable behaviour</h2>
               <ul className="mt-5 space-y-3">{unacceptable.map((e) => <li key={e} className="flex gap-3 text-on-dark-soft"><span aria-hidden="true" className="mt-2 size-2 shrink-0 rotate-45 bg-clay-light" />{e}</li>)}</ul>
             </div>
@@ -28,20 +28,20 @@ export default function CodeOfConductPage() {
             <h2 className="text-3xl text-ink">Reporting</h2>
             <p className="mt-3 text-ink-soft">If you experience or witness unacceptable behaviour, report it through either channel. Every report is reviewed promptly and fairly.</p>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-              <li className="rounded-2xl bg-paper-alt p-5"><p className="text-sm text-ink-muted">Discord</p><p className="font-semibold text-ink">Send a direct message to any organiser</p></li>
-              <li className="rounded-2xl bg-paper-alt p-5"><p className="text-sm text-ink-muted">Email</p><a href={`mailto:${site.email}`} className="font-semibold text-clay underline underline-offset-4">{site.email}</a></li>
+              <li className="cck-card cck-card-dense tone-oat"><p className="text-sm text-ink-muted">Discord</p><p className="font-semibold text-ink">Send a direct message to any organiser</p></li>
+              <li className="cck-card cck-card-dense tone-oat"><p className="text-sm text-ink-muted">Email</p><a href={`mailto:${site.email}`} className="font-semibold text-clay underline underline-offset-4">{site.email}</a></li>
             </ul>
           </div>
-          <div className="rounded-[1.75rem] border border-sand-2/80 bg-paper-card p-8">
+          <div className="cck-card tone-paper p-8">
             <h2 className="text-3xl text-ink">Enforcement</h2>
             <ol className="mt-6 grid gap-4 sm:grid-cols-3">
               {[["1", "First offence", "Warning"], ["2", "Repeated", "Temporary ban"], ["3", "Severe", "Permanent ban"]].map(([n, a, b]) => (
-                <li key={n} className="rounded-2xl bg-paper-alt p-5"><span className="font-display text-5xl text-clay">{n}</span><p className="mt-2 text-sm text-ink-muted">{a}</p><p className="font-semibold text-ink">{b}</p></li>
+                <li key={n} className="cck-card cck-card-dense tone-oat"><span className="font-display text-5xl text-clay">{n}</span><p className="mt-2 text-sm text-ink-muted">{a}</p><p className="font-semibold text-ink">{b}</p></li>
               ))}
             </ol>
             <p className="mt-5 text-ink-soft">Organisers reserve the right to remove anyone who violates this code of conduct.</p>
           </div>
-          <div className="rounded-[1.75rem] bg-paper-alt p-8">
+          <div className="cck-card tone-oat p-8">
             <h2 className="text-3xl text-ink">Scope</h2>
             <p className="mt-3 text-ink-soft">This code applies to all community spaces, including Discord, WhatsApp, in-person events, social media and GitHub repositories.</p>
             <p className="mt-4 text-sm text-ink-muted">Adapted from the <a className="underline underline-offset-4" href="https://www.contributor-covenant.org/version/2/1/code_of_conduct/" target="_blank" rel="noopener noreferrer">Contributor Covenant, version 2.1</a>.</p>

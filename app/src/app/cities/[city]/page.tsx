@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cityTone, toneClass } from "@/lib/tones";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CtaBand, EventCard, PageHero } from "@/components/sections/Shared";
@@ -59,15 +60,15 @@ export default async function CityPage({ params }: PageProps<"/cities/[city]">) 
       <section aria-labelledby="city-facts" className="pb-6">
         <Container>
           <h2 id="city-facts" className="sr-only">{chapter.city} at a glance</h2>
-          <dl className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-ink/12 bg-ink/12 sm:grid-cols-3">
+          <dl className="grid gap-3 sm:grid-cols-3">
             {[
               { k: "Events so far", v: String(events.length) },
               { k: "Coming up", v: upcoming.length ? String(upcoming.length) : "Date to be announced" },
               { k: "Where we meet", v: venues.length ? venues.slice(0, 3).join(" · ") : "Venue to be announced" },
             ].map((f) => (
-              <div key={f.k} className="bg-paper-card p-6">
-                <dt className="text-[12px] font-medium uppercase tracking-[0.14em] text-ink-muted">{f.k}</dt>
-                <dd className="m-0 mt-2 text-[17px] leading-snug text-ink">{f.v}</dd>
+              <div key={f.k} className={`cck-card ${toneClass(cityTone(chapter.city))}`}>
+                <dt className="cck-card-label">{f.k}</dt>
+                <dd className="cck-card-title m-0 mt-6 text-[1.25rem]">{f.v}</dd>
               </div>
             ))}
           </dl>

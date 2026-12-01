@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CtaBand } from "@/components/sections/Shared";
+import { CtaBand, PageHero } from "@/components/sections/Shared";
 import { Container } from "@/components/ui/Primitives";
 import { ResourcesLibrary } from "@/components/resources/ResourcesLibrary";
 import { getGuides } from "@/lib/repository";
@@ -24,11 +24,10 @@ export default async function ResourcesPage() {
   const items = [...guideItems, ...curated];
   return (
     <>
+      <PageHero eyebrow="Learn" title="Learn Claude, step by step." lead="Six short guides, plus the official Claude docs, courses and tools we use, in one place." />
       <section className="bg-paper">
-        <Container className="pb-16 pt-12 sm:pt-16">
-          <h1 className="cck-lib-title max-w-3xl text-[2.6rem] leading-[1.02] tracking-[-0.045em] text-ink sm:text-[3.6rem]">Learn Claude, step by step.</h1>
-          <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-ink-muted">Six short guides, plus the official Claude docs, courses and tools we use, in one place.</p>
-          <div className="mt-8"><ResourcesLibrary items={items} /></div>
+        <Container className="pb-20">
+          <ResourcesLibrary items={items} />
         </Container>
       </section>
       <CtaBand title="Learn faster in a room." lead="Workshops pair you with people who have done it before. Come to the next one." />

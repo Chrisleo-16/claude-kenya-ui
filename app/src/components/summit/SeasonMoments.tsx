@@ -5,6 +5,7 @@
  * scroll-snap carousel over a faint ghosted "SEASON". The ghost word drifts a
  * little with scroll on desktop only; it stays still for reduced motion and touch.
  */
+import { toneClass, toneCycle } from "@/lib/tones";
 import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,8 +19,8 @@ export type Moment = { no: string; title: string; line: string; tag: string; hre
 function Card({ m }: { m: Moment }) {
   return (
     <li className="w-[16.5rem] shrink-0 snap-center sm:w-[18.5rem]">
-      <Link href={m.href} className="cck-tilt group block rounded-[1.4rem] border border-sand-2 bg-paper-card p-2.5 shadow-[var(--shadow-card)]">
-        <div className="relative aspect-[3/4] overflow-hidden rounded-[1rem] bg-night">
+      <Link href={m.href} className={`cck-card cck-tilt group block p-2.5 ${toneClass(toneCycle(Number(m.no) - 1 || 0))}`}>
+        <div className="cck-card-media relative aspect-[3/4] bg-night">
           {m.photo?.src ? (
             <Image src={m.photo.src} alt={m.photo.alt} fill sizes="300px" className="object-cover transition-transform duration-700 [transition-timing-function:var(--ease-reveal)] group-hover:scale-105" />
           ) : (
@@ -36,8 +37,8 @@ function Card({ m }: { m: Moment }) {
           <span className="absolute left-3 top-3 rounded-full bg-paper-card px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ink">No. {m.no}</span>
         </div>
         <div className="px-2 pb-2 pt-4">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-clay">{m.tag}</p>
-          <p className="mt-1.5 font-display text-[1.35rem] leading-tight text-ink">{m.title}</p>
+          <p className="cck-card-label">{m.tag}</p>
+          <p className="cck-card-title mt-1.5 text-[1.35rem]">{m.title}</p>
           <p className="mt-1.5 text-[13.5px] text-ink-muted">{m.line}</p>
         </div>
       </Link>

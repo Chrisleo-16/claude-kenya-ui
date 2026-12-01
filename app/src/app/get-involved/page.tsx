@@ -13,7 +13,7 @@ export default function GetInvolvedPage() {
       <section className="pb-24">
         <Container size="lg">
           <GetInvolvedForms />
-          <Link href="/feedback" className="group mt-10 flex items-center justify-between gap-6 rounded-[1.5rem] border border-dashed border-sand-2 bg-paper-card p-6 hover:border-clay">
+          <Link href="/feedback" className="group mt-10 flex items-center justify-between gap-6 rounded-[var(--card-radius)] border border-dashed border-[var(--tone-paper-edge)] bg-paper-card p-6 hover:border-clay">
             <span>
               <span className="block font-serif text-2xl text-ink">Just want to tell us something?</span>
               <span className="mt-1 block text-ink-soft">Feedback on an event or the website has its own short form.</span>

@@ -32,8 +32,8 @@ export default function JoinPage() {
             </ol>
           </div>
           <div className="relative hidden lg:block">
-            <Photo photo={media.audience} priority className="aspect-[4/5] rounded-[2rem] shadow-[var(--shadow-lift)]" sizes="40vw" />
-            <Photo photo={media.micQuestion} className="absolute -bottom-10 -left-14 aspect-square w-52 rounded-[1.5rem] ring-8 ring-clay" sizes="210px" />
+            <Photo photo={media.audience} priority className="aspect-[4/5] rounded-[var(--card-radius)] shadow-[var(--shadow-lift)]" sizes="40vw" />
+            <Photo photo={media.micQuestion} className="absolute -bottom-10 -left-14 aspect-square w-52 rounded-[var(--card-radius)] ring-8 ring-clay" sizes="210px" />
           </div>
         </Container>
         <div aria-hidden="true" className="kanga-strip h-3" />
@@ -52,7 +52,7 @@ export default function JoinPage() {
                 </li>
               ))}
             </ul>
-            <div className="rounded-[1.75rem] bg-paper-alt p-6"><KenyaMap className="mx-auto w-full max-w-[260px]" fill="var(--paper-card)" /></div>
+            <div className="cck-card tone-oat"><KenyaMap className="mx-auto w-full max-w-[260px]" fill="var(--paper-card)" /></div>
           </div>
         </Container>
       </section>

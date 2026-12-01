@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { toneClass, toneCycle } from "@/lib/tones";
 import Link from "next/link";
 import { getCurrentMember, getMemberHome, getMyCohorts, getMyTeam } from "@/lib/repository";
 import { site } from "@/data/site";
@@ -87,13 +88,13 @@ export default async function DashboardPage() {
 
 function Kpis({ kpis }: { kpis: Kpi[] }) {
   return (
-      <section aria-label="Your numbers" className="grid grid-cols-2 overflow-hidden rounded-[10px] border border-[var(--dash-line)] bg-[var(--dash-surface)] lg:grid-cols-4">
+      <section aria-label="Your numbers" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {kpis.map((k, i) => (
-          <Link key={k.id} href={k.href} className={cn("group flex min-h-[108px] flex-col justify-between gap-4 p-4 transition-colors hover:bg-[var(--dash-hover)]", i % 2 === 1 && "border-l border-[var(--dash-line)]", i > 1 && "border-t border-[var(--dash-line)] lg:border-t-0", i === 2 && "lg:border-l")}>
+          <Link key={k.id} href={k.href} className={cn("cck-card cck-card-hover group flex min-h-[120px] flex-col justify-between gap-4 p-4", toneClass(toneCycle(i)))}>
             <span className="flex items-center gap-1.5 text-[12.5px] text-ink-muted"><DashIcon name={kpiIcon[k.id]} className="size-3.5" />{k.label}</span>
             <span className="flex items-end justify-between gap-2">
               <span>
-                <span className="block text-[22px] font-medium leading-none text-ink">{k.value}</span>
+                <span className="cck-card-title block text-[26px] leading-none">{k.value}</span>
                 <span className="mt-1.5 block text-[12px] text-ink-muted">{k.sublabel}</span>
               </span>
               <SparkBars values={k.spark} className="hidden sm:block" />

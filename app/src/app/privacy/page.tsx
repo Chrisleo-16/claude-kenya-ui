@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         <Container size="md">
           <div className="space-y-4">
             {sections.map((s, i) => (
-              <section key={s.h} className="grid gap-4 rounded-[1.5rem] border border-sand-2/80 bg-paper-card p-7 sm:grid-cols-[60px_1fr]">
+              <section key={s.h} className="grid gap-4 cck-card tone-paper p-7 sm:grid-cols-[60px_1fr]">
                 <span className="font-display text-4xl text-clay">0{i + 1}</span>
                 <div><h2 className="text-2xl text-ink">{s.h}</h2>{s.p.map((p) => <p key={p} className="mt-3 text-ink-soft">{p}</p>)}</div>
               </section>

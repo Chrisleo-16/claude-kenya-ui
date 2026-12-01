@@ -163,7 +163,7 @@ export function SubmitButton({ children, pending, pendingLabel = "Sending...", c
 
 export function FormCard({ title, children, step }: { title: string; children: ReactNode; step?: string }) {
   return (
-    <section className="rounded-[1.5rem] border border-sand-2/80 bg-paper-card p-6 shadow-[var(--shadow-card)] sm:p-8">
+    <section className="cck-card tone-paper p-6 sm:p-8">
       <div className="mb-6 flex items-center gap-3">
         {step && <span className="grid size-8 place-items-center rounded-full bg-ink font-mono text-xs text-paper-card">{step}</span>}
         <h2 className="text-2xl text-ink">{title}</h2>

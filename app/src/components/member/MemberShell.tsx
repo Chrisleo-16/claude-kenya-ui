@@ -198,7 +198,7 @@ function Sidebar({ path, rail, member, initials, nextUp, onToggle, onNavigate, o
           <DashIcon name="back" />
           {rail ? <span className="sr-only">Back to the site</span> : "Back to the site"}
         </Link>
-        <div className={cn("flex items-center gap-2.5 rounded-[10px] border border-[var(--dash-line)] bg-[var(--dash-surface)] p-2", rail && "justify-center border-0 bg-transparent p-0")}>
+        <div className={cn("flex items-center gap-2.5 cck-card tone-paper p-2", rail && "justify-center border-0 bg-transparent p-0")}>
           <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--dash-bar)] text-[11px] font-medium text-ink">{initials}</span>
           {!rail && (
             <span className="min-w-0 leading-tight">

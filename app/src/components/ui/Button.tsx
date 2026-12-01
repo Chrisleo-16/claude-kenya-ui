@@ -8,12 +8,12 @@ type Size = "md" | "lg" | "sm";
 const base =
   "group inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.005em] transition-[transform,background-color,box-shadow,color] duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-3";
 const variants: Record<Variant, string> = {
-  primary: "bg-clay text-paper-card shadow-[0_10px_24px_-12px_rgba(168,78,45,0.8)] hover:bg-clay-dark hover:shadow-[0_14px_30px_-12px_rgba(143,64,35,0.85)]",
-  secondary: "border-[1.5px] border-ink/80 text-ink hover:bg-ink hover:text-paper-card",
+  primary: "bg-clay text-[var(--t-bg,var(--paper-card))] shadow-[0_10px_24px_-12px_rgba(168,78,45,0.8)] hover:bg-clay-dark hover:shadow-[0_14px_30px_-12px_rgba(143,64,35,0.85)]",
+  secondary: "border-[1.5px] border-ink/80 text-ink hover:bg-ink hover:text-[var(--t-bg,var(--paper-card))]",
   ghost: "text-clay hover:bg-clay/8 underline-offset-4",
   ghostDark: "text-on-dark hover:bg-white/5 hover:text-clay-light",
-  dark: "bg-ink text-paper-card hover:bg-claude-black",
-  light: "bg-paper-card text-ink hover:bg-white shadow-[var(--shadow-card)]",
+  dark: "bg-ink text-[var(--t-bg,var(--paper-card))] hover:opacity-90",
+  light: "bg-[#faf9f5] text-[#141413] hover:bg-white shadow-[var(--shadow-card)]",
 };
 const sizes: Record<Size, string> = {
   sm: "h-9 px-4 text-sm",

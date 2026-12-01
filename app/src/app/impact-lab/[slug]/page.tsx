@@ -33,7 +33,7 @@ export default async function ImpactLabPage({ params }: PageProps<"/impact-lab/[
               <h1 className="mt-5 text-[2.8rem] leading-[1] tracking-[-0.02em] text-ink sm:text-7xl">{lab.title}</h1>
               <p className="mt-5 text-lg text-ink-soft">{lab.venue}</p>
             </div>
-            <div className="relative overflow-hidden rounded-[1.75rem] bg-clay p-7 text-paper-card shadow-[var(--shadow-lift)]">
+            <div className="relative overflow-hidden cck-card tone-clay p-7">
               <BeadRing size={300} className="pointer-events-none absolute -right-16 -top-16 opacity-30 [&_circle]:fill-paper-card" />
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-on-band-soft">Champion</p>
               <p className="mt-2 font-display text-6xl ">{lab.champion}</p>
@@ -58,7 +58,7 @@ export default async function ImpactLabPage({ params }: PageProps<"/impact-lab/[
           <h2 className="text-5xl text-ink">Tracks and winners</h2>
           <ol className="mt-10 grid gap-5 md:grid-cols-3">
             {lab.tracks.map((t, i) => (
-              <li key={t.name} className="relative overflow-hidden rounded-[1.75rem] border border-sand-2/80 bg-paper-card p-7">
+              <li key={t.name} className="relative overflow-hidden cck-card tone-paper p-7">
                 <span aria-hidden="true" className="absolute -right-2 -top-6 font-display text-[7rem] text-sand">{i + 1}</span>
                 <p className="relative font-mono text-[11px] uppercase tracking-[0.2em] text-clay">Track</p>
                 <h3 className="relative mt-2 text-3xl text-ink">{t.name}</h3>
@@ -69,7 +69,7 @@ export default async function ImpactLabPage({ params }: PageProps<"/impact-lab/[
             ))}
           </ol>
           <div className="mt-16 grid gap-10 lg:grid-cols-2 lg:items-center">
-            <Photo photo={media.laptops} className="aspect-[4/3] rounded-[1.75rem]" sizes="(min-width: 1024px) 45vw, 100vw" />
+            <Photo photo={media.laptops} className="aspect-[4/3] rounded-[var(--card-radius)]" sizes="(min-width: 1024px) 45vw, 100vw" />
             <div>
               <div className="flex flex-wrap gap-3">
                 <ButtonLink href={`/events/${lab.eventSlug}`} arrow>See the event</ButtonLink>

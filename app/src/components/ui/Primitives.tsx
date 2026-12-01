@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/format";
+import { toneClass, type Tone } from "@/lib/tones";
 
 export function Eyebrow({ children, className, tone = "clay" }: { children: ReactNode; className?: string; tone?: "clay" | "light" | "muted" }) {
   const color = tone === "light" ? "text-clay-light" : tone === "muted" ? "text-ink-muted" : "text-clay";
@@ -42,17 +43,27 @@ export function SectionHeader({
 }
 
 export function Chip({ children, className, tone = "sand" }: { children: ReactNode; className?: string; tone?: "sand" | "clay" | "ink" | "outline" }) {
+  // Round 13: one pill style. "sand" is the standard tinted pill; the others keep their emphasis.
   const t = {
-    sand: "bg-sand text-ink-soft",
-    clay: "bg-clay text-paper-card",
-    ink: "bg-ink text-paper-card",
-    outline: "border border-sand-2 text-ink-soft bg-paper-card",
+    sand: "",
+    clay: "!bg-clay !text-[var(--t-bg,var(--paper-card))]",
+    ink: "!bg-ink !text-[var(--t-bg,var(--paper-card))]",
+    outline: "!bg-transparent ring-1 ring-inset ring-sand-2",
   }[tone];
-  return <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium", t, className)}>{children}</span>;
+  return <span className={cn("cck-pill", t, className)}>{children}</span>;
 }
 
-export function Card({ children, className, as: As = "div" }: { children: ReactNode; className?: string; as?: "div" | "article" | "li" | "section" }) {
-  return <As className={cn("rounded-[var(--radius-card)] border border-sand-2/70 bg-paper-card shadow-[var(--shadow-card)]", className)}>{children}</As>;
+/** The site card. Solid tone fill, 20px radius, same-hue edge at 3:1. See .cck-card in globals.css. */
+export function Card({
+  children,
+  className,
+  as: As = "div",
+  tone = "paper",
+  hover,
+  dense,
+  flush,
+}: { children: ReactNode; className?: string; as?: "div" | "article" | "li" | "section"; tone?: Tone; hover?: boolean; dense?: boolean; flush?: boolean }) {
+  return <As className={cn("cck-card", toneClass(tone), hover && "cck-card-hover", dense && "cck-card-dense", flush && "cck-card-flush", className)}>{children}</As>;
 }
 
 /** Big serif numerals and short labels. */

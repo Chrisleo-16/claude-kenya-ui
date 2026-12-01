@@ -6,6 +6,7 @@ import { Calendar } from "@heroui/calendar";
 import { CalendarDate, type DateValue } from "@internationalized/date";
 import type { City, Event, EventKind } from "@/data/types";
 import { cn, formatDate } from "@/lib/format";
+import { cityTone, toneClass } from "@/lib/tones";
 import { EventPoster } from "@/components/ui/EventPoster";
 import { Photo } from "@/components/ui/Photo";
 import { KenyaMap } from "@/components/patterns/Patterns";
@@ -43,7 +44,7 @@ export function EventsExplorer({ events }: { events: Event[] }) {
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
       <div>
-        <div className="flex flex-col gap-4 rounded-[1.5rem] border border-sand-2/80 bg-paper-card p-4 sm:p-5">
+        <div className="flex flex-col gap-4 cck-card tone-paper p-4 sm:p-5">
           <ChipRow label="City" options={cities} value={city} onChange={setCity} counts={counts} />
           <ChipRow label="Format" options={kinds} value={kind} onChange={setKind} />
           {day && (
@@ -57,7 +58,7 @@ export function EventsExplorer({ events }: { events: Event[] }) {
         <p className="mt-6 text-sm text-ink-muted" aria-live="polite">{list.length} {list.length === 1 ? "event" : "events"}</p>
 
         {groups.length === 0 ? (
-          <div className="mt-6 rounded-[1.5rem] border border-dashed border-sand-2 p-10 text-center">
+          <div className="mt-6 rounded-[var(--card-radius)] border border-dashed border-[var(--tone-paper-edge)] p-10 text-center">
             <p className="font-display text-3xl text-ink">Nothing here yet.</p>
             <p className="mt-2 text-ink-soft">No events match those filters. Try another city or format.</p>
             <button type="button" onClick={() => { setCity("All"); setKind("All"); setDay(null); }} className="mt-5 font-semibold text-clay underline underline-offset-4">Reset filters</button>
@@ -69,7 +70,7 @@ export function EventsExplorer({ events }: { events: Event[] }) {
                 {/* Sticky month bar: it tucks under the 68px navbar, covers the rows scrolling beneath it,
                     and is pushed away by the next month when its own section ends. */}
                 <h3 id={`m-${label}`} data-month-bar className="sticky top-[68px] z-20 -mx-3 border-b border-ink/10 bg-paper/95 px-3 py-3 font-mono text-xs uppercase tracking-[0.22em] text-clay backdrop-blur-md sm:-mx-4 sm:px-4">{label}</h3>
-                <ol className="mt-3 space-y-4">
+                <ol className="mt-3 space-y-3">
                   {items.map((e) => <EventRow key={e.id} event={e} />)}
                 </ol>
               </section>
@@ -79,8 +80,8 @@ export function EventsExplorer({ events }: { events: Event[] }) {
       </div>
 
       <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start" aria-label="Calendar and map">
-        <div className="rounded-[1.5rem] border border-sand-2/80 bg-paper-card p-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-clay">Calendar</p>
+        <div className="cck-card tone-paper p-5">
+          <p className="cck-card-label">Calendar</p>
           {/* HeroUI Calendar, themed in src/app/hero.ts. Only days with an event can be chosen;
               they carry a clay bead, and the chosen day fills with clay. */}
           <Calendar
@@ -123,12 +124,12 @@ export function EventsExplorer({ events }: { events: Event[] }) {
           />
           <p className="mt-2 flex items-center gap-2 text-xs text-ink-muted"><span className="size-2 rounded-full bg-clay" /> Days with an event. Select one to filter.</p>
         </div>
-        <div className="relative overflow-hidden rounded-[1.5rem] bg-paper-alt p-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-clay">Where we meet</p>
-          <KenyaMap className="mx-auto mt-2 w-full max-w-[260px]" fill="var(--paper-card)" />
+        <div className="cck-card cck-card-dense tone-paper overflow-hidden">
+          <p className="cck-card-label">Where we meet</p>
+          <KenyaMap className="mx-auto mt-2 w-full max-w-[260px]" fill="var(--paper-alt)" />
           <ul className="mt-2 grid grid-cols-3 gap-2 text-center text-xs">
             {(["Nairobi", "Mombasa", "Kisumu"] as City[]).map((c) => (
-              <li key={c}><button type="button" onClick={() => setCity(c)} className={cn("w-full rounded-full px-2 py-1.5 font-semibold", city === c ? "bg-clay text-paper-card" : "bg-paper-card text-ink hover:text-clay-dark")}>{c}</button></li>
+              <li key={c}><button type="button" onClick={() => setCity(c)} className={cn("w-full rounded-full px-2 py-1.5 font-semibold", city === c ? "bg-ink text-[var(--t-bg)]" : "bg-paper-alt text-ink hover:text-clay-dark")}>{c}</button></li>
             ))}
           </ul>
         </div>
@@ -165,29 +166,29 @@ function EventRow({ event }: { event: Event }) {
   const upcoming = event.status === "upcoming";
   return (
     <li>
-      <Link href={`/events/${event.slug}`} className="group grid grid-cols-[64px_1fr] gap-4 rounded-[1.5rem] border border-transparent p-3 transition-colors hover:border-sand-2 hover:bg-paper-card sm:grid-cols-[84px_1fr_180px] sm:gap-6">
+      <Link href={`/events/${event.slug}`} className={cn("cck-card cck-card-dense cck-card-hover group grid grid-cols-[64px_1fr] gap-4 sm:grid-cols-[84px_1fr_180px] sm:gap-6", toneClass(cityTone(event.city)))}>
         <div className="text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-clay">{formatDate(event.startsAt, { weekday: "short" })}</p>
+          <p className="cck-card-label">{formatDate(event.startsAt, { weekday: "short" })}</p>
           <p className="font-serif text-5xl leading-none text-ink sm:text-6xl">{formatDate(event.startsAt, { day: "numeric" })}</p>
           <p className="mt-1 text-xs font-semibold uppercase text-ink-muted">{formatDate(event.startsAt, { month: "short" })}</p>
         </div>
         <div className="min-w-0 self-center">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="rounded-full bg-paper-alt px-2.5 py-1 font-semibold text-ink-soft">{event.city}</span>
-            <span className="rounded-full bg-paper-alt px-2.5 py-1 font-semibold text-ink-soft">{event.kind}</span>
+            <span className="cck-pill">{event.city}</span>
+            <span className="cck-pill">{event.kind}</span>
             <span className="text-ink-muted">{d.toLocaleTimeString("en-KE", { hour: "numeric", minute: "2-digit", timeZone: "Africa/Nairobi" })}</span>
           </div>
-          <h4 className="mt-2 text-2xl leading-tight text-ink group-hover:text-clay-dark sm:text-[1.7rem]">{event.title}</h4>
-          <p className="mt-1 line-clamp-2 text-[15px] text-ink-soft">{event.summary}</p>
+          <h4 className="cck-card-title mt-2 sm:text-[1.7rem]">{event.title}</h4>
+          <p className="cck-card-body mt-1 line-clamp-2">{event.summary}</p>
           <div className="mt-3 flex items-center gap-3 text-sm">
             {upcoming ? (
-              <span className="inline-flex h-9 items-center rounded-full bg-clay px-4 font-semibold text-paper-card">RSVP on Luma</span>
+              <span className="cck-card-next inline-flex h-9 items-center rounded-full bg-ink px-4 text-[var(--t-bg)]">RSVP on Luma</span>
             ) : (
               <span className="inline-flex h-9 items-center rounded-full border border-sand-2 px-4 font-semibold text-ink-soft">{event.attendees ? `${event.attendees} attended · ` : ""}See recap</span>
             )}
           </div>
         </div>
-        <div className="hidden overflow-hidden rounded-2xl sm:block">
+        <div className="cck-card-media hidden sm:block">
           {event.cover.src ? <Photo photo={event.cover} className="aspect-square" sizes="180px" /> : <EventPoster event={event} size="sm" showDate={false} className="aspect-square p-4" />}
         </div>
       </Link>

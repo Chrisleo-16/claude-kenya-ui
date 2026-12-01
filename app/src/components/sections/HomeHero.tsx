@@ -42,7 +42,7 @@ export function HomeHero({ next, last, serial }: { next: Event | null; last: Eve
 
         {/* Real community photograph: no dark wash, faces stay readable at 390 px. */}
         <figure data-hero style={{ ["--i" as string]: 5 }} className="mt-10 sm:mt-14">
-          <div className="relative overflow-hidden rounded-[1.5rem] sm:rounded-[2rem]">
+          <div className="relative overflow-hidden rounded-[var(--card-radius)]">
             <Photo photo={hero} priority className="aspect-[4/3] sm:aspect-[21/9]" sizes="(min-width: 1280px) 1216px, 100vw" />
             <div aria-hidden="true" className="kikoi absolute inset-x-0 bottom-0 h-2" />
           </div>

@@ -46,7 +46,7 @@ export function DataActions({ email }: { email: string }) {
 
   return (
     <div className="grid gap-5 md:grid-cols-2">
-      <section aria-labelledby="exp-h" className="flex flex-col rounded-[10px] border border-[var(--dash-line)] bg-[var(--dash-surface)] p-5">
+      <section aria-labelledby="exp-h" className="flex flex-col cck-card tone-paper p-5">
         <h2 id="exp-h" className="text-[15px] font-medium text-ink">Download your data</h2>
         <p className="mt-1.5 flex-1 text-[13.5px] text-ink-soft">A zip with your profile, event registrations, Impact Lab teams and submissions, as JSON and CSV.</p>
         {ready ? (

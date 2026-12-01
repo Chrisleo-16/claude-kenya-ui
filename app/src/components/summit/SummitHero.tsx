@@ -56,7 +56,7 @@ export function SummitHero({ facts }: { facts: string[] }) {
         </div>
 
         <figure data-hero style={{ ["--d" as string]: 2 }} className="relative">
-          <Photo photo={media.heroCrowd} priority sizes="(min-width: 1024px) 36vw, 100vw" className="aspect-[4/5] w-full rounded-[2rem] shadow-[var(--shadow-lift)] sm:aspect-[16/11] lg:aspect-[4/5]" />
+          <Photo photo={media.heroCrowd} priority sizes="(min-width: 1024px) 36vw, 100vw" className="aspect-[4/5] w-full rounded-[var(--card-radius)] shadow-[var(--shadow-lift)] sm:aspect-[16/11] lg:aspect-[4/5]" />
           <figcaption className="mt-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
             <span>{media.heroCrowd.caption}</span>
             <span>28 Feb 2026</span>

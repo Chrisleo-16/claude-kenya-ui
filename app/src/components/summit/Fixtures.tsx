@@ -5,6 +5,7 @@
  * Only events with a verified photo show a photo; every other ticket shows our own woven
  * artwork with the city code, so no photo is ever attached to the wrong event.
  */
+import { cityTone, toneClass } from "@/lib/tones";
 import Link from "next/link";
 import Image from "next/image";
 import { EventPoster } from "@/components/ui/EventPoster";
@@ -34,26 +35,26 @@ function Stub({ e }: { e: Event }) {
   const cover = e.cover.src;
   return (
     <li className="w-[17rem] shrink-0 snap-start sm:w-[18.5rem]">
-      <Link href={`/events/${e.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[14px] bg-claude-black text-on-dark shadow-[0_24px_40px_-28px_rgba(20,20,19,.9)] transition-transform duration-300 [transition-timing-function:var(--ease-ui)] hover:-translate-y-1.5">
+      <Link href={`/events/${e.slug}`} className={`cck-card cck-card-flush cck-card-hover group flex h-full flex-col ${toneClass(cityTone(e.city))}`}>
         <div className="relative aspect-[4/3] overflow-hidden">
           {cover ? (
             <Image src={cover} alt={e.cover.alt} fill sizes="300px" className={`object-cover transition-[filter,transform] duration-500 group-hover:scale-[1.04] ${past ? "grayscale group-hover:grayscale-0" : ""}`} />
           ) : (
             <EventPoster event={e} size="md" showDate={false} className="absolute inset-0 pt-12 transition-transform duration-500 group-hover:scale-[1.04]" />
           )}
-          <span className="absolute left-3 top-3 rounded-full bg-claude-black/80 px-2.5 py-1 text-[11px] font-medium uppercase text-on-dark backdrop-blur-sm">{past ? "Recap" : "Upcoming"}</span>
+          <span className="absolute left-3 top-3 rounded-full bg-claude-black/80 px-2.5 py-1 text-[11px] font-medium uppercase text-[#faf9f5] backdrop-blur-sm">{past ? "Recap" : "Upcoming"}</span>
         </div>
         <div className="flex flex-1">
-          <div className="cck-notch flex w-[4.75rem] shrink-0 flex-col items-center justify-center bg-paper-card py-4 text-ink" style={{ ["--notch-bg" as string]: "var(--paper)" }}>
+          <div className="flex w-[4.75rem] shrink-0 flex-col items-center justify-center py-4 text-ink">
             <span className="text-[11px] font-medium uppercase text-ink-soft">{formatDate(e.startsAt, { month: "short" })}</span>
             <span className="cck-poster text-[44px]">{formatDate(e.startsAt, { day: "numeric" })}</span>
             <span className="text-[11px] text-ink-soft">{formatDate(e.startsAt, { year: "numeric" })}</span>
           </div>
-          <div aria-hidden="true" className="w-0 border-l-2 border-dashed border-claude-black/25 bg-paper-card" />
+          <div aria-hidden="true" className="my-3 w-0 border-l-2 border-dashed border-sand-2" />
           <div className="flex min-w-0 flex-1 flex-col p-4">
-            <p className="text-[11px] font-medium uppercase text-on-dark-faint">{e.city} · {e.kind}</p>
-            <p className="mt-2 line-clamp-3 text-[16px] font-medium leading-snug">{e.title.replace(/^(Nairobi|Mombasa|Kisumu) \| /, "")}</p>
-            <span className="mt-auto inline-flex w-fit items-center gap-1 rounded-full border border-on-dark-faint/50 px-3 py-1 text-[12px] font-medium transition-colors duration-200 group-hover:border-claude-orange group-hover:bg-claude-orange group-hover:text-claude-black">
+            <p className="cck-card-label">{e.city} · {e.kind}</p>
+            <p className="cck-card-title mt-2 line-clamp-3 text-[1.15rem]">{e.title.replace(/^(Nairobi|Mombasa|Kisumu) \| /, "")}</p>
+            <span className="mt-auto inline-flex w-fit items-center gap-1 rounded-full border border-sand-2 px-3 py-1 text-[12px] font-medium transition-colors duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-[var(--t-bg)]">
               More info <span aria-hidden="true" className="cck-arrow">›</span>
             </span>
           </div>
@@ -79,7 +80,7 @@ export function Fixtures({ events, next, seasonLabel }: { events: Event[]; next:
         </div>
 
         {/* Next fixture: one large dark ticket. */}
-        <div data-reveal className="mt-14 grid overflow-hidden rounded-[18px] bg-claude-black text-on-dark lg:grid-cols-[1fr_15rem]">
+        <div data-reveal className="mt-14 grid overflow-hidden rounded-[var(--card-radius)] border border-[var(--tone-ink-edge)] bg-claude-black text-on-dark lg:grid-cols-[1fr_15rem]">
           <div className="cck-grain-dark relative isolate overflow-hidden p-7 sm:p-10">
             <ContourField className="pointer-events-none absolute inset-0 -z-10 h-full w-full" stroke="var(--claude-orange)" strokeOpacity={0.16} rings={14} />
             <p className="text-[12px] font-medium uppercase text-claude-orange">Next fixture</p>

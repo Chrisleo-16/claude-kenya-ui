@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cityTone, toneClass } from "@/lib/tones";
 import Link from "next/link";
 import { CtaBand, PageHero } from "@/components/sections/Shared";
 import { PhotoWall } from "@/components/gallery/Lightbox";
@@ -33,12 +34,12 @@ export default async function GalleryPage() {
               const ready = a.photos.filter((p) => p.src).length;
               return (
                 <li key={a.id}>
-                  <Link href={`/events/${a.eventSlug}`} className="group block overflow-hidden rounded-[1.5rem] bg-paper-card shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
+                  <Link href={`/events/${a.eventSlug}`} className={`cck-card cck-card-flush cck-card-hover group block h-full ${toneClass(cityTone(ev.city))}`}>
                     <EventPoster event={ev} size="sm" showDate={false} className="aspect-[4/3]" />
                     <div className="p-5">
-                      <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-clay">{formatDate(a.date, { day: "numeric", month: "short", year: "numeric" })}</p>
-                      <h3 className="mt-1 text-xl leading-snug text-ink group-hover:text-clay-dark">{a.title}</h3>
-                      <p className="mt-2 text-sm text-ink-muted">{ready ? `${ready} photos` : "Photos being uploaded"}</p>
+                      <p className="cck-card-label">{formatDate(a.date, { day: "numeric", month: "short", year: "numeric" })}</p>
+                      <h3 className="cck-card-title mt-1 text-xl">{a.title}</h3>
+                      <p className="cck-card-body mt-2 text-sm">{ready ? `${ready} photos` : "Photos being uploaded"}</p>
                     </div>
                   </Link>
                 </li>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/format";
+import { toneClass, type Tone } from "@/lib/tones";
 import { filterLabel, kindLabel, levels, type Resource, type ResourceKind, type ResourceLevel } from "@/data/resources";
 import { Mascot } from "./Mascot";
 
@@ -40,7 +41,7 @@ export function ResourcesLibrary({ items }: { items: Resource[] }) {
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search guides, docs and tools"
             autoComplete="off"
-            className="h-11 w-full rounded-[10px] border border-[var(--lib-edge)] bg-[var(--lib-card)] pl-10 pr-3 text-[15px] text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay"
+            className="h-11 w-full rounded-full border border-[var(--tone-paper-edge)] bg-paper-card pl-10 pr-4 text-[15px] text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay"
           />
         </div>
         <div role="group" aria-label="Filter by type" className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 lg:pb-0">
@@ -62,17 +63,17 @@ export function ResourcesLibrary({ items }: { items: Resource[] }) {
         <section aria-labelledby="featured-h" className="mt-4">
           <h2 id="featured-h" className="text-[13px] font-medium text-ink-muted">Start here</h2>
           <ul className="mt-3 grid gap-3 md:grid-cols-3">
-            {featured.map((r) => <li key={r.id}><Card r={r} large /></li>)}
+            {featured.map((r, i) => <li key={r.id}><Card r={r} large index={i} /></li>)}
           </ul>
         </section>
       )}
 
       {matches.length === 0 ? (
-        <div className="mt-6 flex flex-col items-center rounded-[10px] border border-dashed border-[var(--lib-edge)] px-6 py-14 text-center">
+        <div className="mt-6 flex flex-col items-center rounded-[var(--card-radius)] border border-dashed border-[var(--tone-paper-edge)] px-6 py-14 text-center">
           <Mascot className="h-9 w-auto text-ink-muted" />
           <p className="cck-lib-title mt-5 text-[1.35rem] text-ink">Claude could not find that.</p>
           <p className="mt-1.5 max-w-sm text-[15px] text-ink-muted">Nothing matches {query ? <>&ldquo;{q.trim()}&rdquo;</> : "those filters"}. Try a shorter word, or clear the filters.</p>
-          <button type="button" onClick={reset} className="mt-5 inline-flex h-10 items-center rounded-[8px] bg-ink px-4 text-[14px] font-medium text-paper hover:opacity-90">Clear search and filters</button>
+          <button type="button" onClick={reset} className="mt-5 inline-flex h-10 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-paper hover:opacity-90">Clear search and filters</button>
         </div>
       ) : (
         <div className="mt-8 space-y-10">
@@ -81,7 +82,7 @@ export function ResourcesLibrary({ items }: { items: Resource[] }) {
             if (!group.length) return null;
             return (
               <section key={l.id} aria-labelledby={`lvl-${l.id}`}>
-                <div className="flex items-baseline justify-between gap-4 border-b border-[var(--lib-edge)]/50 pb-2.5">
+                <div className="flex items-baseline justify-between gap-4 border-b border-sand-2 pb-2.5">
                   <h2 id={`lvl-${l.id}`} className="cck-lib-title text-[1.35rem] text-ink">{l.label}<span className="ml-2 text-[13px] font-normal text-ink-muted">{group.length}</span></h2>
                   <p className="hidden text-[13px] text-ink-muted sm:block">{l.blurb}</p>
                 </div>
@@ -104,9 +105,9 @@ function Chip({ children, active, onClick, count, subtle }: { children: React.Re
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[8px] border px-3 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay",
-        active ? "border-ink bg-ink text-paper" : "border-[var(--lib-edge)] bg-transparent text-ink-soft hover:bg-[var(--lib-hover)] hover:text-ink",
-        subtle && "h-7",
+        "inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay",
+        active ? "border-ink bg-ink text-paper" : "border-[var(--tone-paper-edge)] bg-transparent text-ink-soft hover:bg-paper-card hover:text-ink",
+        subtle && "h-8 px-3.5",
       )}
     >
       {children}
@@ -115,24 +116,27 @@ function Chip({ children, active, onClick, count, subtle }: { children: React.Re
   );
 }
 
-function Card({ r, large }: { r: Resource; large?: boolean }) {
+const kindTone: Record<ResourceKind, Tone> = { guide: "oat", official: "lavender", community: "sage", tool: "blush" };
+const featuredTone: Tone[] = ["ink", "clay", "lavender"];
+
+function Card({ r, large, index = 0 }: { r: Resource; large?: boolean; index?: number }) {
+  const tone = large ? featuredTone[index % featuredTone.length] : kindTone[r.kind];
   const body = (
     <>
-      <span className="flex items-center justify-between gap-2 text-[12px]">
-        <span className="inline-flex h-6 items-center rounded-[6px] bg-[var(--lib-hover)] px-2 font-medium text-ink-soft">{kindLabel[r.kind]}</span>
-        <span className="text-ink-muted">{r.meta}</span>
+      <span className="flex items-center justify-between gap-2">
+        <span className="cck-card-label">{kindLabel[r.kind]}</span>
+        <span className="cck-card-label">{r.meta}</span>
       </span>
-      <span className={cn("cck-lib-title mt-3 flex items-start justify-between gap-2 text-ink", large ? "text-[1.3rem] leading-snug" : "text-[1.1rem] leading-snug")}>
-        <span>{r.title}</span>
-        <span aria-hidden="true" className="mt-0.5 shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5">{r.external ? "↗" : "→"}</span>
+      <span className={cn("cck-card-foot block", large ? "pt-10" : "pt-6")}>
+        <span className={cn("cck-card-title flex items-start justify-between gap-2", large ? "text-[1.6rem]" : "text-[1.25rem]")}>
+          <span>{r.title}</span>
+          <span aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--t-soft)] transition-transform group-hover:translate-x-0.5">{r.external ? "↗" : "→"}</span>
+        </span>
+        <span className="cck-card-body mt-2 block">{r.reason}</span>
       </span>
-      <span className="mt-1.5 block text-[14px] leading-relaxed text-ink-muted">{r.reason}</span>
       {r.external && <span className="sr-only"> (opens in a new tab)</span>}
     </>
   );
-  const cls = cn(
-    "group flex h-full flex-col rounded-[10px] border border-[var(--lib-edge)] bg-[var(--lib-card)] p-4 transition-colors hover:bg-[var(--lib-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay",
-    large && "p-5",
-  );
+  const cls = cn("cck-card cck-card-hover group flex h-full flex-col", toneClass(tone), large ? "min-h-[230px]" : "min-h-[180px] cck-card-dense");
   return r.external ? <a href={r.href} target="_blank" rel="noopener noreferrer" className={cls}>{body}</a> : <Link href={r.href} className={cls}>{body}</Link>;
 }
