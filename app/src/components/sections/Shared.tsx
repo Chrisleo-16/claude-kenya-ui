@@ -21,7 +21,6 @@ export function PageHero({
   return (
     <section className={cn("relative isolate overflow-hidden", tone === "paper" && "bg-paper", tone === "clay" && "bg-clay text-paper-card", tone === "ink" && "bg-night text-on-dark")}>
       <Contours className="pointer-events-none absolute -right-56 -top-72 -z-10 size-[1000px]" stroke={dark ? "rgba(251,247,240,0.16)" : "var(--sand-2)"} />
-      <div aria-hidden="true" className={cn("absolute inset-y-0 left-0 -z-10 w-2 sm:w-3", "kikoi-v")} />
       <Container className="relative grid gap-12 pb-16 pt-14 sm:pb-20 sm:pt-20 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
         <div>
           <div data-hero style={{ ["--i" as string]: 0 }}><Eyebrow tone={dark ? "light" : "clay"}>{eyebrow}</Eyebrow></div>

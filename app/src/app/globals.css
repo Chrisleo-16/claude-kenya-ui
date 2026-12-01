@@ -185,18 +185,6 @@ p {
   );
 }
 
-/* Kikoi as horizontal bands, for card tops and vertical accents */
-.kikoi-v {
-  background: repeating-linear-gradient(
-    180deg,
-    var(--clay) 0 10px,
-    var(--paper) 10px 12px,
-    var(--ink) 12px 15px,
-    var(--paper) 15px 17px,
-    var(--clay-light) 17px 24px,
-    var(--sand) 24px 27px
-  );
-}
 
 /* Beadwork dots: a quiet field for section backgrounds */
 .beads-field {
@@ -637,7 +625,3 @@ html.dark .cm-root {
 /* Round 8: the codes line of the wide KE mark fades as the mark shrinks into the navbar (GSAP tweens --codes). */
 .ke-mark-wide { -webkit-mask-image: linear-gradient(to bottom, #000 61%, rgb(0 0 0 / var(--codes, 1)) 61%); mask-image: linear-gradient(to bottom, #000 61%, rgb(0 0 0 / var(--codes, 1)) 61%); }
 .ke-mark-tall { -webkit-mask-image: linear-gradient(to bottom, #000 86%, rgb(0 0 0 / var(--codes, 1)) 86%); mask-image: linear-gradient(to bottom, #000 86%, rgb(0 0 0 / var(--codes, 1)) 86%); }
-/* Until the hero script runs, the navbar mark on the home page stays hidden so it does not flash before the hero docks. */
-@media (prefers-reduced-motion: no-preference) {
-  html:has([data-ke-hero]) [data-site-logo]:not([style*="visibility"]) { visibility: hidden; }
-}

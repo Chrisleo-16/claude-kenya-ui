@@ -27,6 +27,18 @@ export function SiteHeader() {
   // The page behind the mobile menu stays put; the menu panel scrolls on its own.
   useScrollLock(open);
   const shell = useRef<HTMLDivElement>(null);
+  // Belt and braces for the home hero hand-over: away from the home page nothing may keep the bar logo hidden.
+  useEffect(() => {
+    if (pathname === "/") return;
+    const show = () => {
+      const logo = shell.current?.querySelector<HTMLElement>("[data-site-logo]");
+      logo?.style.removeProperty("opacity");
+      logo?.style.removeProperty("visibility");
+    };
+    show();
+    const id = requestAnimationFrame(show);
+    return () => cancelAnimationFrame(id);
+  }, [pathname]);
 
   // The navbar sits under the announcement bar until it sticks, so the fixed HeroUI menu
   // is offset by the navbar's distance from the top of the viewport when it opens.
@@ -94,7 +106,17 @@ export function SiteHeader() {
         >
           <NavbarBrand className="shrink-0 grow-0 basis-auto">
             {/* Round 8: the KE mark is the logo on every page; on the home page the hero mark shrinks into this slot. */}
-            <Link href="/" data-site-logo className="block rounded-lg py-1 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay" aria-label="Claude Community Kenya home">
+            <Link
+              href="/"
+              data-site-logo
+              // Only the home page hides the bar logo at first: its hero mark is the logo there and flies into
+              // this slot on scroll (the hero script then shows it). Every other page shows it straight away.
+              className={cn(
+                "block rounded-lg py-1 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay",
+                pathname === "/" && "motion-safe:invisible",
+              )}
+              aria-label="Claude Community Kenya home"
+            >
               <KeNavMark className="block h-[30px] w-auto text-ink sm:h-[34px]" />
               <span className="sr-only">Claude Community Kenya</span>
             </Link>

@@ -23,6 +23,7 @@ import { CLAWD_BODY } from "@/components/ui/Clawd";
 import { KE_MARK, type KeMarkLayout } from "./keMarkGeometry";
 import { cityChapters } from "@/data/cities";
 import { KE_NAV_ROW } from "@/components/layout/Logo";
+import { getLenis } from "./SummitMotion";
 
 /**
  * Round 7: the NBO, KSM and MBA codes link to the city chapter pages. Each link is a transparent box over
@@ -130,7 +131,7 @@ export function KeHero() {
     if (!el) return;
     const layer = el.querySelector<HTMLElement>("[data-ke-layer]");
     if (!layer) return;
-    const { gsap } = motion();
+    const { gsap, ScrollTrigger } = motion();
     const mm = gsap.matchMedia();
 
     LAYOUTS.forEach(({ id, mq }) => {
@@ -160,32 +161,84 @@ export function KeHero() {
           return { x: g.left - left, y: g.top - h.top - top, s: g.height / rowH };
         };
 
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            start: 0,
-            end: () => window.innerHeight,
-            scrub: true,
-            invalidateOnRefresh: true,
-            onLeave: () => video?.pause(),
-            onEnterBack: play,
-          },
-        });
+        // The start state, written out so the top of the page always shows the mark exactly where CSS put it.
+        const HOME = { x: 0, y: 0, scale: 1, transformOrigin: "0 0" };
+        const logo = document.querySelector<HTMLElement>("[data-site-logo]");
+        const codes = mark.querySelectorAll("[data-ke-code]");
+
+        const tl = gsap.timeline({ defaults: { ease: "none" }, paused: true });
         tl.fromTo(
           mark,
-          { x: 0, y: 0, scale: 1, transformOrigin: "0 0" },
-          { x: () => geo().x, y: () => geo().y, scale: () => geo().s, ease: "power1.out", duration: 1 },
+          { ...HOME },
+          { x: () => geo().x, y: () => geo().y, scale: () => geo().s, ease: "power1.out", duration: 1, immediateRender: false },
           0,
         )
           // The NBO KSM MBA line fades out on the way up, so only the Claude and KE row docks in the bar.
-          .fromTo(mark, { "--codes": 1 }, { "--codes": 0, duration: 0.35 }, wide ? 0.4 : 0.3)
-          .fromTo(mark.querySelectorAll("[data-ke-code]"), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2 }, wide ? 0.4 : 0.3)
+          .fromTo(mark, { "--codes": 1 }, { "--codes": 0, duration: 0.35, immediateRender: false }, wide ? 0.4 : 0.3)
+          .fromTo(codes, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2, immediateRender: false }, wide ? 0.4 : 0.3)
           // Wide: the row lands on the navbar mark, then a short in-place crossfade. Tall (phones): the stacked
           // mark is a different shape, so it fades out before it gets small and the bar mark fades in over it.
-          .to(mark, { autoAlpha: 0, duration: wide ? 0.12 : 0.18 }, wide ? 0.88 : 0.62);
+          .fromTo(mark, { autoAlpha: 1 }, { autoAlpha: 0, duration: wide ? 0.12 : 0.18, immediateRender: false }, wide ? 0.88 : 0.62);
         // As on the reference, the big mark is the logo: the navbar logo stays hidden until it lands.
-        const logo = document.querySelector("[data-site-logo]");
-        if (logo) tl.fromTo(logo, { autoAlpha: 0 }, { autoAlpha: 1, duration: wide ? 0.12 : 0.2 }, wide ? 0.88 : 0.7);
+        if (logo) tl.fromTo(logo, { autoAlpha: 0 }, { autoAlpha: 1, duration: wide ? 0.12 : 0.2, immediateRender: false }, wide ? 0.88 : 0.7);
+
+        // Back at the top (any route there: slow scroll, a fast fling, Home, Lenis, a resize), put every
+        // piece back on its start values explicitly instead of trusting the last scrubbed frame.
+        const scrollY = () => getLenis()?.scroll ?? window.scrollY;
+        // The navbar logo is written straight to its style, not with gsap.set: a set made inside a refresh can be
+        // recorded by another section's GSAP context, and reverting that context later would hide the logo again
+        // on the next page. The cleanup below clears it by hand.
+        const toTop = () => {
+          tl.progress(0, true);
+          gsap.set(mark, { ...HOME, autoAlpha: 1, "--codes": 1 });
+          gsap.set(codes, { autoAlpha: 1 });
+          if (logo) {
+            logo.style.visibility = "hidden";
+            logo.style.opacity = "0";
+          }
+        };
+        const st = ScrollTrigger.create({
+          animation: tl,
+          start: 0,
+          end: () => window.innerHeight,
+          scrub: true,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            if (self.progress <= 0.0015 || scrollY() <= 1) toTop();
+          },
+          onRefresh: (self) => {
+            if (self.progress <= 0.0015 || scrollY() <= 1) toTop();
+          },
+          onLeave: () => video?.pause(),
+          onEnterBack: play,
+        });
+        toTop();
+        tl.progress(st.progress);
+
+        // A scroll that settles a pixel or so short of the top snaps the rest of the way.
+        const settle = () => {
+          const y = window.scrollY;
+          if (y > 0 && y <= 2) {
+            const lenis = getLenis();
+            if (lenis) lenis.scrollTo(0, { immediate: true });
+            else window.scrollTo(0, 0);
+          }
+          if (window.scrollY <= 1) toTop();
+        };
+        window.addEventListener("scrollend", settle);
+        ScrollTrigger.addEventListener("scrollEnd", settle);
+
+        // Measure again once the video's size is known and after the web fonts settle.
+        const refresh = () => ScrollTrigger.refresh();
+        video?.addEventListener("loadedmetadata", refresh, { once: true });
+        document.fonts?.ready.then(refresh);
+
+        return () => {
+          window.removeEventListener("scrollend", settle);
+          ScrollTrigger.removeEventListener("scrollEnd", settle);
+          video?.removeEventListener("loadedmetadata", refresh);
+          st.kill();
+        };
       });
     });
 
@@ -193,7 +246,19 @@ export function KeHero() {
       el.querySelectorAll("video").forEach((v) => v.pause());
     });
 
-    return () => mm.revert();
+    return () => {
+      mm.revert();
+      // Sets made from scroll callbacks are not part of the context, so clear them by hand. The navbar logo
+      // above all: Next keeps this page in the DOM, hidden, after you navigate, and the logo must show there.
+      const { gsap: g } = motion();
+      g.set(el.querySelectorAll("[data-ke-mark]"), { clearProps: "transform,transformOrigin,opacity,visibility,--codes" });
+      g.set(el.querySelectorAll("[data-ke-code]"), { clearProps: "opacity,visibility" });
+      const logo = document.querySelector<HTMLElement>("[data-site-logo]");
+      if (logo) {
+        logo.style.removeProperty("opacity");
+        logo.style.removeProperty("visibility");
+      }
+    };
   }, []);
 
   return (

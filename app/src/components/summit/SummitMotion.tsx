@@ -12,6 +12,14 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import { motion, EASE, MQ, SCRUB } from "@/lib/motion";
 
+let current: Lenis | null = null;
+/** The live Lenis instance on desktop, or null (touch, reduced motion, other pages). */
+export const getLenis = () => current;
+
+const SCROLL_KEYS = new Set(["Home", "End", "PageUp", "PageDown", " ", "ArrowUp", "ArrowDown"]);
+const isEditable = (t: EventTarget | null) =>
+  t instanceof HTMLElement && Boolean(t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="dialog"], dialog'));
+
 export function SummitMotion() {
   useEffect(() => {
     const { gsap, ScrollTrigger } = motion();
@@ -24,7 +32,24 @@ export function SummitMotion() {
         // Never take wheel or touch from inside an overlay: its own panels scroll natively.
         prevent: (node) => Boolean(node.closest?.('[role="dialog"], [role="alertdialog"], dialog, [cmdk-root], [data-lenis-prevent]')),
       });
+      current = lenis;
       lenis.on("scroll", ScrollTrigger.update);
+      // Keyboard scrolling is native. Drop any wheel glide still in flight first, or Lenis would pull the
+      // page back towards its old target (Home could stop part way down). Home and End go all the way.
+      const onKey = (e: KeyboardEvent) => {
+        if (!SCROLL_KEYS.has(e.key) || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || isEditable(e.target)) return;
+        if (lenis.isStopped) return;
+        if (e.key === "Home" || e.key === "End") {
+          e.preventDefault();
+          lenis.scrollTo(e.key === "Home" ? 0 : lenis.limit, { duration: 0.9 });
+          return;
+        }
+        if (lenis.isScrolling === "smooth") {
+          lenis.stop();
+          lenis.start();
+        }
+      };
+      window.addEventListener("keydown", onKey);
       const raf = (t: number) => lenis.raf(t * 1000);
       gsap.ticker.add(raf);
       gsap.ticker.lagSmoothing(0);
@@ -35,6 +60,8 @@ export function SummitMotion() {
       mo.observe(html, { attributes: true, attributeFilter: ["class"] });
       return () => {
         mo.disconnect();
+        window.removeEventListener("keydown", onKey);
+        if (current === lenis) current = null;
         gsap.ticker.remove(raf);
         gsap.ticker.lagSmoothing(500, 33);
         lenis.destroy();
