@@ -2,6 +2,7 @@
 
 import * as AlertDialog from "@radix-ui/react-alert-dialog";
 import { useState } from "react";
+import { useScrollLock } from "@/hooks/useScrollLock";
 import { submitForm } from "@/lib/api";
 import { useErrorModal } from "@/components/states/ErrorModalProvider";
 import { ClaudeThinking } from "@/components/ui/ClaudeThinking";
@@ -13,6 +14,7 @@ export function DataActions({ email }: { email: string }) {
   const [exporting, setExporting] = useState(false);
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
+  useScrollLock(open);
   const [confirm, setConfirm] = useState("");
   const [deleting, setDeleting] = useState(false);
 

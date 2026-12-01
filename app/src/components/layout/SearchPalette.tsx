@@ -8,6 +8,7 @@ import { Command } from "cmdk";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { SearchItem } from "@/lib/search-index";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 const GROUPS: SearchItem["group"][] = ["Pages", "Events", "Learn", "Blog"];
 
@@ -18,6 +19,8 @@ export function openSearch() {
 export function SearchPalette({ items }: { items: SearchItem[] }) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
+  // The page behind stays put while the palette is open; the results list scrolls on its own.
+  useScrollLock(open);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -59,7 +62,7 @@ export function SearchPalette({ items }: { items: SearchItem[] }) {
         />
         <kbd className="hidden rounded-md border border-sand-2 bg-paper px-1.5 py-0.5 font-mono text-[11px] text-ink-muted sm:block">Esc</kbd>
       </div>
-      <Command.List className="max-h-[56vh] overflow-y-auto p-2">
+      <Command.List data-lenis-prevent className="max-h-[min(56vh,32rem)] overflow-y-auto overscroll-contain p-2 [-webkit-overflow-scrolling:touch]">
         <Command.Empty className="px-4 py-10 text-center text-ink-soft">
           <span className="block font-display text-2xl text-ink">Nothing found.</span>
           Nothing matches that yet. Try a city, a guide, or an event name.
@@ -85,7 +88,7 @@ export function SearchPalette({ items }: { items: SearchItem[] }) {
       </Command.List>
       <div className="flex items-center justify-between border-t border-sand-2 bg-paper px-5 py-2.5 font-mono text-[11px] text-ink-muted">
         <span>↑ ↓ to move · ↵ to open</span>
-        <span>Tafuta · Search</span>
+        <span>Esc to close</span>
       </div>
     </Command.Dialog>
   );

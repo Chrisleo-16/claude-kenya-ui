@@ -14,6 +14,7 @@ import * as AlertDialog from "@radix-ui/react-alert-dialog";
 import type { FriendlyError } from "@/lib/errors";
 import { BeadRing } from "@/components/patterns/Patterns";
 import { cn } from "@/lib/format";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 export interface ErrorModalProps {
   error: FriendlyError | null;
@@ -48,6 +49,7 @@ const secondaryCls =
   "inline-flex h-11 items-center justify-center rounded-full border-[1.5px] border-ink/70 px-5 text-[15px] font-semibold text-ink hover:bg-ink hover:text-paper-card";
 
 export function ErrorModal({ error: e, open, onClose, onPrimary, onSecondary, busy, details }: ErrorModalProps) {
+  useScrollLock(open && !!e);
   const primaryRef = useRef<HTMLButtonElement>(null);
   return (
     <AlertDialog.Root open={open && !!e} onOpenChange={(o) => { if (!o) onClose(); }}>
@@ -55,7 +57,8 @@ export function ErrorModal({ error: e, open, onClose, onPrimary, onSecondary, bu
         <AlertDialog.Overlay className="animate-fade fixed inset-0 z-[400] bg-night/55 backdrop-blur-[3px]" />
         <AlertDialog.Content
           onOpenAutoFocus={(ev) => { ev.preventDefault(); primaryRef.current?.focus(); }}
-          className="animate-rise fixed left-1/2 top-1/2 z-[401] max-h-[92dvh] w-[min(92vw,34rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[1.75rem] text-ink focus:outline-none"
+          data-lenis-prevent
+          className="animate-rise fixed left-1/2 top-1/2 z-[401] max-h-[92dvh] overscroll-contain w-[min(92vw,34rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[1.75rem] text-ink focus:outline-none"
         >
           {e && (
             <div className="relative overflow-hidden rounded-[1.75rem] border border-sand-2 bg-paper-card shadow-[0_40px_80px_-30px_rgba(35,32,27,0.55)]">

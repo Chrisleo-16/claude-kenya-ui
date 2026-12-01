@@ -4,11 +4,13 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Photo } from "@/data/types";
 import { cn } from "@/lib/format";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 /** Masonry wall of real photos with an accessible lightbox (native dialog: focus trap and Escape for free). */
 export function PhotoWall({ photos }: { photos: Photo[] }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
+  useScrollLock(index !== null);
   const open = (i: number) => { setIndex(i); ref.current?.showModal(); };
   const close = () => ref.current?.close();
   const step = useCallback((d: number) => setIndex((i) => (i === null ? i : (i + d + photos.length) % photos.length)), [photos.length]);
@@ -37,7 +39,7 @@ export function PhotoWall({ photos }: { photos: Photo[] }) {
           </li>
         ))}
       </ul>
-      <dialog ref={ref} onClose={() => setIndex(null)} aria-label="Photo viewer" className="m-auto max-h-[92vh] w-[min(1100px,94vw)] overflow-visible bg-transparent p-0 backdrop:bg-night/85 backdrop:backdrop-blur-sm">
+      <dialog ref={ref} onClose={() => setIndex(null)} aria-label="Photo viewer" data-lenis-prevent className="overscroll-contain m-auto max-h-[92vh] w-[min(1100px,94vw)] overflow-visible bg-transparent p-0 backdrop:bg-night/85 backdrop:backdrop-blur-sm">
         {current && (
           <figure className="relative">
             <div className="kanga-frame overflow-hidden rounded-sm bg-night p-0">

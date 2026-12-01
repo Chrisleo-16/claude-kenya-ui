@@ -349,6 +349,9 @@ p {
 /* Intro splash (ported from /loader-prototype v2)                    */
 /* ---------------------------------------------------------------- */
 html.scroll-locked, html.scroll-locked body { overflow: hidden; }
+/* Round 7: a modal, drawer or the search palette is open (useScrollLock). The page keeps its place; the scrollbar width is padded back. */
+html.modal-open, html.modal-open body { overflow: hidden; overscroll-behavior: none; }
+html.modal-open body { padding-right: var(--scrollbar-comp, 0px); }
 #cck-loader { display: none; position: fixed; inset: 0; z-index: 1000; overflow: hidden; }
 html[data-intro="play"] #cck-loader, html[data-intro="reduced"] #cck-loader { display: block; }
 #cck-veil {
@@ -621,3 +624,12 @@ html.dark .cm-root {
 @media (prefers-reduced-motion: reduce) {
   .cm-pulse, .cm-waves, .cm-bob { animation: none !important; }
 }
+
+/* Round 7: the NBO, KSM and MBA codes in the KE hero link to the city pages. A glow inside the mask and a bar under the code on hover or focus. */
+.ke-glow { background: #fff; opacity: 0; mix-blend-mode: soft-light; transition: opacity .25s var(--ease-ui, ease); }
+.ke-code-bar { transform: scaleX(0); transition: transform .3s var(--ease-ui, ease); }
+.ke-code:hover .ke-code-bar, .ke-code:focus-visible .ke-code-bar { transform: scaleX(1); }
+.ke-mark:has([data-ke-code="NBO"]:is(:hover, :focus-visible)) [data-ke-glow="NBO"],
+.ke-mark:has([data-ke-code="KSM"]:is(:hover, :focus-visible)) [data-ke-glow="KSM"],
+.ke-mark:has([data-ke-code="MBA"]:is(:hover, :focus-visible)) [data-ke-glow="MBA"] { opacity: .55; }
+@media (prefers-reduced-motion: reduce) { .ke-glow, .ke-code-bar { transition: none; } }

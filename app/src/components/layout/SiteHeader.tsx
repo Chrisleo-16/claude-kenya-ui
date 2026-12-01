@@ -15,6 +15,7 @@ import { Wordmark } from "./Logo";
 import { KikoiRule } from "@/components/patterns/Patterns";
 import { openSearch } from "./SearchPalette";
 import { ThemeToggle } from "./ThemeToggle";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 const SearchIcon = ({ className }: { className: string }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
@@ -24,6 +25,8 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // The page behind the mobile menu stays put; the menu panel scrolls on its own.
+  useScrollLock(open);
   const shell = useRef<HTMLDivElement>(null);
 
   // The navbar sits under the announcement bar until it sticks, so the fixed HeroUI menu
@@ -153,7 +156,7 @@ export function SiteHeader() {
             />
           </NavbarContent>
 
-          <NavbarMenu aria-label="Mobile">
+          <NavbarMenu aria-label="Mobile" data-lenis-prevent className="overscroll-contain">
             {menuLinks.map((n) => (
               <NavbarMenuItem key={n.href} isActive={isActive(n.href)} className="mx-auto w-full max-w-7xl border-b border-sand-2/70">
                 <Link href={n.href} onClick={() => setOpen(false)} aria-current={isActive(n.href) ? "page" : undefined} className="flex items-center justify-between py-4 font-serif text-2xl text-ink">

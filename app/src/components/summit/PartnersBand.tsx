@@ -3,10 +3,14 @@
  * "Our partners" label over a poster headline, and a Claude-orange wash on hover.
  * Official logos (sources in src/data/partners.ts) shown as one-colour masks: a light tint on dark,
  * dark on light, and dark on the orange wash. The name stays as the accessible label.
+ * Round 7: logos render at 62% of their base size (about 38% smaller), still centred in their cells.
  */
 import type { CSSProperties } from "react";
 import { Container } from "@/components/ui/Primitives";
 import type { Partner } from "@/data/partners";
+
+/** Scale applied to each logo's base size (partners.ts); round 7 asked for smaller logos. */
+const LOGO_SCALE = 0.62;
 
 export function PartnersBand({ partners }: { partners: Partner[] }) {
   return (
@@ -22,7 +26,7 @@ export function PartnersBand({ partners }: { partners: Partner[] }) {
         </div>
         <ul className="mt-12 grid grid-cols-2 border-l border-t border-ink/12 text-[12px] sm:grid-cols-3 sm:text-[14px] lg:grid-cols-5 lg:text-[16px]">
           {partners.map((p) => (
-            <li key={p.name} data-reveal className="group relative grid min-h-28 place-items-center last:col-span-2 sm:last:col-span-1 border-b border-r border-ink/12 p-4 sm:min-h-36 sm:p-6">
+            <li key={p.name} data-reveal className="group relative grid min-h-24 place-items-center last:col-span-2 sm:last:col-span-1 border-b border-r border-ink/12 p-4 sm:min-h-28 sm:p-6">
               <span aria-hidden="true" className="absolute inset-0 origin-bottom scale-y-0 bg-claude-orange transition-transform duration-300 [transition-timing-function:var(--ease-ui)] group-hover:scale-y-100" />
               <span
                 role="img"
@@ -30,7 +34,7 @@ export function PartnersBand({ partners }: { partners: Partner[] }) {
                 title={p.name}
                 data-partner-logo
                 className="relative block bg-current text-ink-soft transition-colors duration-300 [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] group-hover:text-[#141413]"
-                style={{ width: `${p.w / 16}em`, height: `${p.h / 16}em`, maskImage: `url(${p.logo})`, WebkitMaskImage: `url(${p.logo})` } as CSSProperties}
+                style={{ width: `${(p.w * LOGO_SCALE) / 16}em`, height: `${(p.h * LOGO_SCALE) / 16}em`, maskImage: `url(${p.logo})`, WebkitMaskImage: `url(${p.logo})` } as CSSProperties}
               />
             </li>
           ))}

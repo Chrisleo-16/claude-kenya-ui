@@ -17,16 +17,19 @@ export function People({
   id = "people-title",
   action = { href: "/team", label: "Meet the team" },
   className,
+  surface = "bg-paper",
 }: {
   team: TeamMember[];
   id?: string;
   action?: { href: string; label: string };
   className?: string;
+  /** Section background; the home page passes the partners band surface so the two read as one. */
+  surface?: string;
 }) {
   const people = team.filter((t) => !t.placeholder);
   const openCity = CITIES.find((c) => c.name === "Mombasa")!;
   return (
-    <section aria-labelledby={id} className={cn("bg-paper py-24 text-ink sm:py-32", className)}>
+    <section aria-labelledby={id} className={cn(surface, "py-24 text-ink sm:py-32", className)}>
       <Container>
         <div data-reveal className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-10">
           <h2 id={id} className="m-0 flex-[999_1_560px] text-balance text-[clamp(40px,5vw,68px)] font-normal leading-none text-ink">

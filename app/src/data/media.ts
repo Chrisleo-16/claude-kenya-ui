@@ -64,7 +64,7 @@ export const heroVideo = {
   licence: PEXELS,
 } as const;
 
-/** The three city panels that slide over each other under the hero mark: Nairobi, Mombasa, Kisumu. */
+/** The three city panels that used to slide under the hero mark. Not rendered since round 7 (removed at Chrisben's request); kept with their credits in case they return. */
 export const heroPanels: LicensedMedia[] = [
   {
     src: "/media/hero/nairobi-aerial.webp",

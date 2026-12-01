@@ -15,9 +15,7 @@ import { counties } from "./countyGeometry";
 import { beePath } from "./beePath";
 import { countyScenes, type CountyScene } from "@/data/countyScenes";
 import { motion, EASE, MQ } from "@/lib/motion";
-import { ButtonLink } from "@/components/ui/Button";
-import { Container, Eyebrow } from "@/components/ui/Primitives";
-import { site } from "@/data/site";
+import { Container } from "@/components/ui/Primitives";
 
 const POSTER = { fontFamily: "var(--font-family-poster), var(--font-family-base), sans-serif", fontWeight: 500 } as const;
 const LAYERS = 12;
@@ -99,7 +97,7 @@ function CountyPlane({ scene, index }: { scene: CountyScene; index: number }) {
   );
 }
 
-export function CountyMaps({ facts }: { facts: string[] }) {
+export function CountyMaps() {
   const root = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -193,31 +191,10 @@ export function CountyMaps({ facts }: { facts: string[] }) {
   return (
     <section ref={root} id="counties" aria-labelledby="counties-title" className="cm-root relative z-20 pb-0 pt-14 sm:pt-20">
       <Container>
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
-          <div>
-            <Eyebrow>Where we meet</Eyebrow>
-            <h2 id="counties-title" className="cck-poster mt-5 text-[clamp(48px,7.4vw,112px)] text-ink" style={POSTER}>
-              Three counties.<br />
-              <span className="text-clay">One community.</span>
-            </h2>
-          </div>
-          <div className="max-w-md">
-            <p className="text-lg leading-relaxed text-ink-soft">
-              Claude Community Kenya meets in Kisumu, Nairobi and Mombasa. Follow the route from the lake to the coast, and see what Claude gets up to in each county.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <ButtonLink href={site.links.whatsapp} external size="lg" arrow>Join on WhatsApp</ButtonLink>
-              <ButtonLink href="#fixtures" variant="secondary" size="lg">See the season</ButtonLink>
-            </div>
-          </div>
-        </div>
-        <ul className="mt-8 flex flex-wrap gap-2" aria-label="Quick facts">
-          {facts.map((f) => (
-            <li key={f} className="rounded-full border border-ink/15 bg-paper-card/80 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-soft">{f}</li>
-          ))}
-        </ul>
+        {/* The "Where we meet" text block was removed in round 7 at Chrisben's request; the heading stays for screen readers. */}
+        <h2 id="counties-title" className="sr-only">Where we meet: Kisumu, Nairobi and Mombasa</h2>
 
-        <div data-cm-stage className="cm-stage relative mt-10 flex flex-col gap-16 lg:mt-6 lg:block lg:h-[1100px]">
+        <div data-cm-stage className="cm-stage relative flex flex-col gap-16 lg:block lg:h-[1100px]">
           <svg aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible">
             <defs>
               <mask id="cm-route-mask" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="8000" height="8000">
