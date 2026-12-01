@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@heroui/button";
-import { Card, CardBody } from "@heroui/card";
 import { Checkbox } from "@heroui/checkbox";
 import { Divider } from "@heroui/divider";
 import { Link as HeroLink } from "@heroui/link";
@@ -19,7 +18,7 @@ import { ClaudeThinking } from "@/components/ui/ClaudeThinking";
 
 const inputClass = {
   label: "text-[13px] font-medium text-ink",
-  inputWrapper: "h-12 rounded-xl border-[1.5px] border-sand-2 bg-paper shadow-none group-data-[focus=true]:border-clay data-[hover=true]:border-ink-muted group-data-[invalid=true]:border-error",
+  inputWrapper: "h-12 rounded-xl border border-sand-2 bg-paper-card shadow-none group-data-[focus=true]:border-clay data-[hover=true]:border-ink-muted group-data-[invalid=true]:border-error",
   input: "text-[15px] text-ink placeholder:text-ink-muted",
   errorMessage: "text-[13px] font-medium text-error",
   description: "text-[13px] text-ink-muted",
@@ -45,6 +44,16 @@ function Field(props: { label: string; name: string; type?: string; value: strin
   );
 }
 
+function EyeIcon({ off }: { off?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2.5 12s3.6-7 9.5-7 9.5 7 9.5 7-3.6 7-9.5 7-9.5-7-9.5-7z" />
+      <circle cx="12" cy="12" r="3" />
+      {off && <path d="M4 19.5 20 4.5" />}
+    </svg>
+  );
+}
+
 function PasswordField({ label, name, value, onChange, error, autoComplete, meter }: { label: string; name: string; value: string; onChange: (v: string) => void; error?: string; autoComplete: string; meter?: boolean }) {
   const [show, setShow] = useState(false);
   const score = [/.{8,}/, /[A-Z]/, /[0-9]/, /[^A-Za-z0-9]/].filter((r) => r.test(value)).length;
@@ -65,8 +74,14 @@ function PasswordField({ label, name, value, onChange, error, autoComplete, mete
         variant="bordered"
         classNames={inputClass}
         endContent={
-          <button type="button" onClick={() => setShow(!show)} aria-pressed={show} className="rounded-full px-3 py-1.5 text-xs font-medium text-clay hover:bg-paper-alt focus-visible:outline-2 focus-visible:outline-clay">
-            {show ? "Hide" : "Show"}<span className="sr-only"> password</span>
+          <button
+            type="button"
+            onClick={() => setShow(!show)}
+            aria-pressed={show}
+            aria-label={show ? "Hide password" : "Show password"}
+            className="rounded-md p-1 text-ink-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-clay"
+          >
+            <EyeIcon off={!show} />
           </button>
         }
       />
@@ -90,24 +105,21 @@ function Submit({ pending, children, loadingLabel }: { pending: boolean; childre
       type="submit"
       isLoading={pending}
       spinner={<ClaudeThinking label={loadingLabel} showLabel={false} tone="inherit" />}
-      radius="full"
+      radius="lg"
       aria-busy={pending || undefined}
-      className="h-12 w-full bg-ink text-[13px] font-medium text-paper-card data-[hover=true]:bg-clay-dark data-[hover=true]:opacity-100 data-[loading=true]:opacity-100 data-[disabled=true]:opacity-100"
+      className="h-12 w-full rounded-xl bg-clay text-[15px] font-medium text-[#fbf7f0] data-[hover=true]:bg-clay-dark data-[hover=true]:opacity-100 data-[loading=true]:opacity-100 data-[disabled=true]:opacity-100"
     >
       <span className="grid">
-        <span className={cn("col-start-1 row-start-1 uppercase", pending && "invisible")}>{children}</span>
-        <span aria-hidden="true" className={cn("cck-think-label col-start-1 row-start-1 text-[14px] font-normal normal-case text-paper-card", !pending && "invisible")}>{loadingLabel}</span>
+        <span className={cn("col-start-1 row-start-1", pending && "invisible")}>{children}</span>
+        <span aria-hidden="true" className={cn("cck-think-label col-start-1 row-start-1 text-[14px] font-normal text-[#fbf7f0]", !pending && "invisible")}>{loadingLabel}</span>
       </span>
     </Button>
   );
 }
 
 function FormCard({ children }: { children: ReactNode }) {
-  return (
-    <Card shadow="none" radius="lg" className="border border-sand-2 bg-paper-card">
-      <CardBody className="gap-0 p-6 sm:p-8">{children}</CardBody>
-    </Card>
-  );
+  // The framed auth shell is the card. Forms sit directly on that surface, as in the reference.
+  return <div>{children}</div>;
 }
 
 const callback = () => (typeof window === "undefined" ? "/dashboard" : new URLSearchParams(window.location.search).get("callbackUrl") || "/dashboard");
@@ -134,10 +146,10 @@ export function LoginForm() {
       <Field label="Email" name="email" type="email" autoComplete="email" value={v.email} onChange={(t) => setV({ ...v, email: t })} error={errors.email} />
       <PasswordField label="Password" name="password" autoComplete="current-password" value={v.password} onChange={(p) => setV({ ...v, password: p })} error={errors.password} />
       <div className="flex items-center justify-between text-sm">
-        <Checkbox isSelected={v.remember} onValueChange={(c) => setV({ ...v, remember: c })} size="sm" classNames={{ label: "text-sm text-ink-soft", wrapper: "after:bg-clay before:border-sand-2" }}>Keep me signed in</Checkbox>
-        <HeroLink as={Link} href="/forgot-password" className="text-sm font-medium text-clay" underline="hover">Forgot password?</HeroLink>
+        <Checkbox isSelected={v.remember} onValueChange={(c) => setV({ ...v, remember: c })} size="sm" classNames={{ label: "text-sm text-ink-muted", wrapper: "after:bg-clay before:border-sand-2" }}>Remember me</Checkbox>
+        <HeroLink as={Link} href="/forgot-password" className="text-sm font-medium text-clay" underline="hover">Forgot your password?</HeroLink>
       </div>
-      <Submit pending={pending} loadingLabel="Signing in...">Sign in</Submit>
+      <Submit pending={pending} loadingLabel="Signing you in...">Log in</Submit>
     </form></FormCard>
   );
 }
@@ -171,7 +183,7 @@ export function SignupForm() {
         </Checkbox>
         {errors.agree && <p className="mt-1.5 text-[13px] font-medium text-error" role="alert">{errors.agree}</p>}
       </div>
-      <Submit pending={pending} loadingLabel="Creating your account...">Create my account</Submit>
+      <Submit pending={pending} loadingLabel="Creating your account...">Create an account</Submit>
     </form></FormCard>
   );
 }

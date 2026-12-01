@@ -15,6 +15,7 @@ import { KeNavMark } from "./Logo";
 import { openSearch } from "./SearchPalette";
 import { ThemeToggle } from "./ThemeToggle";
 import { useScrollLock } from "@/hooks/useScrollLock";
+import { isAuthRoute } from "./FooterGate";
 
 const SearchIcon = ({ className }: { className: string }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
@@ -68,6 +69,15 @@ export function SiteHeader() {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
+
+  // Auth screens use their own framed card, so the site bar stays out of the way.
+  if (isAuthRoute(pathname ?? "")) {
+    return (
+      <a href="#main-content" className="sr-only z-[100] rounded-full bg-ink px-4 py-2 text-paper-card focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        Skip to main content
+      </a>
+    );
+  }
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
   const signedIn = pathname.startsWith("/dashboard") || pathname.startsWith("/profile") || pathname.startsWith("/account");

@@ -1,43 +1,92 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { ReactNode } from "react";
-import type { Photo as PhotoT } from "@/data/types";
-import { LogoMark } from "@/components/layout/Logo";
-import { KenyaFlag } from "@/components/ui/KenyaFlag";
+import { KeNavMark } from "@/components/layout/Logo";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { CLAWD_BODY, CLAWD_EYES } from "@/components/ui/Clawd";
 
 /**
- * One split layout for every auth screen: the form on paper on the left (inside a HeroUI Card,
- * see AuthForms), and a full-bleed real community photo with a Kenyan flag moment on the right.
- * On phones the photo becomes a short band above the form. Auth routes have no site footer
- * (see FooterGate), so the split fills the rest of the screen under the header (about 110px).
+ * Split auth layout, after the framed login reference: a rounded card on a soft field,
+ * the form in the left column, and a brand-colour panel on the right. The Claude mascot
+ * (Clawd) sits large and centred on that panel; there is no photo and no product mock.
+ * On small screens the panel is hidden and the form stays centred in the card.
  */
-export function AuthShell({ title, lead, children, photo, quote, footer }: { title: ReactNode; lead: ReactNode; children: ReactNode; photo: PhotoT; quote: string; footer?: ReactNode }) {
+export function AuthShell({
+  title,
+  lead,
+  children,
+  panelTitle = "Build with Claude in Nairobi, Kisumu and Mombasa.",
+  panelLead = "Sign in to see upcoming events, your Impact Lab team and what the community has shipped.",
+  switcher,
+}: {
+  title: ReactNode;
+  lead: ReactNode;
+  children: ReactNode;
+  panelTitle?: string;
+  panelLead?: string;
+  switcher?: ReactNode;
+}) {
   return (
-    <section className="relative isolate bg-paper">
-      <div className="mx-auto grid min-h-[calc(100dvh-110px)] max-w-[1440px] lg:grid-cols-[1.05fr_1fr]">
-        <div className="relative order-2 flex items-center px-5 py-12 sm:px-10 lg:order-1 lg:py-16">
-          <div className="mx-auto w-full max-w-[30rem]">
-            <Link href="/" aria-label="Claude Community Kenya, home" className="inline-flex rounded-full"><LogoMark size={44} /></Link>
-            <h1 className="cck-poster mt-8 text-[clamp(44px,6vw,84px)] text-ink">{title}</h1>
-            <div className="mt-4 text-[16px] leading-relaxed text-ink-soft">{lead}</div>
+    <section className="flex min-h-dvh items-stretch bg-paper-alt p-3 sm:p-5 lg:p-6">
+      <div className="mx-auto flex w-full max-w-[1280px] overflow-hidden rounded-[28px] bg-paper-card shadow-[0_24px_60px_-28px_rgba(35,32,27,0.35)] ring-1 ring-sand-2">
+        <div className="relative flex min-h-[calc(100dvh-1.5rem)] w-full flex-col px-6 py-7 sm:min-h-[calc(100dvh-2.5rem)] sm:px-10 sm:py-8 lg:min-h-[calc(100dvh-3rem)] lg:w-1/2 lg:px-14 lg:py-9">
+          <div className="flex items-center justify-between gap-4">
+            <Link href="/" aria-label="Claude Community Kenya, home" className="inline-flex rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay">
+              <KeNavMark className="block h-9 w-auto text-ink sm:h-10" />
+            </Link>
+            <ThemeToggle />
+          </div>
+
+          <div className="mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center py-10">
+            <h1 className="text-center font-[family-name:var(--font-family-poster)] text-[2.05rem] font-medium leading-[1.15] tracking-[-0.03em] text-ink sm:text-[2.45rem]">
+              {title}
+            </h1>
+            <p className="mt-3 text-center text-[15px] leading-relaxed text-ink-muted">{lead}</p>
             <div className="mt-8">{children}</div>
-            {footer && <div className="mt-6 text-center text-sm text-ink-soft">{footer}</div>}
-            <p className="mt-8 text-center text-xs text-ink-muted">By continuing you agree to the <Link href="/code-of-conduct" className="underline underline-offset-2">Code of Conduct</Link> and <Link href="/privacy" className="underline underline-offset-2">Privacy notice</Link>.</p>
+            {switcher && <p className="mt-7 text-center text-sm text-ink-muted">{switcher}</p>}
+          </div>
+
+          <div className="flex items-center justify-between gap-4 pt-4 text-[12px] text-ink-muted sm:text-[13px]">
+            <p>Copyright © 2026 Claude Community Kenya.</p>
+            <Link href="/privacy" className="shrink-0 hover:text-ink hover:underline hover:underline-offset-4">
+              Privacy Policy
+            </Link>
           </div>
         </div>
-        <div className="cck-grain relative order-1 h-56 overflow-hidden bg-night sm:h-72 lg:order-2 lg:h-auto">
-          <Image src={photo.src as string} alt={photo.alt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-night/85 to-transparent" />
-          <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-6 text-on-dark sm:inset-x-10 sm:bottom-10">
-            <p className="cck-poster max-w-md text-[clamp(30px,3.6vw,56px)]">{quote}</p>
-            <div className="hidden shrink-0 items-center gap-3 bg-paper-card px-3 py-2 text-ink sm:flex">
-              <span className="block w-12"><KenyaFlag /></span>
-              <span className="text-[11px] font-medium uppercase leading-tight">Built in<br />Kenya</span>
+
+        <div className="hidden p-3 pl-0 lg:flex lg:w-1/2">
+          <div className="relative isolate flex w-full flex-col overflow-hidden rounded-[22px] bg-clay px-12 pb-12 pt-16 text-[#fbf7f0]">
+            <AuthPanelShapes />
+            <h2 className="relative max-w-[22ch] font-[family-name:var(--font-family-poster)] text-[2.35rem] font-medium leading-[1.15] tracking-[-0.03em] xl:text-[2.65rem]">
+              {panelTitle}
+            </h2>
+            <p className="relative mt-5 max-w-[36ch] text-[15px] leading-relaxed text-on-band-soft">{panelLead}</p>
+            <div className="relative flex flex-1 items-center justify-center py-8">
+              <ClaudeMark />
             </div>
           </div>
-          {photo.caption && <p className="absolute left-5 top-5 bg-paper-card/90 px-2 py-1 text-[11px] font-medium uppercase text-ink sm:left-10 sm:top-8">{photo.caption}</p>}
         </div>
       </div>
     </section>
+  );
+}
+
+/** The Claude mascot, drawn large in cream so it reads on the clay panel in both themes. */
+function ClaudeMark() {
+  return (
+    <svg viewBox="0 0 24 16" className="w-[min(58%,280px)]" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
+      <path fillRule="evenodd" clipRule="evenodd" fill="#fbf7f0" d={CLAWD_BODY} />
+      <path fill="#23201b" d={CLAWD_EYES} />
+    </svg>
+  );
+}
+
+/** Faint oversized rounded fields behind the mascot, in the spirit of the reference panel. */
+function AuthPanelShapes() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      <span className="absolute -right-16 -top-24 size-[28rem] rounded-[5rem] bg-[#fbf7f0]/10" />
+      <span className="absolute -bottom-28 -left-20 size-[26rem] rounded-[5rem] bg-[#141413]/10" />
+      <span className="absolute right-[18%] top-[42%] size-[18rem] rounded-[3.5rem] bg-[#fbf7f0]/8" />
+    </div>
   );
 }
