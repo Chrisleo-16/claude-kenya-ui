@@ -625,3 +625,29 @@ html.dark .cm-root {
 /* Round 8: the codes line of the wide KE mark fades as the mark shrinks into the navbar (GSAP tweens --codes). */
 .ke-mark-wide { -webkit-mask-image: linear-gradient(to bottom, #000 61%, rgb(0 0 0 / var(--codes, 1)) 61%); mask-image: linear-gradient(to bottom, #000 61%, rgb(0 0 0 / var(--codes, 1)) 61%); }
 .ke-mark-tall { -webkit-mask-image: linear-gradient(to bottom, #000 86%, rgb(0 0 0 / var(--codes, 1)) 86%); mask-image: linear-gradient(to bottom, #000 86%, rgb(0 0 0 / var(--codes, 1)) 86%); }
+
+/* ───────── Member app shell (round 10): Heyrico-style chrome in Claude colours ─────────
+ * Four greys per theme plus clay, hairline borders, almost no shadow. Clay is used once per view. */
+:root {
+  --dash-stage: #efe7d8;      /* behind the canvas: sidebar and top bar */
+  --dash-canvas: #f4eee3;     /* main canvas */
+  --dash-surface: #fbf7f0;    /* cards and rows */
+  --dash-line: rgba(35, 32, 27, 0.1);
+  --dash-hover: rgba(35, 32, 27, 0.055);
+  --dash-bar: rgba(35, 32, 27, 0.13);
+}
+html.dark {
+  --dash-stage: #1a1918;
+  --dash-canvas: #1f1e1d;
+  --dash-surface: #262624;
+  --dash-line: rgba(222, 220, 209, 0.09);
+  --dash-hover: rgba(222, 220, 209, 0.06);
+  --dash-bar: rgba(222, 220, 209, 0.14);
+}
+@layer base {
+  /* Rico's -0.15px tracking, a touch tighter than the site-wide -0.01em. */
+  html .cck-dash *:not(.cck-poster, .cck-poster *) { letter-spacing: -0.15px !important; }
+}
+.cck-dash { font-size: 13px; line-height: 1.45; }
+.cck-dash :where(h1, h2, h3, h4) { font-family: var(--font-family-base), ui-sans-serif, system-ui, sans-serif; line-height: 1.3; }
+.cck-dash .dash-title { font-family: var(--font-poster); font-weight: 500; }

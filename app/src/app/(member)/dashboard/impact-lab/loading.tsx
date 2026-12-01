@@ -1,5 +1,5 @@
-import { PageSkeleton } from "@/components/states/Loaders";
+import { MemberLoading } from "@/components/member/MemberLoading";
 
 export default function Loading() {
-  return <PageSkeleton variant="dashboard" title="Loading your Impact Lab" />;
+  return <MemberLoading title="Loading your Impact Lab" />;
 }

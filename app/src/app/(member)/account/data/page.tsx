@@ -8,11 +8,11 @@ export const metadata: Metadata = { title: "Your data", description: "Download o
 export default async function AccountDataPage() {
   const m = await getCurrentMember();
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       <header>
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-clay">Account</p>
-        <h1 className="mt-3 text-5xl text-ink">Your data, <em className="font-display text-clay">your call.</em></h1>
-        <p className="mt-2 max-w-2xl text-ink-soft">Download a copy at any time, or delete your account. Read the <Link href="/privacy" className="font-semibold text-clay underline underline-offset-4">privacy notice</Link> for what we keep and why.</p>
+        <p className="text-[12.5px] text-ink-muted">Settings</p>
+        <h1 className="dash-title mt-1 text-[24px] leading-tight text-ink sm:text-[26px]">Your data, your call.</h1>
+        <p className="mt-1 max-w-2xl text-[13.5px] text-ink-muted">Download a copy at any time, or delete your account. Read the <Link href="/privacy" className="font-medium text-ink underline underline-offset-4">privacy notice</Link> for what we keep and why.</p>
       </header>
       <DataActions email={m.email} />
     </div>

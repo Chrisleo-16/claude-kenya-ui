@@ -45,24 +45,24 @@ export function DataActions({ email }: { email: string }) {
   };
 
   return (
-    <div className="grid gap-6 md:grid-cols-2">
-      <section aria-labelledby="exp-h" className="flex flex-col rounded-[1.75rem] border border-sand-2/80 bg-paper-card p-7 shadow-[var(--shadow-card)]">
-        <h2 id="exp-h" className="text-3xl text-ink">Download your data</h2>
-        <p className="mt-3 flex-1 text-ink-soft">A zip with your profile, event registrations, Impact Lab teams and submissions, as JSON and CSV.</p>
+    <div className="grid gap-5 md:grid-cols-2">
+      <section aria-labelledby="exp-h" className="flex flex-col rounded-[10px] border border-[var(--dash-line)] bg-[var(--dash-surface)] p-5">
+        <h2 id="exp-h" className="text-[15px] font-medium text-ink">Download your data</h2>
+        <p className="mt-1.5 flex-1 text-[13.5px] text-ink-soft">A zip with your profile, event registrations, Impact Lab teams and submissions, as JSON and CSV.</p>
         {ready ? (
-          <a href="data:application/json,%7B%22demo%22%3Atrue%7D" download="cck-my-data.json" className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-ink px-6 font-semibold text-paper-card hover:bg-claude-black">Download cck-my-data.zip</a>
+          <a href="data:application/json,%7B%22demo%22%3Atrue%7D" download="cck-my-data.json" className="mt-5 inline-flex h-8 items-center justify-center self-start rounded-[6px] bg-ink px-3 text-[13px] font-medium text-paper hover:opacity-90">Download cck-my-data.zip</a>
         ) : (
-          <button type="button" onClick={doExport} disabled={exporting} className="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-clay px-6 font-semibold text-paper-card hover:bg-clay-dark disabled:cursor-wait">
+          <button type="button" onClick={doExport} disabled={exporting} className="mt-5 inline-flex h-8 items-center justify-center gap-2 self-start rounded-[6px] bg-clay px-3 text-[13px] font-medium text-paper-card hover:bg-clay-dark disabled:cursor-wait">
             {exporting ? <ClaudeThinking label="Preparing your export..." tone="inherit" /> : "Prepare my export"}
           </button>
         )}
       </section>
-      <section aria-labelledby="del-h" className="flex flex-col rounded-[1.75rem] border-[1.5px] border-error/40 bg-paper-card p-7">
-        <h2 id="del-h" className="text-3xl text-ink">Delete your account</h2>
-        <p className="mt-3 flex-1 text-ink-soft">This removes your profile, teams and submissions. Photos from public events stay in the gallery unless you ask us to remove them.</p>
+      <section aria-labelledby="del-h" className="flex flex-col rounded-[10px] border border-error/40 bg-[var(--dash-surface)] p-5">
+        <h2 id="del-h" className="text-[15px] font-medium text-ink">Delete your account</h2>
+        <p className="mt-1.5 flex-1 text-[13.5px] text-ink-soft">This removes your profile, teams and submissions. Photos from public events stay in the gallery unless you ask us to remove them.</p>
         <AlertDialog.Root open={open} onOpenChange={(o) => { setOpen(o); if (!o) setConfirm(""); }}>
           <AlertDialog.Trigger asChild>
-            <button type="button" className="mt-6 inline-flex h-12 items-center justify-center rounded-full border-[1.5px] border-error px-6 font-semibold text-error hover:bg-error hover:text-paper-card">Delete my account</button>
+            <button type="button" className="mt-5 inline-flex h-8 items-center justify-center self-start rounded-[6px] border border-error px-3 text-[13px] font-medium text-error hover:bg-error hover:text-paper-card">Delete my account</button>
           </AlertDialog.Trigger>
           <AlertDialog.Portal>
             <AlertDialog.Overlay className="animate-fade fixed inset-0 z-[90] bg-night/60 backdrop-blur-sm" />

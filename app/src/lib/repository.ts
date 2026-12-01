@@ -14,6 +14,7 @@ import { guides } from "@/data/guides";
 import { faqs } from "@/data/faq";
 import { albums, impactLabs, seasons } from "@/data/programmes";
 import { mockMember, cohorts, myTeam } from "@/data/session";
+import { mockMemberHome, type MemberHome } from "@/data/member-home";
 
 // TODO(prisma): prisma.event.findMany({ orderBy: { startsAt: "desc" }, include: { photos: true } })
 export async function getEvents() { return events; }
@@ -50,3 +51,8 @@ export async function getCurrentMember() { return mockMember; }
 export async function getMyCohorts() { return cohorts; }
 // TODO(prisma): prisma.team.findFirst({ where: { cohortId, members: { some: { userId } } }, include: { members: { include: { user: true } } } })
 export async function getMyTeam() { return myTeam; }
+
+// MOCK: the member home modules (KPIs, upcoming Luma events with RSVP state, builds, certificates, community stats).
+// TODO(luma): events from GET /v1/calendar/list-events joined with the member's guest status.
+// TODO(prisma): builds from prisma.showcasePost.findMany({ where: { authorId } }), certificates from prisma.certificate.findMany({ where: { userId } }).
+export async function getMemberHome(): Promise<MemberHome> { return mockMemberHome; }

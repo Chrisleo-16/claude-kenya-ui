@@ -30,9 +30,19 @@ export function useTimeStatus(startsAt: string, endsAt: string) {
   return { tone: "ended" as const, label: ago < 1 ? "Ended today" : ago === 1 ? "Ended yesterday" : `Ended ${ago} days ago` };
 }
 
-export function TimeBadge({ startsAt, endsAt, className }: { startsAt: string; endsAt: string; className?: string }) {
+export function TimeBadge({ startsAt, endsAt, className, compact, onNight }: { startsAt: string; endsAt: string; className?: string; compact?: boolean; onNight?: boolean }) {
   const st = useTimeStatus(startsAt, endsAt);
-  if (!st) return <span className={cn("inline-block h-7 w-24 rounded-full skeleton", className)} aria-hidden="true" />;
+  if (!st) return <span className={cn("inline-block skeleton", compact ? "h-6 w-20 rounded-[6px]" : "h-7 w-24 rounded-full", className)} aria-hidden="true" />;
+  if (compact) {
+    // Member shell size: 24px, 6px radius, neutral greys (clay only while a lab is live).
+    const c = st.tone === "live" ? "bg-clay text-paper-card" : onNight ? "bg-white/10 text-on-dark-soft" : { soon: "bg-ink text-paper", upcoming: "bg-[var(--dash-hover)] text-ink-soft", ended: "bg-[var(--dash-hover)] text-ink-muted" }[st.tone];
+    return (
+      <span className={cn("inline-flex h-6 items-center gap-1.5 rounded-[6px] px-2 text-[12px] font-medium", c, className)}>
+        {st.tone === "live" && <span className="ping relative size-1.5 rounded-full bg-paper-card" aria-hidden="true" />}
+        {st.label}
+      </span>
+    );
+  }
   const cls = { live: "bg-clay text-paper-card", soon: "bg-ink text-paper-card", upcoming: "bg-paper-alt text-ink", ended: "bg-paper-alt text-ink-muted" }[st.tone];
   return (
     <span className={cn("inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-xs font-semibold", cls, className)}>
