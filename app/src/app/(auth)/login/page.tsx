@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Sign in", description: "Sign in to y
 export default function LoginPage() {
   return (
     <AuthShell
-      title="Welcome back"
+      title="Welcome back."
       lead="Enter your email and password to access your account."
       panelTitle="Build with Claude in Nairobi, Kisumu and Mombasa."
       panelLead="Sign in to see upcoming events, your Impact Lab team and what the community has shipped."

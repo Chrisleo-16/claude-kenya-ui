@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { submitForm } from "@/lib/api";
 import { useErrorModal } from "@/components/states/ErrorModalProvider";
+import { announceAuth } from "@/components/auth/stage/events";
 
 export type Validator<T> = (values: T) => Record<string, string>;
 
@@ -20,14 +21,18 @@ export function useFormSubmit<T extends Record<string, unknown>>(form: string, v
     const errs = validate(values);
     setErrors(errs);
     if (Object.keys(errs).length) {
+      announceAuth("error");
       show("validation", { details: Object.values(errs) });
       return;
     }
     setPending(true);
+    announceAuth("pending");
     try {
       await (send ? send(values) : submitForm(form, values));
+      announceAuth("success");
       setDone(true);
     } catch (err) {
+      announceAuth("error");
       showError(err, { onRetry: () => run(values) });
     } finally {
       setPending(false);

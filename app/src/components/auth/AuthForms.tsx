@@ -15,6 +15,7 @@ import { signIn, submitForm } from "@/lib/api";
 import { toast } from "@/components/states/Toast";
 import { cn } from "@/lib/format";
 import { ClaudeThinking } from "@/components/ui/ClaudeThinking";
+import { announceAuth, celebrationPause } from "./stage/events";
 
 const inputClass = {
   label: "text-[13px] font-medium text-ink",
@@ -137,7 +138,9 @@ export function LoginForm() {
     },
     async (x) => {
       await signIn(x.email, x.password);
+      announceAuth("success");
       toast({ tone: "success", title: "Welcome back", text: "You are signed in." });
+      await celebrationPause();
       router.push(callback());
     },
   );
@@ -169,6 +172,8 @@ export function SignupForm() {
     },
     async (x) => {
       await submitForm("signup", x);
+      announceAuth("success");
+      await celebrationPause();
       router.push(`/verify-email?email=${encodeURIComponent(x.email)}`);
     },
   );

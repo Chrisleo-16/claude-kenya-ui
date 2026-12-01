@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Create an account", description: "Cr
 export default function SignupPage() {
   return (
     <AuthShell
-      title="Create an account"
+      title="Create an account."
       lead="A free account lets you join Impact Labs, form teams and share your work."
       panelTitle="A free home for builders in Kenya."
       panelLead="Create an account to join Impact Labs, form a team and share what you ship with Claude."
