@@ -633,3 +633,11 @@ html.dark .cm-root {
 .ke-mark:has([data-ke-code="KSM"]:is(:hover, :focus-visible)) [data-ke-glow="KSM"],
 .ke-mark:has([data-ke-code="MBA"]:is(:hover, :focus-visible)) [data-ke-glow="MBA"] { opacity: .55; }
 @media (prefers-reduced-motion: reduce) { .ke-glow, .ke-code-bar { transition: none; } }
+
+/* Round 8: the codes line of the wide KE mark fades as the mark shrinks into the navbar (GSAP tweens --codes). */
+.ke-mark-wide { -webkit-mask-image: linear-gradient(to bottom, #000 61%, rgb(0 0 0 / var(--codes, 1)) 61%); mask-image: linear-gradient(to bottom, #000 61%, rgb(0 0 0 / var(--codes, 1)) 61%); }
+.ke-mark-tall { -webkit-mask-image: linear-gradient(to bottom, #000 86%, rgb(0 0 0 / var(--codes, 1)) 86%); mask-image: linear-gradient(to bottom, #000 86%, rgb(0 0 0 / var(--codes, 1)) 86%); }
+/* Until the hero script runs, the navbar mark on the home page stays hidden so it does not flash before the hero docks. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-ke-hero]) [data-site-logo]:not([style*="visibility"]) { visibility: hidden; }
+}

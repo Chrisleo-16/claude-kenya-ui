@@ -22,6 +22,7 @@ import { heroVideo } from "@/data/media";
 import { CLAWD_BODY } from "@/components/ui/Clawd";
 import { KE_MARK, type KeMarkLayout } from "./keMarkGeometry";
 import { cityChapters } from "@/data/cities";
+import { KE_NAV_ROW } from "@/components/layout/Logo";
 
 /**
  * Round 7: the NBO, KSM and MBA codes link to the city chapter pages. Each link is a transparent box over
@@ -136,6 +137,7 @@ export function KeHero() {
       mm.add(`${MQ.full} and ${mq}`, () => {
         const mark = el.querySelector<HTMLElement>(`[data-ke-mark="${id}"]`);
         if (!mark) return;
+        const wide = id === "wide";
         // Only the visible layout's video plays.
         const video = mark.querySelector("video");
         const play = () => video?.play().catch(() => undefined);
@@ -147,12 +149,15 @@ export function KeHero() {
           const lr = layer.getBoundingClientRect();
           const left = lr.left + mark.offsetLeft;
           const top = lr.top + mark.offsetTop;
-          const logo = document.querySelector<HTMLElement>("[data-site-logo]");
+          const logo = document.querySelector<HTMLElement>("[data-site-logo-mark]");
           const head = document.querySelector<HTMLElement>("[data-site-header]");
           if (!logo || !head || !mark.offsetHeight) return { x: 0, y: -top, s: 0.1 };
           const g = logo.getBoundingClientRect();
           const h = head.getBoundingClientRect();
-          return { x: g.left - left, y: g.top - h.top - top, s: g.height / mark.offsetHeight };
+          // Wide layout: the mark's Claude and KE row lands exactly on the navbar mark (same geometry).
+          // Tall layout (phones): the stacked mark shrinks to the bar height at the logo slot and crossfades.
+          const rowH = wide ? mark.offsetHeight * (KE_NAV_ROW / KE_MARK.wide.height) : mark.offsetHeight;
+          return { x: g.left - left, y: g.top - h.top - top, s: g.height / rowH };
         };
 
         const tl = gsap.timeline({
@@ -171,10 +176,16 @@ export function KeHero() {
           { x: 0, y: 0, scale: 1, transformOrigin: "0 0" },
           { x: () => geo().x, y: () => geo().y, scale: () => geo().s, ease: "power1.out", duration: 1 },
           0,
-        ).to(mark, { autoAlpha: 0, duration: 0.14 }, 0.86);
+        )
+          // The NBO KSM MBA line fades out on the way up, so only the Claude and KE row docks in the bar.
+          .fromTo(mark, { "--codes": 1 }, { "--codes": 0, duration: 0.35 }, wide ? 0.4 : 0.3)
+          .fromTo(mark.querySelectorAll("[data-ke-code]"), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2 }, wide ? 0.4 : 0.3)
+          // Wide: the row lands on the navbar mark, then a short in-place crossfade. Tall (phones): the stacked
+          // mark is a different shape, so it fades out before it gets small and the bar mark fades in over it.
+          .to(mark, { autoAlpha: 0, duration: wide ? 0.12 : 0.18 }, wide ? 0.88 : 0.62);
         // As on the reference, the big mark is the logo: the navbar logo stays hidden until it lands.
         const logo = document.querySelector("[data-site-logo]");
-        if (logo) tl.fromTo(logo, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.14 }, 0.86);
+        if (logo) tl.fromTo(logo, { autoAlpha: 0 }, { autoAlpha: 1, duration: wide ? 0.12 : 0.2 }, wide ? 0.88 : 0.7);
       });
     });
 
@@ -210,7 +221,7 @@ export function KeHero() {
               <div
                 key={l.id}
                 data-ke-mark={l.id}
-                className={`ke-mark relative will-change-transform ${l.cls}`}
+                className={`ke-mark ke-mark-${l.id} relative will-change-transform ${l.cls}`}
                 style={{ aspectRatio: `${g.width} / ${g.height}`, width: l.width.replace("R", (g.width / g.height).toFixed(4)) }}
               >
                 <div aria-hidden="true" className="absolute inset-0 bg-ink" style={{ clipPath: `url(#ke-mark-${l.id})`, WebkitClipPath: `url(#ke-mark-${l.id})` }}>

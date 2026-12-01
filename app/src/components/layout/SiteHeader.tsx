@@ -11,8 +11,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Navbar, NavbarBrand, NavbarContent, NavbarItem, NavbarMenu, NavbarMenuItem, NavbarMenuToggle } from "@heroui/navbar";
 import { site } from "@/data/site";
 import { cn } from "@/lib/format";
-import { Wordmark } from "./Logo";
-import { KikoiRule } from "@/components/patterns/Patterns";
+import { KeNavMark } from "./Logo";
 import { openSearch } from "./SearchPalette";
 import { ThemeToggle } from "./ThemeToggle";
 import { useScrollLock } from "@/hooks/useScrollLock";
@@ -73,7 +72,6 @@ export function SiteHeader() {
           Kenya&apos;s independent Claude builder community<span className="hidden sm:inline">. Nairobi, Mombasa, Kisumu.</span>
         </p>
       </div>
-      <KikoiRule height={5} />
       <div ref={shell} data-site-header className="sticky top-0 z-50">
         <Navbar
           isMenuOpen={open}
@@ -84,8 +82,9 @@ export function SiteHeader() {
           aria-label="Site"
           classNames={{
             base: cn(
-              "border-b transition-[background-color,box-shadow,border-color] duration-300 backdrop-saturate-100",
-              scrolled || open ? "border-sand-2/80 bg-paper/90 shadow-[0_8px_30px_-18px_rgba(35,32,27,0.35)] backdrop-blur-md" : "border-transparent bg-paper backdrop-blur-none",
+              // Round 8: no border line under the bar in any state; a soft shadow only once scrolled.
+              "border-0 transition-[background-color,box-shadow] duration-300 backdrop-saturate-100",
+              scrolled || open ? "bg-paper/90 shadow-[0_10px_30px_-22px_rgba(35,32,27,0.35)] backdrop-blur-md" : "bg-paper backdrop-blur-none",
             ),
             wrapper: "max-w-7xl px-5 sm:px-8",
             item: "data-[active=true]:font-medium",
@@ -94,8 +93,10 @@ export function SiteHeader() {
           }}
         >
           <NavbarBrand className="shrink-0 grow-0 basis-auto">
-            <Link href="/" data-site-logo className="rounded-lg" aria-label="Claude Community Kenya, home">
-              <Wordmark />
+            {/* Round 8: the KE mark is the logo on every page; on the home page the hero mark shrinks into this slot. */}
+            <Link href="/" data-site-logo className="block rounded-lg py-1 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay" aria-label="Claude Community Kenya home">
+              <KeNavMark className="block h-[30px] w-auto text-ink sm:h-[34px]" />
+              <span className="sr-only">Claude Community Kenya</span>
             </Link>
           </NavbarBrand>
 
