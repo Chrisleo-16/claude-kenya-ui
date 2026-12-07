@@ -180,7 +180,7 @@ export function AuthStage({ compact = false }: { compact?: boolean }) {
     const ro = new ResizeObserver(() => { field.resize(); if (reduce) still(); });
     ro.observe(canvas);
     const onVis = () => (document.hidden ? stop() : start());
-    const onTheme = () => { setNight(); if (reduce) still(); };
+    const onTheme = () => { setNight(); still(); };
     document.addEventListener("visibilitychange", onVis);
     window.addEventListener("cck:theme", onTheme);
     still();

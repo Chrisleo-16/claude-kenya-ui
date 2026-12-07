@@ -19,7 +19,10 @@ export function ThemeToggle({ className, withLabel }: { className?: string; with
   return (
     <button
       type="button"
-      onClick={() => setTheme(next)}
+      onClick={(e) => {
+        const b = e.currentTarget.getBoundingClientRect();
+        setTheme(next, { x: b.left + b.width / 2, y: b.top + b.height / 2 });
+      }}
       aria-label={`Switch to ${next} mode`}
       aria-pressed={theme === "dark"}
       className={cn("inline-flex h-10 items-center gap-2 rounded-full border border-sand-2 bg-paper-card px-3 text-sm text-ink-soft transition-colors hover:border-ink-faint hover:text-ink", withLabel ? "" : "w-10 justify-center px-0", className)}
