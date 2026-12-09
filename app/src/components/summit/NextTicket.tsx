@@ -90,6 +90,7 @@ export function NextTicket({ next }: { next: Event | null }) {
     <div
       ref={ref}
       data-hidden="true"
+      data-next-ticket
       className="fixed inset-x-0 bottom-0 z-40 transition-[transform,opacity] duration-300 [transition-timing-function:var(--ease-ui)] data-[hidden=true]:pointer-events-none data-[hidden=true]:translate-y-[120%] data-[hidden=true]:opacity-0 sm:inset-x-auto sm:bottom-5 sm:left-5"
     >
       <div className="flex items-stretch border-t border-ink/10 bg-paper-card shadow-[0_-10px_30px_-18px_rgba(35,32,27,0.5)] sm:overflow-hidden sm:rounded-2xl sm:border sm:shadow-[var(--shadow-lift)]">

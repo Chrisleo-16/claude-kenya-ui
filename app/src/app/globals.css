@@ -556,7 +556,9 @@ html.dark {
 .cck-think-muted { color: var(--think-muted); }
 
 /* KE hero: the fixed mark steps aside while the mobile menu is open. */
-html:has(nav[data-menu-open="true"]) [data-ke-layer] { visibility: hidden; }
+html:has(#site-menu) [data-ke-layer] { visibility: hidden; }
+/* Round 15: the Next meetup bar steps aside while the phone menu (or any modal) is open. */
+html:has(#site-menu) [data-next-ticket] { visibility: hidden; }
 
 /* ───────── County maps (src/components/counties/CountyMaps.tsx) ───────── */
 .cm-root {

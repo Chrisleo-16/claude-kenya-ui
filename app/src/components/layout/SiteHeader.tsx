@@ -3,18 +3,18 @@
 /**
  * Site navbar, built on the HeroUI Navbar (v2, MIT) and themed with the brand tokens in
  * src/app/hero.ts. Same links, logo, ⌘K search trigger, Sign in or Dashboard, and Join button.
- * The mobile menu is the HeroUI NavbarMenu, opened by NavbarMenuToggle (Escape closes it).
+ * Round 15: the mobile menu is SiteMobileMenu, a full-viewport overlay (Escape, the close button or a link closes it).
  */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Navbar, NavbarBrand, NavbarContent, NavbarItem, NavbarMenu, NavbarMenuItem, NavbarMenuToggle } from "@heroui/navbar";
+import { Navbar, NavbarBrand, NavbarContent, NavbarItem } from "@heroui/navbar";
 import { site } from "@/data/site";
 import { cn } from "@/lib/format";
 import { KeNavMark } from "./Logo";
 import { openSearch } from "./SearchPalette";
 import { ThemeToggle } from "./ThemeToggle";
-import { useScrollLock } from "@/hooks/useScrollLock";
+import { SiteMobileMenu } from "./SiteMobileMenu";
 import { isChromelessRoute } from "./FooterGate";
 
 const SearchIcon = ({ className }: { className: string }) => (
@@ -24,9 +24,10 @@ const SearchIcon = ({ className }: { className: string }) => (
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [openedOn, setOpenedOn] = useState(pathname);
   const [scrolled, setScrolled] = useState(false);
-  // The page behind the mobile menu stays put; the menu panel scrolls on its own.
-  useScrollLock(open);
+  // Round 15: the phone menu closes on navigation (compared during render, not in an effect).
+  if (open && openedOn !== pathname) setOpen(false);
   const shell = useRef<HTMLDivElement>(null);
   // Belt and braces for the home hero hand-over: away from the home page nothing may keep the bar logo hidden.
   useEffect(() => {
@@ -41,13 +42,12 @@ export function SiteHeader() {
     return () => cancelAnimationFrame(id);
   }, [pathname]);
 
-  // The navbar sits under the announcement bar until it sticks, so the fixed HeroUI menu
-  // is offset by the navbar's distance from the top of the viewport when it opens.
+  // Round 15: the phone menu is a full-viewport overlay (SiteMobileMenu), so no offset is measured any more.
   const onMenuOpenChange = useCallback((next: boolean) => {
-    const top = shell.current?.getBoundingClientRect().top ?? 0;
-    document.documentElement.style.setProperty("--cck-nav-top", `${Math.max(0, top)}px`);
+    if (next) setOpenedOn(pathname);
     setOpen(next);
-  }, []);
+  }, [pathname]);
+  const closeMenu = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -62,13 +62,6 @@ export function SiteHeader() {
     window.addEventListener("cck:open-menu", onOpen);
     return () => window.removeEventListener("cck:open-menu", onOpen);
   }, [onMenuOpenChange]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
 
   // Auth screens use their own framed card and member routes their own app shell, so the site bar stays out of the way.
   if (isChromelessRoute(pathname ?? "")) {
@@ -96,8 +89,6 @@ export function SiteHeader() {
       </div>
       <div ref={shell} data-site-header className="sticky top-0 z-50">
         <Navbar
-          isMenuOpen={open}
-          onMenuOpenChange={onMenuOpenChange}
           maxWidth="xl"
           height="68px"
           position="static"
@@ -106,12 +97,10 @@ export function SiteHeader() {
             base: cn(
               // Round 8: no border line under the bar in any state; a soft shadow only once scrolled.
               "border-0 transition-[background-color,box-shadow] duration-300 backdrop-saturate-100",
-              scrolled || open ? "bg-paper/90 shadow-[0_10px_30px_-22px_rgba(35,32,27,0.35)] backdrop-blur-md" : "bg-paper backdrop-blur-none",
+              scrolled ? "bg-paper/90 shadow-[0_10px_30px_-22px_rgba(35,32,27,0.35)] backdrop-blur-md" : "bg-paper backdrop-blur-none",
             ),
             wrapper: "max-w-7xl px-5 sm:px-8",
             item: "data-[active=true]:font-medium",
-            toggle: "grid size-11 place-items-center rounded-full border border-sand-2 bg-paper-card text-ink xl:hidden [&>span]:w-5 [&>span]:h-5",
-            menu: "top-[calc(var(--navbar-height)+var(--cck-nav-top,0px))] bg-paper/98 px-5 pb-8 pt-4 backdrop-blur-md sm:px-8",
           }}
         >
           <NavbarBrand className="shrink-0 grow-0 basis-auto">
@@ -178,37 +167,23 @@ export function SiteHeader() {
                 Join on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </NavbarItem>
-            <NavbarMenuToggle
-              aria-label={open ? "Close menu" : "Open menu"}
-              srOnlyText={open ? "Close menu" : "Open menu"}
-              icon={(isOpen: boolean | undefined) => (
-                <svg viewBox="0 0 28 14" className="w-6" aria-hidden="true">
-                  {isOpen ? <path d="M7 1l14 12M21 1L7 13" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /> : <path d="M2 3h24M8 11h18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />}
-                </svg>
-              )}
-            />
+            <NavbarItem className="xl:hidden">
+              <button
+                type="button"
+                onClick={() => onMenuOpenChange(true)}
+                aria-label="Open menu"
+                aria-expanded={open}
+                aria-controls="site-menu"
+                className="grid size-11 place-items-center rounded-full border border-sand-2 bg-paper-card text-ink"
+              >
+                <svg viewBox="0 0 28 14" className="w-6" aria-hidden="true"><path d="M2 3h24M8 11h18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+              </button>
+            </NavbarItem>
           </NavbarContent>
 
-          <NavbarMenu aria-label="Mobile" data-lenis-prevent className="overscroll-contain">
-            {menuLinks.map((n) => (
-              <NavbarMenuItem key={n.href} isActive={isActive(n.href)} className="mx-auto w-full max-w-7xl border-b border-sand-2/70">
-                <Link href={n.href} onClick={() => setOpen(false)} aria-current={isActive(n.href) ? "page" : undefined} className="flex items-center justify-between py-4 font-serif text-2xl text-ink">
-                  {n.label}
-                  <span aria-hidden="true" className={cn("size-2 rounded-full", isActive(n.href) ? "bg-clay" : "bg-sand-2")} />
-                </Link>
-              </NavbarMenuItem>
-            ))}
-            <NavbarMenuItem className="mx-auto w-full max-w-7xl pt-6">
-              <a href={site.links.whatsapp} target="_blank" rel="noopener noreferrer" className="flex h-12 w-full items-center justify-center rounded-full bg-clay font-semibold text-paper-card">
-                Join on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </NavbarMenuItem>
-            <NavbarMenuItem className="mx-auto flex w-full max-w-7xl justify-center pt-3">
-              <ThemeToggle withLabel />
-            </NavbarMenuItem>
-          </NavbarMenu>
         </Navbar>
       </div>
+      <SiteMobileMenu open={open} onClose={closeMenu} links={menuLinks} isActive={isActive} whatsapp={site.links.whatsapp} />
     </>
   );
 }
